@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 341 entries across text, image, video, audio,
- * late 2022 → 22 November 2026.
+ * German descriptions. 347 entries across text, image, video, audio,
+ * late 2022 → 24 November 2026.
  */
 export const entries: Entry[] = [
   {
@@ -6565,6 +6565,27 @@ export const entries: Entry[] = [
     "verificationNote": "Datum 17.11.2026 aus dem Microsoft-AI-Beitrag (Ignite, 17. November 2026) und dem Sammelbeitrag. Vergleich mit GPT-Realtime 2.1 stammt aus Microsofts Fußnote (öffentliche Prüfungen Big Bench Audio und Tau-Voice sowie Dynamics-365-Contact-Center-Auswertungen); unabhängige Messungen wurden nicht gefunden. Die Zuordnung zur Modalität Audio folgt dem Präzedenzfall anderer Sprachmodelle im Datensatz. Modellkarte und Preisliste wurden nicht gelesen."
   },
   {
+    "id": "image-kling-image-4-0-2026-11-17",
+    "date": "2026-11-17",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "Kling Image 4.0",
+    "org": "Kuaishou (Kling AI)",
+    "house": "Kuaishou",
+    "license": "closed",
+    "capability": "Klings Bildmodell der nächsten Generation: Verstehen und Erzeugen laufen in einem einzigen autoregressiven Transformer statt in der üblichen Kopplung aus Sprach- und Diffusionsmodell. Native Ausgabe in 2K, 4K und 8K; bis zu 2.000 Zeichen Text in einem Bild (sieben Sprachen, über 70 lizenzfreie Schriften oder ein Schrift-Referenzbild); Serienmodus mit bis zu 10 zusammenhängenden Bildern aus einem Prompt; bis zu 10 Referenzbilder; Prompts bis 15.000 Token; Langbilder für Produktdetailseiten und Webdesign, deren Ebenen sich einzeln bearbeiten lassen. Zugang über Kling Creative Studio und per API für Unternehmen und Entwickler.",
+    "whyItMattered": "Kling stellt das Modell als Gestaltungswerkzeug auf: Gewicht liegt auf Text im Bild, ganzen Seitenlayouts und Bildserien, nicht auf dem Einzelbild. Mit nativem 8K liegt die angegebene Auflösung über der von Ideogram 4.6 (nativ bis 4K), das zwei Tage später erschien. Wie gut Text, Realismus und Konsistenz tatsächlich sind, belegt bisher nur Kling selbst; ein unabhängiger Vergleich wurde nicht gefunden.",
+    "firstOfKind": "",
+    "sources": [
+      "https://kling.ai/release-note/release-notes/Kling_Image_4",
+      "https://kling.ai/blog/kling-image-4-stunningly-realistic-sharp-precise",
+      "https://kling.ai/document-api/updates/api"
+    ],
+    "disputed": false,
+    "note": "Nur gehostet, keine Gewichte. Die API rechnet seit diesem Release sowohl Eingabe- als auch Ausgabebilder ab.",
+    "verificationNote": "Datum 17.11.2026 aus den Kling-Versionshinweisen (Eintrag „Kling Image 4.0 Is Here!“ vom 2026-11-17) und dem API-Änderungsprotokoll (11/17/2026, „Kling Image 4.0 API Now Available“); TechNode meldet den Start für Dienstagabend (17.11.), der Kling-Blog trägt das Datum 18.11. (vermutlich eine Frage der Zeitzone). Alle Leistungsangaben sind Herstellerangaben; die Aussage, das Modell zähle zu den weltweit führenden Bildmodellen, ist Klings eigene und wurde an keinem Ranking geprüft. Der Vergleich mit Ideogram 4.6 stammt aus den Auflösungsangaben der beiden Hersteller. Preise je Bild wurden nicht gelesen."
+  },
+  {
     "id": "text-gemini-4-neon-2026-11-18",
     "date": "2026-11-18",
     "datePrecision": "day",
@@ -6607,6 +6628,26 @@ export const entries: Entry[] = [
     "verificationNote": "Datum 19.11.2026 aus dem Gemini-API-Änderungsprotokoll („November 19, 2026 — Genie 4 generally available“) und der Modellseite in der Google-AI-Studio-Dokumentation; Preise, Sitzungsdauer, Auflösung und Regionen stammen von der Modellseite. Disputed, weil die Modellseite kein Veröffentlichungsdatum nennt und der Start für Verbraucher laut AI Weekly bereits am 18.11.2026 erfolgte; gezählt wird der Tag der API-Freigabe als der belegbare Termin. Der Hinweis auf drei Minuten pro Sitzung bei Project Genie stammt von AI Weekly und wurde an keiner Google-Quelle geprüft. Die Rechnung von 12 US-Dollar je volle Sitzung ist eine eigene Hochrechnung aus dem Preis je Sekunde."
   },
   {
+    "id": "image-ideogram-4-6-2026-11-19",
+    "date": "2026-11-19",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "Ideogram 4.6",
+    "org": "Ideogram AI",
+    "house": "Ideogram",
+    "license": "closed",
+    "capability": "Bildmodell zum Erzeugen und Bearbeiten, nativ bis 4K ohne Hochskalieren (laut Ideogram Poren, Linien und Textur statt glatter KI-Haut). Zwei API-Endpunkte: Generate (bis zu fünf Referenzbilder, transparente Ausgabe) und Precise Edit (Bearbeitung eines vorhandenen Bildes mit optionaler Maske). Vier Qualitätsstufen von Very low bis High, Very low nur bis 2K. Ausgelegt auf mehrstufiges Arbeiten: eine Änderung je Runde, Ergebnis prüfen, im selben Bild weitermachen. Läuft in der Ideogram-App (im Modellmenü) und über die API; auch bei Drittanbietern wie fal und Replicate.",
+    "whyItMattered": "Der Sprung gegenüber Ideogram 4.5 betrifft nach Ideograms eigener Prüfung vor allem Aufgaben, die in der Produktarbeit zählen: exakte Farbe (Umfärben auf einen Hex-Code) von 46 auf 83 Prozent brauchbarer Ergebnisse, Produktdetail-Reparatur von 61 auf 86, Produktbilder von 66 auf 88, Figurenkonsistenz von 69 auf 85, Maskenbearbeitung von 82 auf 90. Auf dem Mehrschritt-Bearbeitungstest von Rapidata steht 4.6 auf Platz 1 (1.892 ±32 gegen 1.866 ±30 für 4.5 und 1.805 für Seedream 5.5); der Vorsprung auf 4.5 liegt damit innerhalb der angegebenen Fehlerspanne (eigene Einordnung). Die Prozentwerte sind Herstellerzahlen, das Kriterium für „brauchbar“ hat Ideogram nicht veröffentlicht.",
+    "firstOfKind": "",
+    "sources": [
+      "https://ideogram.ai/models/4.6",
+      "https://docs.ideogram.ai/plans-and-billing/ideogram-api"
+    ],
+    "disputed": false,
+    "note": "Gewichte sind nicht veröffentlicht (anders als bei Ideogram 4.0 vom 03.06.2026). Ideogram empfiehlt, einen bereits eingestellten Arbeitsablauf zunächst bei 4.5 zu lassen und beide zu vergleichen.",
+    "verificationNote": "Datum 19.11.2026 aus Ideograms Modellseite („Ideogram 4.6 was released on November 19, 2026“); ein Kalender (scriptbyai) nennt den 18.11., mehrere Berichte und Verzeichnisse den 19.11., gezählt wird das Datum des Herstellers. Alle Zahlen stammen von Ideograms Modellseite; der Rapidata-Test wurde nicht auf der Seite von Rapidata geprüft. Die Preise je Bild wurden nicht an Ideograms Preisseite geprüft; Drittberichte nennen für High-Bearbeitung 0,22 US-Dollar bis 2K und 0,60 bei 4K. Dass die Gewichte geschlossen sind, ist der Stand laut Drittverzeichnis (LLM Reference: „Weights: Not released“); Ideograms Modellseite äußert sich dazu nicht."
+  },
+  {
     "id": "text-inkling-2-mini-2026-11-20",
     "date": "2026-11-20",
     "datePrecision": "day",
@@ -6627,15 +6668,97 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Nach Inkling 2 Small (05.11.2026, dessen Gewichte noch zugesagt waren) das erste Inkling-Modell, dessen Gewichte am Starttag vorlagen. Schleifen-Transformer gab es zuvor schon (SenseNova-Loop-9B am 17.11.2026 mit begrenztem Zugang, Dory 1.0 4B), Thinking Machines nennt es sein erstes eigenes.",
     "verificationNote": "Datum 20.11.2026 aus dem Thinking-Machines-Blogbeitrag („Nov 20, 2026“) und der Modellkarte („Date of release: November 20, 2026“), bestätigt durch den Artikel von Artificial Analysis vom selben Tag. Parameterzahlen, Lizenz (Apache 2.0), Kontext und Benchmarkwerte stammen aus der Modellkarte und dem Blog; Hersteller-Benchmarks mit eigenen Läufen, dabei laufen die Vergleichsmodelle teils mit anderen Prüfumgebungen. Der Index-Wert 20 und der Vergleich mit Qwen3.8 27B (xhigh) und Nanbeige4.3-33B stammen von Artificial Analysis. Der Hugging-Face-Link stammt aus der Modellkarte und wurde nicht geöffnet. Ob die Gewichte am Starttag tatsächlich abrufbar waren, folgt aus der Modellkarte und dem Blog („The full weights ... are available on Hugging Face“), nicht aus einer eigenen Prüfung."
+  },
+  {
+    "id": "text-glm-5-4-2026-11-23",
+    "date": "2026-11-23",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "GLM-5.4",
+    "org": "Zhipu AI (Z.ai)",
+    "house": "Zhipu",
+    "license": "closed",
+    "capability": "Erstes Flaggschiff von Z.ai auf einem Loop-Transformer: 28 Schichten des vortrainierten GLM-5-Modells (750 Mrd. Parameter) laufen zweimal, das Modell wurde durch fortgesetztes Training umgebaut, nicht neu trainiert. Drei Änderungen halten die Kosten niedrig: Gates je Token und Durchlauf, damit die Aktivierungen nicht explodieren; ein gemeinsamer KV-Cache plus ein eigenes Gleitfenster für den zweiten Durchlauf; und wiederverwendete Sparse-Attention-Indizes. Neu sind Bildverständnis und 1 Mio. Token Kontext. Z.ai nennt bis zu 200 Token pro Sekunde außerhalb der Spitzenzeit und 70 bis 80 in der Spitze. Verfügbar im GLM Coding Plan (50 Prozent mehr Wochenkontingent als bei GLM-5.3), in ZCode und in Z.ai Chat; die API soll nach einer Sicherheitsprüfung folgen, die Gewichte „verantwortungsvoll“ nach der Absicherung.",
+    "whyItMattered": "Z.ai behauptet das Niveau von Modellen mit 2 bis 3 Billionen Parametern bei 750 Mrd. – ohne ein einziges veröffentlichtes Benchmark-Ergebnis für GLM-5.4 selbst. Belegt ist nur ein kontrollierter Versuch an einem 30B-Modell: gleiche Parameterzahl, rund 10 Prozent mehr Trainingsrechnung, größte Gewinne bei Mathematik, Naturwissenschaft und langem Kontext, und im Mittel 10 bis 14 Prozent kürzere Ausgaben bei GPQA-Diamond und MMLU-Pro, weil ein Teil des Denkens in die Tiefe des Netzes wandert. Nach Inkling 2 Mini (20.11.) ist es das zweite Schleifenmodell binnen drei Tagen; der Unterschied: Z.ai baut ein bestehendes Flaggschiff um. Als Schwäche nennt Z.ai selbst „Marathon-Denkschleifen“ (zu lange Denkphasen, die aber die Genauigkeit verbessern). Z.ai kündigt ein „deutlich größeres“ Folgemodell als bald fertig an.",
+    "firstOfKind": "",
+    "sources": [
+      "https://z.ai/blog/glm-5.4",
+      "https://thenextweb.com/news/zai-glm-5-4-loop-transformer-coding-model"
+    ],
+    "disputed": false,
+    "note": "Am Prüftag weder API noch Gewichte verfügbar, beides angekündigt ohne Termin; ein Folge-Eintrag ist nötig, sobald die Gewichte erscheinen. Der Zugang läuft zunächst nur über Z.ai-Abos und Z.ai Chat.",
+    "verificationNote": "Datum 23.11.2026 aus dem Z.ai-Blogbeitrag (Datum „2026-11-23“) und dem TNW-Bericht vom selben Tag mit eingebettetem Beitrag von Z.ai; der Beitrag von Zixuan Li (Z.ai) zum Coding Plan stammt ebenfalls vom 23.11. Alle Angaben sind Herstellerangaben; Z.ai hat keine Benchmark-Werte für GLM-5.4 veröffentlicht, und die Einordnung „2T–3T“ ist Z.ais Behauptung. Der Beitrag wurde gelesen, die Modellseite (z.ai/model-api) und eine Preisliste nicht. Angaben aus Trackern (z. B. Ausgabelänge bis 128K) stehen nicht im Eintrag, weil sie im Blog fehlen. Ein Tracker (BeevR) führte das Modell am 24.11. noch als unbestätigt."
+  },
+  {
+    "id": "audio-qwen-audio-3-1-live-2026-11-23",
+    "date": "2026-11-23",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Qwen-Audio-3.1-Live",
+    "org": "Alibaba Cloud (Qwen)",
+    "house": "Alibaba",
+    "license": "closed",
+    "capability": "Sprachdienst für Echtzeit-Gespräche im Vollduplex-Betrieb, der Sprechen und Denken trennt: Ein Vordergrundmodell führt das Gespräch (versteht die Absicht, antwortet natürlich, regelt den Sprecherwechsel), ein konfigurierbares Hintergrundmodell übernimmt Schlussfolgern, Planung und Werkzeugaufrufe. Währenddessen spricht der Assistent weiter und meldet Fortschritt und Ergebnis per Stimme. Zwei Modi: „Client“ (die Anwendung erledigt die Aufgaben) und „Responses“ (Model Studio ruft ein angegebenes Hintergrundmodell auf). Funktionsaufrufe werden unterstützt; strukturierte Ausgabe und eingebaute Websuche nicht. Abgerechnet wird nach Sitzungsdauer: 0,00071 US-Dollar je Sekunde in Singapur (0,000471 in Peking), mindestens 3 Sekunden, dazu getrennt die Token des Hintergrundmodells; bis zu 5 gleichzeitige WebSocket-Verbindungen.",
+    "whyItMattered": "Alibaba macht die Trennung zum Produktmerkmal: Das Gespräch bleibt in der Leitung, während ein anderes Modell rechnet. Zeitabrechnung statt Token-Abrechnung (beim Schwestermodell qwen-audio-3.1-realtime-plus vom 20.09. wird nach Token abgerechnet) heißt in Singapur rund 4,3 US-Cent je Minute, auch für Stille und Leerlauf (eigene Umrechnung). Die Güte der Trennung ist nicht belegt: Alibaba nennt in der Dokumentation keine Latenz- oder Qualitätswerte.",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live",
+      "https://docs.qwencloud.com/changelog/models",
+      "https://www.qwencloud.com/models/qwen-audio-3.1-live"
+    ],
+    "disputed": false,
+    "note": "Nur gehostet (Alibaba Cloud Model Studio, Regionen Singapur und Peking). Am 26.11.2026 kündigte Qwen dazu mehrsprachige Erweiterungen für die Audio-3.1-Reihe an (ASR 59, TTS 65, Realtime 53 Sprachen); die Reihe selbst startete am 23.09.2026.",
+    "verificationNote": "Datum 23.11.2026 aus der Dokumentationsseite von Alibaba Cloud Model Studio („Last Updated: Nov 23, 2026“) und dem QwenCloud-Änderungsprotokoll („November 23, 2026 – qwen-audio-3.1-live“); ein Blogbeitrag von Qwen zu diesem Modell wurde nicht gefunden. Alle Angaben stammen aus der Dokumentation und sind Herstellerangaben; Preise ohne befristete Aktionen. Die Umrechnung auf Minutenpreise ist eigene Rechnung. Der X-Beitrag vom 26.11. wurde nur über seine Suchvorschau gelesen."
+  },
+  {
+    "id": "text-ernie-5-5-flash-preview-open-2026-11-24",
+    "date": "2026-11-24",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "ERNIE 5.5 Flash Preview (offene Gewichte)",
+    "org": "Baidu",
+    "house": "Baidu",
+    "license": "open",
+    "capability": "Baidu legt die Gewichte seines ersten nachtrainierten ERNIE-5.5-Modells offen, unter Apache 2.0: Mixture-of-Experts mit 280 Mrd. Parametern gesamt und 14 Mrd. aktiv, 43 Schichten, 512 geroutete Experten (10 je Token) plus ein geteilter, 1.048.576 Token Kontext (im Training von 128.000 erweitert), nur Text. Es denkt vor jeder Antwort (der Denkaufwand lässt sich abschalten oder auf niedrig, mittel und hoch stellen). Die Standard-Gewichte liegen in FP8 mit 4-Bit-Experten (MXFP4) vor, dazu FP8- und BF16-Fassungen; ein Entwurfsmodell für spekulatives Dekodieren (DSpark) liegt bei. Auf Hugging Face und ModelScope; vLLM unterstützt es am Starttag über ein Plugin.",
+    "whyItMattered": "Entscheidend ist die Lizenz: Das Basismodell vom 05.11. steht unter Baidus eigener Lizenz (laut CNMO nicht für EU, Vereinigtes Königreich und Südkorea und ab 50 Mio. US-Dollar Jahresumsatz nur mit Genehmigung), das nachtrainierte Preview dagegen unter Apache 2.0 ohne Gebiets- oder Umsatzgrenze. Damit entfallen die Gebiets- und Umsatzgrenzen des Basismodells. Baidu nennt es selbst einen Zwischenstand des Nachtrainings, das weiterläuft; Angaben wie 71,2 auf DeepSWE v1.1 und 87,4 auf BrowseComp stammen aus Baidus Modellkarte, auf Terminal-Bench 4.0 liegt es mit 46,5 hinter Claude Opus 5.5 (66,4) – alles Herstellertests.",
+    "firstOfKind": "",
+    "sources": [
+      "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+      "https://ernie.baidu.com/release/ernie-5-5-flash-preview/",
+      "https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview"
+    ],
+    "disputed": true,
+    "note": "Folge-Eintrag: Baidu hatte das Modell am 11.11.2026 über die Qianfan-API gestartet und die Gewichte für den 25.11. versprochen; sie kamen einen Tag früher. Lizenz gilt nur für die Preview-Gewichte, nicht für das Basismodell.",
+    "verificationNote": "Datum 24.11.2026 aus Baidus Hugging-Face-Seite (Eintrag „2026-11-24“ für die drei Preview-Repositorien) und Baidus Beitrag auf X vom 24.11.; laut Hugging-Face-Metadaten (MLQ.ai) wurden die Repositorien schon am 23.11. angelegt. Disputed, weil der erste öffentliche Zugang zum Modell am 11.11.2026 über die API lag und es hierzu keinen früheren Eintrag im Datensatz gibt; gezählt wird der Tag der offenen Gewichte. Technische Angaben aus der Modellkarte, aus Baidus Blogbeitrag vom 11.11. und dem vLLM-Beitrag vom 24.11.; die Benchmark-Werte sind Baidus eigene (DeepSWE und BrowseComp laut MLQ.ai, Terminal-Bench 4.0 laut Superpower Daily) und wurden nicht an der Modellkarte geprüft. Die Lizenzbedingungen des Basismodells stammen aus CNMO über EastFrontier und MLQ.ai und wurden nicht an Baidus Lizenztext geprüft. Die Hugging-Face-Anzeige „300B“ weicht von den genannten 280B ab; gezählt wird die Angabe der Modellkarte."
+  },
+  {
+    "id": "image-niji-8-2026-11-24",
+    "date": "2026-11-24",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "Niji 8",
+    "org": "Midjourney",
+    "house": "Midjourney",
+    "license": "closed",
+    "capability": "Neues Anime- und Illustrationsmodell, das Midjourney gemeinsam mit Spellbrush entwickelt: nach Herstellerangabe das schnellste und kohärenteste Niji-Modell, mit HD-Option. Ein eigenes Bearbeitungsmodell (Schaltfläche „Quick edit“ an fertigen Bildern) ersetzt die Charakterreferenz cref: Ein Charakterblatt und ein Hintergrundbild werden zusammengesetzt, die Figur steht danach in neuer Pose und Szene; mit zwei Bildern lässt sich Qualität und Stil am besten steuern, eines geht auch. Genauere Platzierung von Objekten und Figuren als bei Niji 7 und einfache Comicseiten mit mehreren Panels aus einem einzigen Prompt. Verbessert: Stilreferenzen (sref) und Moodboards. Zugang über Discord (--niji 8) und das Versionsmenü im Web.",
+    "whyItMattered": "Midjourney verlegt die Figurenkonsistenz vom Prompt in ein Werkzeug: Bei Niji 7 ergaben gleiche Worte dieselbe Figur, bei Niji 8 nicht mehr – das Ziel heißt „Ästhetik von Niji 7, Vielfalt von Niji 6“, kurze Prompts streuen breit, lange legen das Ergebnis fest. Wer wiederkehrende Figuren braucht, entwirft erst frei und trägt die gewählte Figur dann per Bearbeitung in neue Bilder. Messwerte nennt Midjourney nicht: keine Latenz, keine HD-Auflösung, keine Benchmarks; „best in class coherence“ ist Eigenlob mit Beispielbildern.",
+    "firstOfKind": "",
+    "sources": [
+      "https://nijijourney.com/blog/niji-8",
+      "https://www.midjourney.com/updates/announcements"
+    ],
+    "disputed": false,
+    "note": "Keine öffentliche API und keine Preisänderung angekündigt. Die Niji-Versionen 6 und 7 stehen nicht als eigene Einträge im Datensatz.",
+    "verificationNote": "Datum 24.11.2026 aus dem niji·journey-Blogbeitrag „Welcome to Niji 8!“ (Nov 24, 2026), Midjourneys Ankündigung auf der Updates-Seite (24.11.2026) und dem Beitrag auf X (24.11.); japanische Berichte nennen wegen der Zeitzone den 25.11. Alle Angaben sind Herstellerangaben aus dem Blog; die Aussage zur fehlenden API folgt aus Sekundärberichten (AlphaSignal, AI Compass) und dem Schweigen der Hersteller-Seiten. Die Zusammenarbeit mit Spellbrush steht im Blog („designed together between … Spellbrush & Midjourney“)."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "22. November 2026",
+  lastVerified: "28. November 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-11-22",
+  lastVerifiedISO: "2026-11-28",
   windowStart: "2022-08",
   windowEnd: "2026-11",
-  total: 341,
+  total: 347,
   placeholder: false,
 };
