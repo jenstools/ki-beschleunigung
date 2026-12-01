@@ -201,6 +201,21 @@ export function Timeline({ entries }: { entries: Entry[] }) {
     return () => cancelAnimationFrame(id);
   }, [groups]);
 
+  // Entry deep links (#<entry-id>, used by the "Neu seit" block): scroll is
+  // native, but the card should land opened so the reader sees why it's there.
+  useEffect(() => {
+    const openFromHash = () => {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (!hash) return;
+      const el = document.getElementById(hash);
+      const details = el?.querySelector("details");
+      if (details && el?.closest("#timeline")) details.open = true;
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
   const renderFilters = () => (
     <div className="flex flex-wrap items-center gap-1.5">
       {MODALITY_ORDER.map((m) => {
@@ -570,6 +585,8 @@ export function Timeline({ entries }: { entries: Entry[] }) {
                   {g.entries.map((e, i) => (
                     <motion.div
                       key={e.id}
+                      id={e.id}
+                      className="scroll-mt-[220px] lg:scroll-mt-[140px]"
                       initial={{ opacity: 0, y: 14 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}

@@ -12,6 +12,7 @@ import { OpenVsClosed } from "@/components/OpenVsClosed";
 import { SchonVergessen } from "@/components/SchonVergessen";
 import { Closing } from "@/components/Closing";
 import { SnipkiBridge } from "@/components/SnipkiBridge";
+import { NeuSeit } from "@/components/NeuSeit";
 import { MidCTA } from "@/components/MidCTA";
 import { StructuredData } from "@/components/StructuredData";
 import { homeGraph } from "@/lib/schema";
@@ -26,6 +27,7 @@ export default function Page() {
       <StructuredData json={homeGraph(entries, dataMeta.lastVerifiedISO)} />
       <ScrollProgress />
       <FirstScreen />
+      <NeuSeit entries={entries} anchorISO={dataMeta.lastVerifiedISO} />
       <DamalsHeute />
       <KeyStats entries={entries} today={today} />
       <CadenceChart buckets={buckets} />
