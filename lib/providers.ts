@@ -121,7 +121,6 @@ const DOMAIN: Record<string, string> = {
   Google: "deepmind.google",
   Anthropic: "anthropic.com",
   Microsoft: "microsoft.ai",
-  Amazon: "amazon.com",
   Meta: "ai.meta.com",
   Alibaba: "qwen.ai",
   Moonshot: "moonshot.ai",
