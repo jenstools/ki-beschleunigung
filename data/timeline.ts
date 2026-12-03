@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 347 entries across text, image, video, audio,
- * late 2022 → 24 November 2026.
+ * German descriptions. 348 entries across text, image, video, audio,
+ * late 2022 → 1 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -6750,15 +6750,36 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Keine öffentliche API und keine Preisänderung angekündigt. Die Niji-Versionen 6 und 7 stehen nicht als eigene Einträge im Datensatz.",
     "verificationNote": "Datum 24.11.2026 aus dem niji·journey-Blogbeitrag „Welcome to Niji 8!“ (Nov 24, 2026), Midjourneys Ankündigung auf der Updates-Seite (24.11.2026) und dem Beitrag auf X (24.11.); japanische Berichte nennen wegen der Zeitzone den 25.11. Alle Angaben sind Herstellerangaben aus dem Blog; die Aussage zur fehlenden API folgt aus Sekundärberichten (AlphaSignal, AI Compass) und dem Schweigen der Hersteller-Seiten. Die Zusammenarbeit mit Spellbrush steht im Blog („designed together between … Spellbrush & Midjourney“)."
+  },
+  {
+    "id": "text-amazon-ergo-2026-12-01",
+    "date": "2026-12-01",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Amazon Ergo",
+    "org": "Amazon Frontier Model Research",
+    "house": "Amazon",
+    "license": "open",
+    "capability": "Open-Weight-Modell für agentisches Schlussfolgern, ausgerichtet auf Enterprise-Agenten und Softwareentwicklung: Mixture-of-Experts mit 1,1 Billionen Parametern gesamt und 55 Mrd. aktiv pro Token, 1 Mio. Token Kontext, bis 128.000 Token Ausgabe, nur Text. Auf Amazons eigenem AI-SWE-Benchmark erreicht es 65,4 Punkte (Kimi K3.1 Pro: 58,6) und ist damit laut Amazon dort das führende Open-Weight-Modell; je Aufgabe braucht es im Schnitt 14,3 Minuten und 1,41 US-Dollar statt 21,7 Minuten und 1,58 US-Dollar bei Kimi K3.1 Pro, also rund 50 % mehr Tempo bei etwa 10 % geringeren Kosten. Die Gewichte stehen auf Hugging Face zur lokalen Nutzung und zum Feintuning bereit; gehostet über Amazon Bedrock (Modell-ID amazon.ergo-1.0, 1 US-Dollar je Million Eingabe- und 3 je Million Ausgabetoken, über 400 Token pro Sekunde) und in Kiro.",
+    "whyItMattered": "Amazon stellt zum ersten Mal ein eigenes Spitzenmodell mit offenen Gewichten bereit und tritt damit im offenen Segment gegen die chinesischen Häuser an, die es bislang anführen; nach Amazons Angabe liegt Ergo bei allen sieben gezeigten Coding-Benchmarks vor jedem anderen offenen Modell aus den USA. Gegen Kimi K3.1 Pro gewinnt es aber nicht überall: Auf DeepSWE (74,2 gegen 77,9) und Terminal-Bench 4.0 (46,2 gegen 63,3) liegt Kimi vorn, und zu den stärksten geschlossenen Modellen bleibt auf AI-SWE ein deutlicher Abstand (GPT-6 Astra 80,8, Claude Opus 5.5 85,3). Artificial Analysis führt Ergo mit 38 Punkten im Intelligence Index auf Platz 2 seiner Vergleichsgruppe.",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.aboutamazon.com/amazon-ergo",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "https://huggingface.co/Amazon-FMR/Ergo"
+    ],
+    "disputed": true,
+    "note": "Lizenz: Amazon Ergo Open-Weights License, kostenlos und kommerziell nutzbar; Anbieter von Model-as-a-Service mit mehr als 20 Mio. US-Dollar Jahresumsatz brauchen eine gesonderte Vereinbarung mit Amazon. Ein Turbo-Modus (2.200 Token pro Sekunde auf Trainium3) ist nur in begrenzter Vorschau, ohne Preis.",
+    "verificationNote": "Datum 01.12.2026 aus der Bedrock-Modellkarte („Launch date: December 1, 2026“), bestätigt durch Artificial Analysis, Unite.AI und PPC Land (zweiter Tag der re:Invent). Die Amazon-Seite aboutamazon.com/amazon-ergo selbst ließ sich beim Prüflauf nicht abrufen; die Benchmark- und Aufgabenwerte (AI-SWE 65,4 gegen 58,6, 14,3 gegen 21,7 Minuten, 1,41 gegen 1,58 US-Dollar, DeepSWE, Terminal-Bench 4.0) stammen deshalb aus Unite.AI und PPC Land, die Amazons Beitrag wiedergeben. Disputed, weil AI-SWE ein interner Amazon-Benchmark (FMR-Bench) ist und alle Vergleiche Herstellerangaben sind. „50 % schneller“ entspricht dem Verhältnis der Aufgabenzeiten (21,7 zu 14,3 Minuten, Faktor 1,52), bei der Zeit je Aufgabe sind es rund 34 % weniger; „10 % günstiger“ entspricht 1,41 zu 1,58 US-Dollar (rund 11 %). Architektur, Kontext, Preise und Lizenzname aus der Bedrock-Modellkarte; Team-Name „Amazon Frontier Model Research“ laut Unite.AI und dem Hugging-Face-Pfad Amazon-FMR. Die Lizenzbedingungen stammen aus PPC Land und wurden nicht am Lizenztext geprüft."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "28. November 2026",
+  lastVerified: "3. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-11-28",
+  lastVerifiedISO: "2026-12-03",
   windowStart: "2022-08",
-  windowEnd: "2026-11",
-  total: 347,
+  windowEnd: "2026-12",
+  total: 348,
   placeholder: false,
 };
