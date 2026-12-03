@@ -108,6 +108,9 @@ const PALETTE: Record<string, string> = {
   // #ff6a00 recorded for Alibaba, which would make two houses indistinguishable
   // in the charts. Guessing a colour to fill the gap is worse than having none.
   // ShengShu, Inception and Liquid AI are absent for the same reason: no published brand colour.
+  // Amazon is absent too, for the Xiaomi reason: its orange (#FF9900) sits a few
+  // channel-steps from Suno's #f59e0b, and its "squid ink" (#232F3E) from xAI's
+  // #1f2937 — either would make two houses indistinguishable in the charts.
 };
 
 /** Brand colour for a house, or a neutral grey when it has none. */
@@ -166,6 +169,9 @@ const DOMAIN: Record<string, string> = {
   "Liquid AI": "liquid.ai",
   Recursive: "recursive.com",
   Canva: "canva.com",
+  // Ergo is announced on aboutamazon.com, but the house is the company and its
+  // recognisable mark is amazon.com's favicon.
+  Amazon: "amazon.com",
 };
 
 /** Domain for a house (for favicon logos); empty string when none is recorded. */
@@ -213,6 +219,8 @@ const COUNTRY: Record<string, string> = {
   Genmo: "US",
   ElevenLabs: "US",
   NVIDIA: "US",
+  // 10-K: principal executive offices at 410 Terry Avenue North, Seattle, Washington.
+  Amazon: "US",
   // TechCrunch (05.10.2026): "Brooklyn-based startup".
   "Reflection AI": "US",
   // Press release of 19.10.2026 (Mercury 3) is datelined Redwood City, California.

@@ -6750,15 +6750,36 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Keine öffentliche API und keine Preisänderung angekündigt. Die Niji-Versionen 6 und 7 stehen nicht als eigene Einträge im Datensatz.",
     "verificationNote": "Datum 24.11.2026 aus dem niji·journey-Blogbeitrag „Welcome to Niji 8!“ (Nov 24, 2026), Midjourneys Ankündigung auf der Updates-Seite (24.11.2026) und dem Beitrag auf X (24.11.); japanische Berichte nennen wegen der Zeitzone den 25.11. Alle Angaben sind Herstellerangaben aus dem Blog; die Aussage zur fehlenden API folgt aus Sekundärberichten (AlphaSignal, AI Compass) und dem Schweigen der Hersteller-Seiten. Die Zusammenarbeit mit Spellbrush steht im Blog („designed together between … Spellbrush & Midjourney“)."
+  },
+  {
+    "id": "text-amazon-ergo-2026-12-01",
+    "date": "2026-12-01",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Amazon Ergo",
+    "org": "Amazon Frontier Model Research",
+    "house": "Amazon",
+    "license": "open",
+    "capability": "Erstes Modell von Amazons neuer Forschungsgruppe Frontier Model Research (FMR), ein agentisches Reasoning-Modell für Softwareentwicklung und Unternehmens-Agenten: Mixture-of-Experts mit 1,1 Billionen Parametern gesamt und 55 Mrd. aktiv je Token, 1 Mio. Token Kontext, bis zu 128.000 Token Ausgabe. Gewichte frei auf Hugging Face (vLLM und SGLang ab dem ersten Tag), dazu gehostet auf Amazon Bedrock für 1 $ Eingabe, 0,03 $ gecachte Eingabe und 3 $ Ausgabe je 1 Mio. Token, mit über 400 Token pro Sekunde auf Trainium3; ein Turbo-Modus auf Trainium3SR (Trainium3 plus SRAM-Chip) erreicht 2.200 Token pro Sekunde, nur in begrenzter Vorschau und noch ohne Preis. Auf Amazons internem FMR-Bench (AI SWE, Aufgaben aus Amazons Geschäftsbereichen, aus dem Training herausgehalten) erreicht Ergo 65,4 und liegt damit vor allen offenen Vergleichsmodellen (Kimi K3.1 Pro 58,6), aber hinter Claude Opus 5.5 (85,3) und GPT-6 Astra (80,8); je Aufgabe braucht es dort im Schnitt 14,3 Minuten und 1,41 $, laut Amazon rund 50 % schneller und 10 % günstiger als Kimi K3.1 Pro (21,7 Minuten, 1,58 $). Läuft auch in Claude Code, Codex, OpenCode und Kiro; Feintuning über Amazon SageMaker AI.",
+    "whyItMattered": "Amazon steigt mit einem eigenen Frontier-Modell in den offenen Wettbewerb ein, den bisher vor allem chinesische Labore prägten: Ergo soll nach AWS-CTO Matt Wood die Lücke eines konkurrenzfähigen offenen US-Modells schließen, und Amazon nennt es auf allen sieben selbst berichteten Coding-Benchmarks das beste offene US-Modell. Gegen Kimi K3.1 Pro verliert es auf den öffentlichen Tests in Amazons eigener Tabelle allerdings meist, etwa DeepSWE 74,2 zu 77,9 und Terminal-Bench 4.0 46,2 zu 63,3; Artificial Analysis misst unabhängig einen Intelligence Index von 38 und damit Platz 2 unter den offenen Modellen hinter Kimi K3.1 Pro (47). Der eigentliche Hebel ist das Zusammenspiel von Modell und eigenem Chip: Geschwindigkeit und Preis entstehen auf Trainium, auf gewöhnlichen GPUs läuft Ergo laut Wood nicht annähernd so schnell.",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.aboutamazon.com/amazon-ergo",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock",
+      "https://huggingface.co/amazon"
+    ],
+    "disputed": false,
+    "note": "Gewichte unter der „Amazon Ergo Open-Weights License“: kostenlos, Nutzung, Feintuning, Weitergabe und kommerzieller Einsatz erlaubt, gebunden an eine Acceptable Use Policy; wer Ergo als Model-as-a-Service mit mehr als 20 Mio. US-Dollar Umsatz in zwölf Monaten anbietet, braucht laut Lizenz (nach TNW) eine eigene schriftliche Vereinbarung mit Amazon. Vorgestellt auf der AWS re:Invent 2026.",
+    "verificationNote": "Datum 01.12.2026 aus Amazons Ankündigung „Introducing Amazon Ergo“ (aboutamazon.com, veröffentlicht 01.12.2026, „Today we are introducing“), der AWS-What's-New-Meldung („Posted on: Dec 1, 2026“) und zeitgleichen Berichten (TechCrunch, Wired, VentureBeat, CNBC, jeweils 01.12.). Dass die Gewichte am Starttag herunterladbar waren, stützt sich auf Amazons Hugging-Face-Organisationsseite („You can download the weights from Hugging Face“); das Modell-Repository selbst wurde nicht geöffnet. Architektur, Preise, Geschwindigkeit und alle Benchmarkwerte sind Herstellerangaben aus der Ankündigung; FMR-Bench (AI SWE, Ultra Long Horizon, Code Quality) ist ein interner Amazon-Test. Die Aussage „führend auf AI SWE“ gilt nur unter den offenen Modellen und nur für diesen internen Test; auf den öffentlichen Benchmarks liegt Kimi K3.1 Pro in Amazons Tabelle meist vorn (Ausnahme FrontierSWE v2, 31,5 zu 29,3). Der unabhängige Artificial-Analysis-Wert (Index 38, 277 Token/s gemessen) und die Umsatzgrenze der Lizenz stammen aus TNW (02.12.2026) und wurden nicht an der Artificial-Analysis-Seite bzw. am Lizenztext geprüft."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "28. November 2026",
+  lastVerified: "3. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-11-28",
+  lastVerifiedISO: "2026-12-03",
   windowStart: "2022-08",
-  windowEnd: "2026-11",
-  total: 347,
+  windowEnd: "2026-12",
+  total: 348,
   placeholder: false,
 };
