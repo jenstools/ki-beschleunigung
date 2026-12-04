@@ -167,6 +167,9 @@ const DOMAIN: Record<string, string> = {
   "Liquid AI": "liquid.ai",
   Recursive: "recursive.com",
   Canva: "canva.com",
+  // Ergo is announced on aboutamazon.com, but the house is the company and its
+  // recognisable mark is amazon.com's favicon (fetched to public/logos/amazon.png).
+  Amazon: "amazon.com",
 };
 
 /** Domain for a house (for favicon logos); empty string when none is recorded. */

@@ -6769,17 +6769,37 @@ export const entries: Entry[] = [
       "https://huggingface.co/Amazon-FMR/Ergo"
     ],
     "disputed": true,
-    "note": "Lizenz: Amazon Ergo Open-Weights License, kostenlos und kommerziell nutzbar; Anbieter von Model-as-a-Service mit mehr als 20 Mio. US-Dollar Jahresumsatz brauchen eine gesonderte Vereinbarung mit Amazon. Ein Turbo-Modus (2.200 Token pro Sekunde auf Trainium3) ist nur in begrenzter Vorschau, ohne Preis.",
-    "verificationNote": "Datum 01.12.2026 aus der Bedrock-Modellkarte („Launch date: December 1, 2026“), bestätigt durch Artificial Analysis, Unite.AI und PPC Land (zweiter Tag der re:Invent). Die Amazon-Seite aboutamazon.com/amazon-ergo selbst ließ sich beim Prüflauf nicht abrufen; die Benchmark- und Aufgabenwerte (AI-SWE 65,4 gegen 58,6, 14,3 gegen 21,7 Minuten, 1,41 gegen 1,58 US-Dollar, DeepSWE, Terminal-Bench 4.0) stammen deshalb aus Unite.AI und PPC Land, die Amazons Beitrag wiedergeben. Disputed, weil AI-SWE ein interner Amazon-Benchmark (FMR-Bench) ist und alle Vergleiche Herstellerangaben sind. „50 % schneller“ entspricht dem Verhältnis der Aufgabenzeiten (21,7 zu 14,3 Minuten, Faktor 1,52), bei der Zeit je Aufgabe sind es rund 34 % weniger; „10 % günstiger“ entspricht 1,41 zu 1,58 US-Dollar (rund 11 %). Architektur, Kontext, Preise und Lizenzname aus der Bedrock-Modellkarte; Team-Name „Amazon Frontier Model Research“ laut Unite.AI und dem Hugging-Face-Pfad Amazon-FMR. Die Lizenzbedingungen stammen aus PPC Land und wurden nicht am Lizenztext geprüft."
+    "note": "Lizenz: Amazon Ergo Open-Weights License, kostenlos und kommerziell nutzbar; Anbieter von Model-as-a-Service mit mehr als 20 Mio. US-Dollar Jahresumsatz brauchen eine gesonderte Vereinbarung mit Amazon. Ein Turbo-Modus (2.200 Token pro Sekunde auf Trainium3SR, also Trainium3 plus einem SRAM-Chip für die Tokenerzeugung) ist nur in begrenzter Vorschau, ohne Preis.",
+    "verificationNote": "Datum 01.12.2026 aus der Bedrock-Modellkarte („Launch date: December 1, 2026“), bestätigt durch Artificial Analysis, Unite.AI und PPC Land (zweiter Tag der re:Invent). Im ersten Prüflauf ließ sich die Amazon-Seite aboutamazon.com/amazon-ergo nicht abrufen und die Werte kamen aus Unite.AI und PPC Land; am 04.12.2026 wurde die Seite selbst gelesen (veröffentlicht 01.12.2026, „Today we are introducing Amazon Ergo“) und bestätigt die Benchmark- und Aufgabenwerte (AI-SWE 65,4 gegen 58,6, 14,3 gegen 21,7 Minuten, 1,41 gegen 1,58 US-Dollar, DeepSWE 74,2 gegen 77,9, Terminal-Bench 4.0 46,2 gegen 63,3) sowie den Turbo-Modus auf Trainium3SR. Die Seite kennzeichnet Werte unabhängiger öffentlicher Ranglisten gesondert (etwa AutomationBench-AA 70,0); alle übrigen sind Amazons eigene Läufe. Disputed, weil AI-SWE ein interner Amazon-Benchmark (FMR-Bench) ist und alle Vergleiche Herstellerangaben sind. „50 % schneller“ entspricht dem Verhältnis der Aufgabenzeiten (21,7 zu 14,3 Minuten, Faktor 1,52), bei der Zeit je Aufgabe sind es rund 34 % weniger; „10 % günstiger“ entspricht 1,41 zu 1,58 US-Dollar (rund 11 %). Architektur, Kontext, Preise und Lizenzname aus der Bedrock-Modellkarte; Team-Name „Amazon Frontier Model Research“ laut Unite.AI und dem Hugging-Face-Pfad Amazon-FMR. Die Lizenzbedingungen stammen aus PPC Land und wurden nicht am Lizenztext geprüft."
+  },
+  {
+    "id": "audio-gemini-4-live-2026-12-02",
+    "date": "2026-12-02",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Gemini 4 Live & Gemini 4 Live Translate",
+    "org": "Google",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Zwei Echtzeit-Sprachmodelle, in der Modellkarte gemeinsam als „Gemini 4 Audio“ geführt und laut Google auf Gemini 3 Pro aufgesetzt, mit erweiterten Fähigkeiten aus Gemini 4 Hydrogen. Gemini 4 Live verkürzt die Zeit bis zum ersten Ton gegenüber Gemini 3.8 Live um mehr als das Dreifache auf 0,39 Sekunden (vorher über eine Sekunde), hat eine einstellbare Denkstufe und erreicht bei hoher Denkstufe 79,6 % auf Tau Voice v2 (Gemini 3.8 Live: 65,1 %). Neu sind proaktives Video (das Modell verfolgt eine Kamera oder einen Bildschirm und meldet sich von selbst, wenn sich die Szene ändert; per Schalter in AI Studio, in der Live API als Vorschau), das Nachbilden eigener Stimmen für Tier-3-Projekte mit Einwilligungsprüfung und visuelle Antworten in Search Live. Gemini 4 Live Translate übersetzt Sprache live in über 70 Sprachen und senkt die Startverzögerung von über drei auf unter zwei Sekunden, mit genauerer Übersetzung und Echo-Unterdrückung für Lautsprecher und Brillen. Beide bringen über 2.000 vorgefertigte Stimmen für Entwickler mit. Eingabe bis 128K Token (Live: Ton, Bild, Video, Text; Translate: Ton), Ausgabe Ton und Text bis 64K. Live läuft ab dem Starttag in der Gemini-App, in Antigravity (Sprachmodus in Desktop-App und CLI) und als Vorschau in AI Studio und der Live API, Search Live folgt in den kommenden Wochen; Translate rollt in Google Translate (Android und iOS, mit beliebigen Kopfhörern) und Google Meet aus. Jede Tonspur trägt ein SynthID-Wasserzeichen.",
+    "whyItMattered": "Bei Sprachagenten war bisher die Wahl zwischen schnell und klug: Gemini 3.8 Live Extended Thinking kaufte im September Reasoning mit über einer Sekunde Wartezeit bis zum ersten Ton. Gemini 4 Live löst den Zielkonflikt nach Googles Zahlen weitgehend auf, mit 0,39 Sekunden bis zum ersten Ton und zugleich 14,5 Punkten mehr auf Tau Voice v2. Proaktives Video verschiebt die Rolle des Modells vom Antworten zum Beobachten: Der Dienst Aira, der blinde und sehbehinderte Menschen per Live-Video mit menschlichen Beschreibern verbindet, testet einen Prototyp, der neue Dinge im Bild von selbst ansagt. Und Google bringt beide Modelle direkt in die eigenen Massenprodukte (Gemini-App, Suche, Translate, Meet) und auf die eigene Brille mit Gemini, die am 10.12. in den Handel kommt. Alle Vergleichswerte sind Herstellerangaben.",
+    "firstOfKind": "",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "https://deepmind.google/models/model-cards/gemini-4-audio/"
+    ],
+    "disputed": false,
+    "note": "Verfasst haben die Ankündigung Bo Li (Principal Research Scientist) und Evan Crew für das Gemini-Audio-Team. Für Unternehmen kommen beide Modelle laut Google „bald“ über Gemini for business; die Brille mit Gemini (Vorbestellung ab sofort, im Handel ab 10.12.2026, Translate zunächst in den USA und Korea) hat keinen eigenen Eintrag. Preise nennt die Ankündigung nicht. Wie schon bei Gemini 3.8 Audio übernimmt die Modellkarte die Frontier-Safety-Bewertung von Vorgängermodellen (Gemini 3.7 Flash und Gemini 4 Hydrogen), weil Gemini 4 Audio laut Google keine bedeutsamen neuen Fähigkeiten hat.",
+    "verificationNote": "Datum 02.12.2026 doppelt belegt: Der Blogbeitrag trägt die Datumszeile „Dec 02, 2026“ („Today we're announcing“), die DeepMind-Modellkarte „Published 2 December 2026“. Latenz (0,39 Sekunden, mehr als dreimal schneller als 3.8 Live), Tau Voice v2 (79,6 % gegen 65,1 %, bei hoher Denkstufe), die Translate-Werte (über 70 Sprachen, Start unter zwei statt über drei Sekunden) und die über 2.000 Stimmen stammen aus dem Blogbeitrag; Kontext- und Ausgabelängen sowie die Modellbasis aus der Modellkarte. Alle Leistungswerte sind Googles eigene Messungen und wurden nicht an einer unabhängigen Rangliste (etwa Artificial Analysis) geprüft; die Aussagen zur Pareto-Front bei Übersetzung (1.500 Sprachsegmente, 12 Sprachpaare aus FLORAS, ACL 60/60 und MCIF) und zur Führung auf OmniInteract und ProactiveVideoQA nennt Google ohne Zahlen. Ein Eintrag für beide Modelle, wie bei Gemini 3.8 Live, weil die Modellkarte sie gemeinsam führt. Kein firstOfKind: Live-Sprachübersetzung und Sprachagenten mit Videoeingabe stehen in diesem Datensatz schon vorher."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "3. Dezember 2026",
+  lastVerified: "4. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-03",
+  lastVerifiedISO: "2026-12-04",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 348,
+  total: 349,
   placeholder: false,
 };
