@@ -6791,6 +6791,49 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Verfasst haben die Ankündigung Bo Li (Principal Research Scientist) und Evan Crew für das Gemini-Audio-Team. Für Unternehmen kommen beide Modelle laut Google „bald“ über Gemini for business; die Brille mit Gemini (Vorbestellung ab sofort, im Handel ab 10.12.2026, Translate zunächst in den USA und Korea) hat keinen eigenen Eintrag. Preise nennt die Ankündigung nicht. Wie schon bei Gemini 3.8 Audio übernimmt die Modellkarte die Frontier-Safety-Bewertung von Vorgängermodellen (Gemini 3.7 Flash und Gemini 4 Hydrogen), weil Gemini 4 Audio laut Google keine bedeutsamen neuen Fähigkeiten hat.",
     "verificationNote": "Datum 02.12.2026 doppelt belegt: Der Blogbeitrag trägt die Datumszeile „Dec 02, 2026“ („Today we're announcing“), die DeepMind-Modellkarte „Published 2 December 2026“. Latenz (0,39 Sekunden, mehr als dreimal schneller als 3.8 Live), Tau Voice v2 (79,6 % gegen 65,1 %, bei hoher Denkstufe), die Translate-Werte (über 70 Sprachen, Start unter zwei statt über drei Sekunden) und die über 2.000 Stimmen stammen aus dem Blogbeitrag; Kontext- und Ausgabelängen sowie die Modellbasis aus der Modellkarte. Alle Leistungswerte sind Googles eigene Messungen und wurden nicht an einer unabhängigen Rangliste (etwa Artificial Analysis) geprüft; die Aussagen zur Pareto-Front bei Übersetzung (1.500 Sprachsegmente, 12 Sprachpaare aus FLORAS, ACL 60/60 und MCIF) und zur Führung auf OmniInteract und ProactiveVideoQA nennt Google ohne Zahlen. Ein Eintrag für beide Modelle, wie bei Gemini 3.8 Live, weil die Modellkarte sie gemeinsam führt. Kein firstOfKind: Live-Sprachübersetzung und Sprachagenten mit Videoeingabe stehen in diesem Datensatz schon vorher."
+  },
+  {
+    "id": "text-minicpm5-15b-a2-5b-2026-12-03",
+    "date": "2026-12-03",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "MiniCPM5-15B-A2.5B",
+    "org": "OpenBMB (Tsinghua NLP Lab & ModelBest)",
+    "house": "OpenBMB",
+    "license": "open",
+    "capability": "Sparse Mixture-of-Experts-Modell für Agenten auf dem Gerät: 15 Mrd. Parameter gesamt, 2,5 Mrd. aktiv je Token (Artificial Analysis misst 2,77 Mrd.), 28 Schichten mit 160 gerouteten Experten (16 aktiv plus ein geteilter), 524.288 Token Kontext, nur Text, mit zuschaltbarem Denkmodus. Gewichte unter Apache 2.0 auf Hugging Face und ModelScope, dazu Base-, Midtrain- und SFT-Checkpoints sowie GGUF-, MLX- und GPTQ-Fassungen; Teile der Trainingsdaten veröffentlicht OpenBMB mit (Ultra-FineWeb, UltraData). Auf einem iPhone 18 Pro Max erreicht es laut OpenBMB 52 Token pro Sekunde, mit rund 3 GB Speicher noch 30. Es arbeitet mit Agenten-Umgebungen wie Codex, Claude Code und WorkBuddy. Im offiziellen Finale der Chinesischen Mathematik-Olympiade 2026 erhielt es eine Goldmedaillen-Zertifizierung (123 von 126 Punkten); bei der IMO 2026 kam es in OpenBMBs eigener Auswertung auf 32 Punkte über der Goldgrenze von 29.",
+    "whyItMattered": "Agentenarbeit wandert aufs Telefon: Ein Modell mit 2,5 Mrd. aktiven Parametern, das in rund 3 GB Speicher läuft, kommt unabhängig gemessen auf 11 im Artificial Analysis Intelligence Index, den höchsten Wert aller offenen Modelle unter 4 Mrd. aktiven Parametern, vor Metas Muse Glimmer 30B (6) mit 91 % weniger aktiven Parametern. Auf AA-Omniscience, das Halluzinationen bestraft, liegt es mit -2 vor Qwen3.8-27B (-6). OpenBMB nennt es außerdem das erste Modell für Endgeräte auf IMO-Goldniveau; diese Wertung ist eine Selbstauswertung, nur das CMO-Gold ist offiziell bestätigt.",
+    "firstOfKind": "",
+    "sources": [
+      "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "https://github.com/OpenBMB/MiniCPM",
+      "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters"
+    ],
+    "disputed": true,
+    "note": "OpenBMB ist ein Labor, das das NLP-Labor der Tsinghua-Universität und das Unternehmen ModelBest gemeinsam gegründet haben. Die kleineren MiniCPM5-1B und MiniCPM5-2B (laut Opper rund drei Monate früher) haben keinen eigenen Eintrag.",
+    "verificationNote": "Datum 03.12.2026 nach OpenBMBs Ankündigung, wie sie Crypto Briefing, AlphaSignal, Daily AI Brief und AICoder am 03.12. wiedergeben, und dem Commit „docs: add MiniCPM5-15B-A2.5B deployment, fine-tuning and agent skills“ im MiniCPM-Repository vom 03.12. Disputed, weil der Artikel von Artificial Analysis die Datumszeile „December 2, 2026“ trägt, also einen Tag vor der Veröffentlichung liegt (vermutlich Vorabzugang); ein Datum in der Modellkarte selbst wurde nicht gefunden. Architektur, Lizenz (Apache 2.0, Abschnitt „License“), Gerätegeschwindigkeit, CMO- und IMO-Werte stammen aus der Hugging-Face-Modellkarte; die Gerätewerte und die IMO-Wertung sind Herstellerangaben. Intelligence Index, aktive Parameter (2,77 Mrd.), Omniscience und der Vergleich mit Muse Glimmer stammen aus dem Artikel von Artificial Analysis. Ein in der Presse genannter SWE-Bench-Verified-Wert (68,4) wurde nicht an der Modellkarte geprüft und steht deshalb nicht im Eintrag."
+  },
+  {
+    "id": "text-qwen4-35b-a3b-2026-12-04",
+    "date": "2026-12-04",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Qwen4-35B-A3B",
+    "org": "Alibaba (Qwen)",
+    "house": "Alibaba",
+    "license": "open",
+    "capability": "Erstes offenes Modell der Qwen4-Reihe, unter Apache 2.0: Mixture-of-Experts mit 35 Mrd. Parametern und 3 Mrd. aktiv, dazu 20 Mrd. N-Gramm-Embeddings und 2 Mrd. für Multi-Token-Prediction (daher die 57 Mrd., die Hugging Face und Artificial Analysis anzeigen). Die Architektur mischt lineare Attention (Gated DeltaNet) mit einer eigenen Sparse Attention im Verhältnis 3 zu 1 und erreicht so nativ 1.048.576 Token Kontext bei deutlich kleinerem Cache; 256 Experten, davon 8 geroutet plus einer geteilt. Eingabe Text, Bild und Video über einen Vision-Encoder, Ausgabe Text, mit Denkmodus. Gewichte in BF16 und FP8 auf Hugging Face; vLLM, SGLang, llama.cpp, Ollama und MLX unterstützen es ab dem ersten Tag. Gehostet über Qwen Cloud als qwen4-35b-a3b, laut Artificial Analysis für 0,06 $ Eingabe und 0,36 $ Ausgabe je 1 Mio. Token.",
+    "whyItMattered": "Zweieinhalb Wochen nach dem geschlossenen Qwen4-Max hält Alibaba die Zusage, die kleineren Qwen4-Modelle offen zu legen, und liefert die neue Architektur mit 1 Mio. Token Kontext in einer Größe, die auf einem einzelnen Rechner läuft. Unabhängig gemessen erreicht es 25 im Artificial Analysis Intelligence Index (Stufe Xhigh), weit über dem Median von 9 für offene Modelle zwischen 40 und 150 Mrd. Parametern. Der Preis dafür ist Ausführlichkeit: Für den Index erzeugte es 175 Mio. Ausgabetoken (Median 95,9 Mio.) und braucht 14,3 Minuten je Aufgabe (Median 5,3).",
+    "firstOfKind": "",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/blog/qwen4",
+      "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+      "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    ],
+    "disputed": false,
+    "note": "Folgt auf Qwen4-Max (16.11.2026, geschlossen). Laut Modellkarte ist die offene Qwen4-Reihe „now on its way“; weitere Größen nennt sie nicht.",
+    "verificationNote": "Datum 04.12.2026 aus dem Beitrag des offiziellen Qwen-Kontos auf X (04.12.2026, 02:06 UTC, nach WenTuo), dem Hugging-Face-Blogbeitrag „Welcome Qwen 4“ und dem vLLM-Beitrag zur Unterstützung ab dem ersten Tag (beide 04.12.); Artificial Analysis nennt ebenfalls den 4. Dezember 2026. Architektur, Parameter, Kontext und Lizenz aus der Hugging-Face-Modellkarte; die Diskrepanz zwischen 35 und 57 Mrd. Parametern erklärt die Modellkarte selbst (35 Mrd. Sprachmodell plus 20 Mrd. N-Gramm-Embedding plus 2 Mrd. MTP). Intelligence Index, Tokenverbrauch, Zeit je Aufgabe und Preise stammen von der Modellseite bei Artificial Analysis und sind unabhängige Messungen. Die Benchmarktabelle der Modellkarte wurde nicht ausgewertet; die Aussage aus der Presse, es erreiche Qwen3.8-Flash-Next bei einem Drittel der Größe, wurde nicht an einer Qwen-Quelle geprüft und steht deshalb nicht im Eintrag."
   }
 ];
 
@@ -6800,6 +6843,6 @@ export const dataMeta = {
   lastVerifiedISO: "2026-12-04",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 349,
+  total: 351,
   placeholder: false,
 };
