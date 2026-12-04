@@ -5703,6 +5703,29 @@ export const entries: Entry[] = [
     "verificationNote": "Datum 01.10.2026 gegen den microsoft.ai-Beitrag („October 1, 2026“) und die Modellkarte („Last updated: October 1st, 2026“) bestätigt; Preis $0,54/Stunde bis 31.12.2026, 60 Sprachen (Liste gelesen), Zugangswege und Regionen (Central US, Sweden Central, Southeast Asia; East US 2 „coming soon“) stimmen mit Microsoft Learn überein. Status laut Learn: Public Preview ohne SLA. Die Wortfehlerraten und der Platz 1 stammen aus Microsofts eigener Modellkarte bzw. dem Blogbeitrag, die sich auf Artificial Analysis berufen; die Artificial-Analysis-Seite selbst (artificialanalysis.ai/speech-to-text) zeigte im Abruf nur das Batch-AA-WER-Ranking, die Streaming-Rangliste mit MAI-Transcribe-2-Streaming konnte nicht eigenständig bestätigt werden. Die Aussage „2x schneller als der nächste Konkurrent“ ist eine interne Herstellermessung. Deshalb disputed: Kernzahlen nur herstellerseitig belegt, Datum und Spezifikationen dagegen primär bestätigt. Slator (05.10.2026) wiederholt die Ranking-Aussage als Microsofts Angabe."
   },
   {
+    "id": "image-flux-3-image-2026-10-01",
+    "date": "2026-10-01",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "FLUX 3 Image",
+    "org": "Black Forest Labs",
+    "house": "Black Forest Labs",
+    "license": "closed",
+    "capability": "Der Bildteil des multimodalen FLUX 3: Text-zu-Bild, Bildbearbeitung und Kompositionen aus bis zu 10 Referenzbildern über einen einzigen Endpunkt, wobei der Prompt entscheidet, ob generiert oder bearbeitet wird. Kern ist Layoutsteuerung per Bounding Box: Dem Prompt hängt eine JSON-Tabelle an, in der jedes Element eine eigene ID, eine Box auf einem Raster von 0 bis 1000 und eine Beschreibung bekommt. Dieselben Boxen steuern die Bearbeitung, sodass sich mehrere Elemente in einem Durchgang umfärben, ersetzen, verschieben oder entfernen lassen, ohne den Rest des Bildes neu zu erzeugen. Ausgabe nativ in 2K und 4K (bis etwa 5.456 × 3.072 Pixel, rund 16,8 Megapixel) in 15 Seitenverhältnissen. Preis 0,048 US-Dollar pro Bild bei 1K, 0,10 bei 2K und 0,607 bei 4K; über die BFL-API und im Playground.",
+    "whyItMattered": "Macht aus Bildgenerierung eine planbare Komposition: Statt so lange neu zu würfeln, bis Überschrift, Produkt oder Gesicht an der richtigen Stelle sitzen, legt man jedes Element fest und bearbeitet danach gezielt einzelne Boxen, über mehrere Runden hinweg, ohne dass das übrige Bild wegdriftet. BFL zielt damit ausdrücklich auf Agenten, die ein Layout erst planen und dann rendern lassen. Unabhängig eingeordnet liegt es bei Artificial Analysis mit einem Elo von 1115 auf Platz 21 der Text-zu-Bild-Rangliste, rund 93 Punkte vor FLUX.2 [max], aber deutlich hinter den GPT-Image-Modellen von OpenAI.",
+    "firstOfKind": "",
+    "sources": [
+      "https://bfl.ai/models/flux-3-image",
+      "https://docs.bfl.ml/release-notes",
+      "https://bfl.ai/pricing",
+      "https://the-decoder.com/black-forest-labs-launches-flux-3-image-with-multi-step-editing-that-leaves-the-rest-of-your-picture-alone/",
+      "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+    ],
+    "disputed": false,
+    "note": "Keine offenen Gewichte: Unternehmen können FLUX 3 Image unter einer kommerziellen Gewichtslizenz selbst betreiben und feinabstimmen. Die offene Variante erschien zwei Wochen später als FLUX 3 Image Klein (eigener Eintrag).",
+    "verificationNote": "Datum 01.10.2026 über den Beitrag von Black Forest Labs auf X („Introducing FLUX 3 Image“, 01.10.2026, 19:00 UTC, per Suchindex; der Post selbst wurde nicht geladen), The Decoder (02.10.2026, „Black Forest Labs has released Flux 3 Image“) und The Studio Desk (02.10.2026, „launched October 1“). BFL hat keinen eigenen Blogbeitrag dazu; Funktionen stammen von der BFL-Modellseite und dem Eintrag in den API-Release-Notes (ohne Datum), Preise von der BFL-Preisseite und der Studio-Desk-Übersicht (50 % Startrabatt bis 08.10.2026). Die Pixelanteile, die bei BFLs Beispielbearbeitungen unverändert blieben (laut TechTimes 67,8 bis 89,7 %), sind Herstellerbeispiele und stehen nicht im Eintrag; die Boxen sind laut BFL Platzierungshilfe, keine harte Maske. Elo und Rang am 04.12.2026 von Artificial Analysis abgelesen (1115 ±12, Platz 21; FLUX.2 [max] 1022); zum Start war das Modell dort noch nicht gelistet. Kein firstOfKind: Ob vor FLUX 3 Image kein öffentlich verfügbares Modell Layouts per Bounding Box im Prompt annahm, ließ sich nicht belegen."
+  },
+  {
     "id": "text-reflection-beam-2026-10-05",
     "date": "2026-10-05",
     "datePrecision": "day",
@@ -5953,6 +5976,29 @@ export const entries: Entry[] = [
     "disputed": true,
     "note": "Gewichte öffentlich auf Hugging Face (Zugriff nach Formular), aber unter der Muse Model License, nicht OSI-konform: Hinweis „Built with Muse Spark Open“ in jedem Produkt, das Modell oder Derivate nutzt; wer mit Konzernverbund über 20 Mio. US-Dollar Jahresumsatz Modelle als Dienst (API) anbietet, braucht einen separaten Vertrag mit Meta; nicht für Personen unter 18 Jahren vorgesehen. Lokal nur mit viel Speicher: mindestens 700 GB (NVFP4) beziehungsweise 2 TB (BF16) GPU-Speicher laut Modellkarte; die von Meta genannte Mac-Konfiguration war zum Start noch nicht im Handel.",
     "verificationNote": "Datum 15.10.2026 gegen den Meta-Research-Blogbeitrag, die Modellkarte („Date of Release: October 15th, 2026“), die Lizenzdatei, den Hugging-Face-Blog und TechCrunch bestätigt. Gewichte tatsächlich öffentlich geprüft (Repositorys Muse-Spark-Open-816B-A42B und -NVFP4 unter meta-models, Zugriff nach Formular); das Anlagedatum der Repositorys wurde nicht geprüft. „open“ ist im Sinne offener Gewichte mit Nutzungsbeschränkung gesetzt, wie bei FLUX 3 Action; der Wortlaut der Nutzungsrichtlinie (Anhang A) wurde nicht gelesen. Parameter, Kontext und Architektur sind Herstellerangaben aus der Modellkarte. Benchmarks: Alle Tabellenwerte sind Herstellerangaben, die Harnesse unterscheiden sich je Modell. Unabhängig bestätigt ist nur der Intelligence-Index-Wert 39 durch die Modellseite von Artificial Analysis. Disputed bleibt der Anspruch „most capable US open-weight model“: Er ist Metas Formulierung (TechCrunch zitiert ihn als Herstellerclaim), stützt sich nur auf den Vergleich mit Inkling und Nemotron 3 Ultra, und ob es ein anderes, stärkeres offenes US-Modell gibt, wurde nicht systematisch geprüft. Die Aussage, es sei von Muse Spark abgeleitet, stammt von Meta; Berichte über einen späteren Checkpoint (Spark 1.3) sind nur sekundär und nicht aufgenommen. Hosting-Preise aus VentureBeat, Artificial Analysis und OpenRouter-Listings übereinstimmend. Meta kündigt eine ausführliche Evaluierung an."
+  },
+  {
+    "id": "image-flux-3-image-klein-2026-10-15",
+    "date": "2026-10-15",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "FLUX 3 Image Klein",
+    "org": "Black Forest Labs",
+    "house": "Black Forest Labs",
+    "license": "open",
+    "capability": "Offene Fassung von FLUX 3 Image mit 5,6 Mrd. Parametern im Bildtransformer (Textencoder Qwen3-VL-4B-Instruct separat): Text-zu-Bild, Bildbearbeitung und Kompositionen aus bis zu 10 Referenzbildern in einem Satz Gewichte, mit nativer 4K-Ausgabe und denselben Bounding Boxes im Prompt wie das große Modell. Veröffentlicht als undestillierte Base-Fassung (50 Schritte) für Feinabstimmung und LoRA-Training und als auf 16 Schritte destillierte Fassung, dazu FP8-, INT8- und NVFP4-Builds, die mit NVIDIA entstanden. Die Gewichte brauchen 11,2 GB in BF16 und 5,6 GB in FP8; mit INT8 läuft es laut BFL auf GeForce-RTX-Karten ab 8 GB VRAM und erzeugt ein 1-Megapixel-Bild in rund 4 Sekunden auf einer RTX 5090 und unter 9 Sekunden auf einer RTX 4070. Über die BFL-API ab 0,009 US-Dollar pro 1K-Bild; ab dem ersten Tag in ComfyUI, Diffusers, TensorRT-LLM, SGLang Diffusion und vLLM-Omni.",
+    "whyItMattered": "Bringt die Layout- und Bearbeitungssteuerung von FLUX 3 Image zwei Wochen nach dessen Start auf Consumer-Grafikkarten und zu einem Fünftel des API-Preises. Gegenüber FLUX.2 [klein] 9B meldet BFL 91 Elo mehr bei Text-zu-Bild und 70 mehr bei der Bearbeitung mit 38 % weniger Parametern. Den Anspruch, unter offenen Modellen auf Platz 1 zu liegen, stützt BFL nur auf eigene Tests; bei Artificial Analysis liegt Klein mit 1040 Elo auf Platz 32 der Text-zu-Bild-Rangliste, knapp hinter Qwen-Image-2.1 (1049) und hinter den offenen Modellen Ming-Image-0.2-Design und H3-Image, aber über Krea 2 Large und deutlich über FLUX.2 [klein] 9B (931).",
+    "firstOfKind": "",
+    "sources": [
+      "https://bfl.ai/blog/flux-3-image-klein",
+      "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md",
+      "https://docs.bfl.ml/release-notes",
+      "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+    ],
+    "disputed": false,
+    "note": "Gewichte offen auf Hugging Face, aber unter der FLUX Kommunity License v1.0: frei für nicht-kommerzielle Nutzung; kommerzielle Nutzung der erzeugten Bilder nur für Nutzer mit weniger als 5 Mio. US-Dollar Jahresumsatz (inkl. verbundener Unternehmen), sonst Lizenz über BFL. Kommerzielles Feinabstimmen oder Weitergeben deckt die Ausnahme nicht. Der empfohlene Prompt-Upsampler ist ein separates Modell (18,8 GB).",
+    "verificationNote": "Datum 15.10.2026 aus dem BFL-Blogbeitrag „FLUX 3 Image Klein“ („Today we are releasing“, Metadaten 15.10.2026, 15:00 UTC) und dem Bericht von NYU Shanghai RITS („On October 15, 2026“, 16.10.); die Hugging-Face-Repositories zeigen Änderungen ab dem Abend des 15.10. Parameter, Checkpoints, Speicherbedarf, GPU-Zeiten (von NVIDIA gemessen) und API-Preis aus Blogbeitrag, Modellkarte und Release-Notes; Lizenzbedingungen aus der Modellkarte. Die Ranglisten- und Latenzvergleiche im Blog sind BFLs eigene Auswertung, wobei Klein auf BFLs Servern und die Vergleichsmodelle vom Client aus gemessen wurden. Elo und Rang am 04.12.2026 von Artificial Analysis abgelesen (1040 ±11, Platz 32; Qwen-Image-2.1 1049, Ming-Image-0.2-Design 1095, H3-Image 1067, Krea 2 Large 1036, FLUX.2 [klein] 9B 931). „open“ im Sinne offener Gewichte mit Nutzungsbeschränkung, wie bei FLUX 3 Action und FLUX.1 Kontext [dev] im Datensatz."
   },
   {
     "id": "text-deepseek-v4-1-flash-1017-2026-10-17",
@@ -6802,7 +6848,7 @@ export const entries: Entry[] = [
     "house": "Black Forest Labs",
     "license": "closed",
     "capability": "Bildgenerierung und -bearbeitung in einem Modell, ausgelegt auf Tempo: laut BFL rund 3 Sekunden für ein Bild mit 1 Megapixel (Text-zu-Bild 2,7 s im Modus fast, 3,2 s im Modus quality; Bearbeitungen 4,0 bzw. 4,5 s) und bis zu 4K (16,8 Megapixel) in 13 bis 20,5 Sekunden. Neu ist maskenbasiertes Editieren: Man malt den zu ändernden Bereich an, beschreibt die Änderung, und alle Pixel außerhalb der Maske bleiben unverändert. Dazu bis zu 10 Referenzbilder für konsistente Personen und Produkte, 1 bis 32 Bounding Boxes zum Platzieren, Verschieben oder Entfernen von Objekten, Farbangaben per Hex-Code, Text im Bild ändern oder übersetzen in der vorhandenen Schrift sowie optionale Websuche für reale Motive. Zwei Modi mit identischem Funktionsumfang: fast für 0,015 US-Dollar und quality für 0,030 US-Dollar pro Bild mit 1 Megapixel, Referenzbilder inklusive. Verfügbar im Image Studio von BFL und über die BFL-API, nicht als offene Gewichte.",
-    "whyItMattered": "Kostet weniger als ein Drittel des sieben Wochen älteren FLUX 3 Image (0,048 US-Dollar bei 1 Megapixel; bei 4K 0,11 statt 0,607 US-Dollar im Modus fast) und ist laut BFL zugleich besser: In Elo-Ranglisten von Artificial Analysis soll es 14 Plätze über FLUX 3 Image und vor Googles Nano Banana 2.1 liegen, das 0,0336 US-Dollar pro Bild kostet. Damit verschiebt Black Forest Labs die Abwägung zwischen Qualität, Tempo und Preis für Massenanwendungen wie ganze Produktkataloge oder virtuelle Anproben. Die Maske macht Korrekturen an freigegebenen Bildern verlässlich, weil der Rest des Bildes garantiert unangetastet bleibt, statt nur „möglichst ähnlich“ neu erzeugt zu werden.",
+    "whyItMattered": "Kostet weniger als ein Drittel des neun Wochen älteren FLUX 3 Image (0,048 US-Dollar bei 1 Megapixel; bei 4K 0,11 statt 0,607 US-Dollar im Modus fast) und ist laut BFL zugleich besser: In Elo-Ranglisten von Artificial Analysis soll es 14 Plätze über FLUX 3 Image und vor Googles Nano Banana 2.1 liegen, das 0,0336 US-Dollar pro Bild kostet. Damit verschiebt Black Forest Labs die Abwägung zwischen Qualität, Tempo und Preis für Massenanwendungen wie ganze Produktkataloge oder virtuelle Anproben. Die Maske macht Korrekturen an freigegebenen Bildern verlässlich, weil der Rest des Bildes garantiert unangetastet bleibt, statt nur „möglichst ähnlich“ neu erzeugt zu werden.",
     "firstOfKind": "",
     "sources": [
       "https://bfl.ai/blog/flux-3-1",
@@ -6812,7 +6858,7 @@ export const entries: Entry[] = [
     ],
     "disputed": false,
     "note": "Zum Start 50 % Rabatt bis 17. Dezember 2026 und 25 % bis 31. Dezember 2026. Gewichte veröffentlicht BFL nicht; Unternehmen können FLUX-Gewichte aber lizenzieren und auf eigene Daten feinabstimmen.",
-    "verificationNote": "Datum 03.12.2026 aus dem BFL-Blogbeitrag „Introducing FLUX 3.1 Image“ (datiert 3. Dezember 2026) und den API-Release-Notes (Endpunkt POST /v1/flux-3.1-image allgemein verfügbar, Rabatt ab 3. Dezember); Unite.AI, Aiholics und AlphaSignal berichten am selben Tag. Preise, Modi, Grenzen (10 Referenzbilder bzw. 9 mit Maske, 1 bis 32 Bounding Boxes, 0,25 bis 16,82 Megapixel) und der Vergleichspreis von FLUX 3 Image gegen Preisseite und Release-Notes geprüft. Die Zeiten sind Herstellermessungen; den Bereich 13 bis 20,5 Sekunden bei 4K nennt BFLs eigenes Diagramm laut Aiholics, der Fließtext sagt „unter 15 Sekunden“. Die Qualitätsaussage ist nicht unabhängig nachprüfbar: BFL nennt keine Elo-Werte, und die Text-zu-Bild-Rangliste von Artificial Analysis führt FLUX 3.1 am 04.12.2026 noch nicht (FLUX 3 Image dort auf Platz 21 mit 1115, Nano Banana 2.1 auf Platz 8 mit 1174). Preis von Nano Banana 2.1 aus dessen Eintrag (1K-Bild). FLUX 3 Image und FLUX 3 Image Klein (beide Oktober 2026) sind im Datensatz noch nicht erfasst."
+    "verificationNote": "Datum 03.12.2026 aus dem BFL-Blogbeitrag „Introducing FLUX 3.1 Image“ (datiert 3. Dezember 2026) und den API-Release-Notes (Endpunkt POST /v1/flux-3.1-image allgemein verfügbar, Rabatt ab 3. Dezember); Unite.AI, Aiholics und AlphaSignal berichten am selben Tag. Preise, Modi, Grenzen (10 Referenzbilder bzw. 9 mit Maske, 1 bis 32 Bounding Boxes, 0,25 bis 16,82 Megapixel) und der Vergleichspreis von FLUX 3 Image gegen Preisseite und Release-Notes geprüft. Die Zeiten sind Herstellermessungen; den Bereich 13 bis 20,5 Sekunden bei 4K nennt BFLs eigenes Diagramm laut Aiholics, der Fließtext sagt „unter 15 Sekunden“. Die Qualitätsaussage ist nicht unabhängig nachprüfbar: BFL nennt keine Elo-Werte, und die Text-zu-Bild-Rangliste von Artificial Analysis führt FLUX 3.1 am 04.12.2026 noch nicht (FLUX 3 Image dort auf Platz 21 mit 1115, Nano Banana 2.1 auf Platz 8 mit 1174). Preis von Nano Banana 2.1 aus dessen Eintrag (1K-Bild)."
   },
   {
     "id": "text-minicpm5-15b-a2-5b-2026-12-03",
@@ -6865,6 +6911,6 @@ export const dataMeta = {
   lastVerifiedISO: "2026-12-04",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 352,
+  total: 354,
   placeholder: false,
 };
