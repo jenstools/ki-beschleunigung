@@ -84,6 +84,18 @@ export function Closing({
               </p>
             </li>
           ))}
+          <li>
+            <Link
+              href="/haus"
+              className="font-display text-2xl font-bold leading-tight tracking-tight text-brand-deep underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+            >
+              Alle KI-Labore im Vergleich
+            </Link>
+            <p className="mt-1 text-[15px] leading-snug text-ink-soft">
+              Wer wie viele Releases veröffentlicht hat — mit einer eigenen Seite
+              pro Labor und pro Modell.
+            </p>
+          </li>
         </ul>
       </nav>
 

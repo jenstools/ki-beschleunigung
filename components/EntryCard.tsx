@@ -4,6 +4,8 @@ import { dayNumber, domainOf, monthYear } from "@/lib/metrics";
 import { MODALITY_COLOR, modalityTint } from "@/lib/ui";
 import { logoSrc } from "@/lib/logos";
 import { providerDomain } from "@/lib/providers";
+import { modelPath } from "@/lib/paths";
+import Link from "next/link";
 
 /** German abbreviations whose trailing period must not end the teaser sentence. */
 const ABBREV =
@@ -203,6 +205,16 @@ export function EntryCard({ entry }: { entry: Entry }) {
                 ))}
               </div>
             ) : null}
+            {/* The crawlable path from the timeline to each release's own
+                page. Kept to one short link: it repeats on all 349 cards. */}
+            {personal ? null : (
+              <Link
+                href={modelPath(entry.id)}
+                className="mt-2.5 inline-block font-mono text-[10px] uppercase tracking-wide text-brand-deep underline"
+              >
+                Mehr zu {entry.name} →
+              </Link>
+            )}
           </div>
         </details>
       ) : (
