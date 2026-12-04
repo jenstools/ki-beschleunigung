@@ -170,6 +170,8 @@ const DOMAIN: Record<string, string> = {
   // Ergo is announced on aboutamazon.com, but the house is the company and its
   // recognisable mark is amazon.com's favicon (fetched to public/logos/amazon.png).
   Amazon: "amazon.com",
+  // OpenBMB's own site; its models ship on Hugging Face and GitHub under OpenBMB.
+  OpenBMB: "openbmb.cn",
 };
 
 /** Domain for a house (for favicon logos); empty string when none is recorded. */
@@ -258,6 +260,9 @@ const COUNTRY: Record<string, string> = {
   // the company is a Tsinghua spin-out. The Singapore-datelined PRNewswire copy
   // is the Vidu brand's international arm, not the headquarters.
   ShengShu: "CN",
+  // Artificial Analysis (02.12.2026): "a China-based lab jointly founded by Tsinghua
+  // University's NLP Lab and ModelBest Inc."
+  OpenBMB: "CN",
   // Europe
   "Stability AI": "GB",
   Recraft: "GB",
