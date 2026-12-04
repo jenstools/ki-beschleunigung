@@ -6793,6 +6793,28 @@ export const entries: Entry[] = [
     "verificationNote": "Datum 02.12.2026 doppelt belegt: Der Blogbeitrag trägt die Datumszeile „Dec 02, 2026“ („Today we're announcing“), die DeepMind-Modellkarte „Published 2 December 2026“. Latenz (0,39 Sekunden, mehr als dreimal schneller als 3.8 Live), Tau Voice v2 (79,6 % gegen 65,1 %, bei hoher Denkstufe), die Translate-Werte (über 70 Sprachen, Start unter zwei statt über drei Sekunden) und die über 2.000 Stimmen stammen aus dem Blogbeitrag; Kontext- und Ausgabelängen sowie die Modellbasis aus der Modellkarte. Alle Leistungswerte sind Googles eigene Messungen und wurden nicht an einer unabhängigen Rangliste (etwa Artificial Analysis) geprüft; die Aussagen zur Pareto-Front bei Übersetzung (1.500 Sprachsegmente, 12 Sprachpaare aus FLORAS, ACL 60/60 und MCIF) und zur Führung auf OmniInteract und ProactiveVideoQA nennt Google ohne Zahlen. Ein Eintrag für beide Modelle, wie bei Gemini 3.8 Live, weil die Modellkarte sie gemeinsam führt. Kein firstOfKind: Live-Sprachübersetzung und Sprachagenten mit Videoeingabe stehen in diesem Datensatz schon vorher."
   },
   {
+    "id": "image-flux-3-1-image-2026-12-03",
+    "date": "2026-12-03",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "FLUX 3.1 Image",
+    "org": "Black Forest Labs",
+    "house": "Black Forest Labs",
+    "license": "closed",
+    "capability": "Bildgenerierung und -bearbeitung in einem Modell, ausgelegt auf Tempo: laut BFL rund 3 Sekunden für ein Bild mit 1 Megapixel (Text-zu-Bild 2,7 s im Modus fast, 3,2 s im Modus quality; Bearbeitungen 4,0 bzw. 4,5 s) und bis zu 4K (16,8 Megapixel) in 13 bis 20,5 Sekunden. Neu ist maskenbasiertes Editieren: Man malt den zu ändernden Bereich an, beschreibt die Änderung, und alle Pixel außerhalb der Maske bleiben unverändert. Dazu bis zu 10 Referenzbilder für konsistente Personen und Produkte, 1 bis 32 Bounding Boxes zum Platzieren, Verschieben oder Entfernen von Objekten, Farbangaben per Hex-Code, Text im Bild ändern oder übersetzen in der vorhandenen Schrift sowie optionale Websuche für reale Motive. Zwei Modi mit identischem Funktionsumfang: fast für 0,015 US-Dollar und quality für 0,030 US-Dollar pro Bild mit 1 Megapixel, Referenzbilder inklusive. Verfügbar im Image Studio von BFL und über die BFL-API, nicht als offene Gewichte.",
+    "whyItMattered": "Kostet weniger als ein Drittel des sieben Wochen älteren FLUX 3 Image (0,048 US-Dollar bei 1 Megapixel; bei 4K 0,11 statt 0,607 US-Dollar im Modus fast) und ist laut BFL zugleich besser: In Elo-Ranglisten von Artificial Analysis soll es 14 Plätze über FLUX 3 Image und vor Googles Nano Banana 2.1 liegen, das 0,0336 US-Dollar pro Bild kostet. Damit verschiebt Black Forest Labs die Abwägung zwischen Qualität, Tempo und Preis für Massenanwendungen wie ganze Produktkataloge oder virtuelle Anproben. Die Maske macht Korrekturen an freigegebenen Bildern verlässlich, weil der Rest des Bildes garantiert unangetastet bleibt, statt nur „möglichst ähnlich“ neu erzeugt zu werden.",
+    "firstOfKind": "",
+    "sources": [
+      "https://bfl.ai/blog/flux-3-1",
+      "https://docs.bfl.ml/release-notes",
+      "https://bfl.ai/pricing",
+      "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+    ],
+    "disputed": false,
+    "note": "Zum Start 50 % Rabatt bis 17. Dezember 2026 und 25 % bis 31. Dezember 2026. Gewichte veröffentlicht BFL nicht; Unternehmen können FLUX-Gewichte aber lizenzieren und auf eigene Daten feinabstimmen.",
+    "verificationNote": "Datum 03.12.2026 aus dem BFL-Blogbeitrag „Introducing FLUX 3.1 Image“ (datiert 3. Dezember 2026) und den API-Release-Notes (Endpunkt POST /v1/flux-3.1-image allgemein verfügbar, Rabatt ab 3. Dezember); Unite.AI, Aiholics und AlphaSignal berichten am selben Tag. Preise, Modi, Grenzen (10 Referenzbilder bzw. 9 mit Maske, 1 bis 32 Bounding Boxes, 0,25 bis 16,82 Megapixel) und der Vergleichspreis von FLUX 3 Image gegen Preisseite und Release-Notes geprüft. Die Zeiten sind Herstellermessungen; den Bereich 13 bis 20,5 Sekunden bei 4K nennt BFLs eigenes Diagramm laut Aiholics, der Fließtext sagt „unter 15 Sekunden“. Die Qualitätsaussage ist nicht unabhängig nachprüfbar: BFL nennt keine Elo-Werte, und die Text-zu-Bild-Rangliste von Artificial Analysis führt FLUX 3.1 am 04.12.2026 noch nicht (FLUX 3 Image dort auf Platz 21 mit 1115, Nano Banana 2.1 auf Platz 8 mit 1174). Preis von Nano Banana 2.1 aus dessen Eintrag (1K-Bild). FLUX 3 Image und FLUX 3 Image Klein (beide Oktober 2026) sind im Datensatz noch nicht erfasst."
+  },
+  {
     "id": "text-minicpm5-15b-a2-5b-2026-12-03",
     "date": "2026-12-03",
     "datePrecision": "day",
@@ -6843,6 +6865,6 @@ export const dataMeta = {
   lastVerifiedISO: "2026-12-04",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 351,
+  total: 352,
   placeholder: false,
 };
