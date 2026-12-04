@@ -320,3 +320,192 @@ export function apiDocsGraph(entries: Entry[], lastVerifiedISO: string): Json {
     ],
   };
 }
+
+// ------------------------------------------------- release and house pages
+
+function breadcrumbs(url: string, trail: { name: string; url: string }[]): Json {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumbs`,
+    itemListElement: trail.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: t.url,
+    })),
+  };
+}
+
+/**
+ * One release. The release itself is a SoftwareApplication credited to the
+ * lab (as it was published — `org`, not the canonical `house`), and the page
+ * about it is an ItemPage citing the master dataset it is a row of.
+ */
+export function modelGraph(opts: {
+  entry: Entry;
+  path: string;
+  title: string;
+  description: string;
+  houseUrl?: string;
+  lastVerifiedISO: string;
+}): Json {
+  const { entry: e, path, title, description, houseUrl, lastVerifiedISO } = opts;
+  const url = `${SITE_URL}${path}`;
+  const appId = `${url}#release`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      author(),
+      {
+        "@type": "SoftwareApplication",
+        "@id": appId,
+        name: e.name,
+        applicationCategory: "Generative KI",
+        datePublished: e.date,
+        author: {
+          "@type": "Organization",
+          name: e.org,
+          ...(houseUrl ? { url: houseUrl } : {}),
+        },
+        description: e.capability,
+        ...(e.license === "open"
+          ? { isAccessibleForFree: true, keywords: "Open Weights" }
+          : {}),
+        ...(e.sources.length ? { sameAs: e.sources } : {}),
+      },
+      {
+        "@type": "ItemPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": appId },
+        about: { "@id": appId },
+        citation: { "@id": DATASET_ID },
+        inLanguage: "de-DE",
+        dateModified: lastVerifiedISO,
+        author: { "@id": AUTHOR_ID },
+        publisher: { "@id": ORG_ID },
+        license: LICENSE.url,
+        breadcrumb: { "@id": `${url}#breadcrumbs` },
+      },
+      breadcrumbs(url, [
+        { name: "Zeitstrahl", url: SITE_URL },
+        ...(houseUrl ? [{ name: e.house, url: houseUrl }] : []),
+        { name: e.name, url },
+      ]),
+    ],
+  };
+}
+
+/** A house page: the lab, and the list of its releases in the dataset. */
+export function houseGraph(opts: {
+  house: string;
+  path: string;
+  title: string;
+  description: string;
+  domain?: string;
+  list: Entry[];
+  modelUrl: (e: Entry) => string;
+  lastVerifiedISO: string;
+}): Json {
+  const { house, path, title, description, domain, list, modelUrl, lastVerifiedISO } = opts;
+  const url = `${SITE_URL}${path}`;
+  const orgId = `${url}#organization`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      author(),
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: house,
+        ...(domain ? { sameAs: `https://${domain}` } : {}),
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": orgId },
+        mainEntity: { "@id": `${url}#list` },
+        citation: { "@id": DATASET_ID },
+        inLanguage: "de-DE",
+        dateModified: lastVerifiedISO,
+        author: { "@id": AUTHOR_ID },
+        publisher: { "@id": ORG_ID },
+        license: LICENSE.url,
+        breadcrumb: { "@id": `${url}#breadcrumbs` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${url}#list`,
+        name: title,
+        itemListOrder: "https://schema.org/ItemListOrderDescending",
+        numberOfItems: list.length,
+        itemListElement: list.map((e, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: e.name,
+          url: modelUrl(e),
+        })),
+      },
+      breadcrumbs(url, [
+        { name: "Zeitstrahl", url: SITE_URL },
+        { name: "KI-Labore", url: `${SITE_URL}/haus` },
+        { name: house, url },
+      ]),
+    ],
+  };
+}
+
+/** The `/haus` index: every lab in the dataset, by release count. */
+export function houseIndexGraph(opts: {
+  path: string;
+  title: string;
+  description: string;
+  items: { name: string; url: string }[];
+  lastVerifiedISO: string;
+}): Json {
+  const { path, title, description, items, lastVerifiedISO } = opts;
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(),
+      author(),
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": `${url}#list` },
+        citation: { "@id": DATASET_ID },
+        inLanguage: "de-DE",
+        dateModified: lastVerifiedISO,
+        author: { "@id": AUTHOR_ID },
+        publisher: { "@id": ORG_ID },
+        license: LICENSE.url,
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${url}#list`,
+        name: title,
+        numberOfItems: items.length,
+        itemListElement: items.map((it, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: it.name,
+          url: it.url,
+        })),
+      },
+    ],
+  };
+}

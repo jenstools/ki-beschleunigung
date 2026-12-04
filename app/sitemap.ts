@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { dataMeta } from "@/data/timeline";
 import { CLUSTERS } from "@/lib/clusters";
+import { HOUSES_WITH_PAGE, RELEASES, housePath, modelPath } from "@/lib/pages";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -28,5 +29,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     },
+    {
+      url: `${SITE_URL}/haus`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    // One URL per house with its own page, and one per release — both derived
+    // from the dataset, so a new entry is listed the moment it is added.
+    ...HOUSES_WITH_PAGE.map((h) => ({
+      url: `${SITE_URL}${housePath(h.house)}`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
+    ...RELEASES.map((e) => ({
+      url: `${SITE_URL}${modelPath(e.id)}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
   ];
 }

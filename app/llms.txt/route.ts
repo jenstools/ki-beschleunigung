@@ -44,6 +44,8 @@ Stand der letzten Verifikation: ${dataMeta.lastVerifiedISO}.
 - [Vollständiger Datensatz als Text](${SITE_URL}/llms-full.txt): derselbe Inhalt als Klartext für Retrieval
 - [JSON-API](${API_URL}): maschinenlesbar, kein Schlüssel nötig, CORS offen, CDN-gecacht
 - [API-Dokumentation](${SITE_URL}/api-docs): Felder, Typen, Beispiele
+- [Alle KI-Labore](${SITE_URL}/haus): Releases pro Labor; jedes Labor mit mehreren Releases hat eine eigene Seite unter ${SITE_URL}/haus/<labor>
+- Einzelseiten pro Release: ${SITE_URL}/modell/<id> (die id aus der API), mit Datum, Fähigkeit, Einordnung und Primärquellen
 
 ## Auswertungen (eigene Zahlen, nicht anderweitig publiziert)
 

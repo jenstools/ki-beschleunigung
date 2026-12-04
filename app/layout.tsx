@@ -6,7 +6,8 @@ import { SnipkiBadge } from "@/components/SnipkiBadge";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { TimeDepthGauge } from "@/components/TimeDepthGauge";
 import { ScrollAtmosphere } from "@/components/ScrollAtmosphere";
-import { dataMeta } from "@/data/timeline";
+import { dataMeta, entries } from "@/data/timeline";
+import { releases } from "@/lib/clusters";
 import { AUTHOR, LICENSE, PUBLISHER, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const display = Fraunces({
@@ -27,7 +28,8 @@ const mono = JetBrains_Mono({
 });
 
 const TITLE = "Die Beschleunigung — wie schnell sich KI wirklich bewegt";
-const DESCRIPTION = `${dataMeta.total} primärgeprüfte Releases generativer KI in Text, Bild, Video und Ton — von Ende 2022 bis heute, als scrollbare Zeitleiste. Jedes Datum gegen die Ankündigung des Labors geprüft. Frei nutzbar (CC-BY) inkl. JSON-API.`;
+// Releases only: `dataMeta.total` also counts the two personal timeline markers.
+const DESCRIPTION = `${releases(entries).length} primärgeprüfte Releases generativer KI in Text, Bild, Video und Ton — von Ende 2022 bis heute, als scrollbare Zeitleiste. Jedes Datum gegen die Ankündigung des Labors geprüft. Frei nutzbar (CC-BY) inkl. JSON-API.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
