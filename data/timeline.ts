@@ -6882,6 +6882,47 @@ export const entries: Entry[] = [
     "verificationNote": "Datum 03.12.2026 nach OpenBMBs Ankündigung, wie sie Crypto Briefing, AlphaSignal, Daily AI Brief und AICoder am 03.12. wiedergeben, und dem Commit „docs: add MiniCPM5-15B-A2.5B deployment, fine-tuning and agent skills“ im MiniCPM-Repository vom 03.12. Disputed, weil der Artikel von Artificial Analysis die Datumszeile „December 2, 2026“ trägt, also einen Tag vor der Veröffentlichung liegt (vermutlich Vorabzugang); ein Datum in der Modellkarte selbst wurde nicht gefunden. Architektur, Lizenz (Apache 2.0, Abschnitt „License“), Gerätegeschwindigkeit, CMO- und IMO-Werte stammen aus der Hugging-Face-Modellkarte; die Gerätewerte und die IMO-Wertung sind Herstellerangaben. Intelligence Index, aktive Parameter (2,77 Mrd.), Omniscience und der Vergleich mit Muse Glimmer stammen aus dem Artikel von Artificial Analysis. Ein in der Presse genannter SWE-Bench-Verified-Wert (68,4) wurde nicht an der Modellkarte geprüft und steht deshalb nicht im Eintrag."
   },
   {
+    "id": "audio-mai-transcribe-2-5-2026-12-03",
+    "date": "2026-12-03",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "MAI-Transcribe-2.5",
+    "org": "Microsoft AI",
+    "house": "Microsoft",
+    "license": "closed",
+    "capability": "Spracherkennung von Microsoft AI für 65 Sprachen mit automatischer Spracherkennung, bis zu 10.000 Bias-Keywords (Fachbegriffe, Produkt- und Eigennamen), genaueren Wort-Zeitstempeln und deutlich besserer Sprecherzuordnung: Laut Microsoft sinkt die Word Diarization Error Rate in komplexen Meetings um 66 % gegenüber MAI-Transcribe-2. Eine Stunde Audio wird in unter 6 Sekunden transkribiert, der Preis liegt bei 0,10 US-Dollar pro Audiostunde. Public Preview über Azure Speech in Microsoft Foundry, OpenRouter, Microsoft Labs und Vercel.",
+    "whyItMattered": "Microsoft beansprucht Platz 1 auf FLEURS (4,5 % mittlere Wortfehlerrate über 64 Sprachen, vor ElevenLabs Scribe v3, Gemini 3.5 Transcribe, GPT-Transcribe und Whisper v3 Large) und auf der unabhängigen Mehrsprachen-Rangliste von David AI (21 Sprachen, echte unskriptierte Gespräche). Dazu kommen Tempo (laut Microsoft fast 9-mal schneller als GPT-Transcribe) und ein Preis von 0,10 US-Dollar pro Stunde. Die größte praktische Neuerung sind die bis zu 10.000 Bias-Keywords und die Sprecherzuordnung, weil Call-Center, Meeting-Assistenten und Sprachagenten an falsch gehörten Namen und vertauschten Sprechern scheitern.",
+    "firstOfKind": "",
+    "sources": [
+      "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+    ],
+    "disputed": false,
+    "note": "Public Preview. Auf der Diarization-Rangliste von David AI liegt das Modell laut Microsoft nur auf Platz 3, bei englischen Meetings (cpWER) auf Platz 2 hinter NVIDIA Nemotron.",
+    "verificationNote": "Datum 03.12.2026 doppelt belegt: Der microsoft.ai-Beitrag trägt die Datumszeile „Dec 3, 2026“ („Today we’re releasing“), der Foundry-Blogbeitrag auf Microsoft Tech Community „Dec 03, 2026“ („now in public preview“). 65 Sprachen, 10.000 Keywords, unter 6 Sekunden pro Stunde Audio, 0,10 US-Dollar pro Stunde und die Zugangswege stehen in beiden. Alle Genauigkeits-, Tempo- und Diarization-Werte sind Herstellerangaben und wurden nicht an der Rangliste selbst nachgeprüft; die Tempoaussage beruft sich auf Speed-Faktoren von Artificial Analysis, Durchsatz und Latenz auf interne Messungen. Der Artikel nennt als Vorgänger MAI-Transcribe 2 vom 3. September 2026 (Batch)."
+  },
+  {
+    "id": "text-minimax-m4-2026-12-03",
+    "date": "2026-12-03",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "MiniMax M4",
+    "org": "MiniMax",
+    "house": "MiniMax",
+    "license": "closed",
+    "capability": "Nativ multimodales Flaggschiff von MiniMax als Mixture-of-Experts mit 2,74 Billionen Parametern, davon rund 66 Mrd. aktiv pro Token, und 1 Mio. Token Kontext. Die Architektur ist darauf ausgelegt, die Abhängigkeit von HBM-Speicher zu senken und auf chinesischen Beschleunigern zu laufen (T-Head Zhenwu M890, Huawei Ascend 950DT): Auf einer 950DT erreicht M4 laut Technical Report 1.589 Token pro Sekunde pro Chip bei 100 Token pro Sekunde je Nutzer. API-Preis 0,80 US-Dollar pro 1 Mio. Eingabe- und 3,10 US-Dollar pro 1 Mio. Ausgabe-Token (gecachte Eingabe 0,05). Zugang über API, M-Plan-Abo und MiniMax Code; die Gewichte sollen nach Sicherheitsprüfungen folgen.",
+    "whyItMattered": "Laut MiniMax das erste chinesische Billionen-Parameter-Modell einer neuen Generation seit den US-Beschränkungen für den Fernzugriff auf KI-Chips vom 19.11.2026 und zugleich ein Beleg, dass Frontier-nahe Leistung auch auf Huawei- und T-Head-Hardware erreichbar ist. Von 30 Auswertungen im Report führt M4 laut MiniMax 27 unter den offenen Modellen (gegen Kimi K3.1 Pro, DeepSeek-V4.1-Flash und GLM-5.3). Hinter den geschlossenen Spitzenmodellen bleibt es bei Coding klar zurück: SWE-Marathon v1.2 44,0 gegen 72,5 für Claude Opus 5.5; bei Desktop-Steuerung ist der Abstand klein (OSWorld v2.1 80,0 gegen 81,8).",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.minimax.io/blog/m4",
+      "https://github.com/MiniMax-AI/MiniMax-M4",
+      "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/docs/MiniMax_M4_Technical_Report.pdf"
+    ],
+    "disputed": true,
+    "note": "Zum Start nur per API und Abo; die Gewichte kündigt MiniMax „within the next few weeks“ an, nach internen und externen Sicherheitsprüfungen. Eine eigene Cyber-Variante soll nur an geprüfte Sicherheitsforschungsgruppen gehen. Sobald die Gewichte erscheinen, ist `license` auf open zu ändern.",
+    "verificationNote": "Datum 03.12.2026 aus dem Beitrag des offiziellen MiniMax-Kontos auf X (03.12.2026) und den Berichten von BetaNews (veröffentlicht 04.12., „released its M4 model on Dec. 3“) und Geopolitechs (03.12.). Parameter, Kontext, Preise und Chipwerte stimmen in beiden Berichten mit dem Technical Report überein. Weder minimax.io/blog/m4 noch der Report wurden hier direkt abgerufen; die Zahlen stammen aus den Berichten, die sie daraus zitieren. Alle Benchmarkwerte sind Herstellerangaben aus dem Report. Deshalb disputed: Die Primärquellen selbst sind nicht gegengelesen. Lizenz closed, weil zum Stand 04.12.2026 keine Gewichte veröffentlicht sind."
+  },
+  {
     "id": "text-qwen4-35b-a3b-2026-12-04",
     "date": "2026-12-04",
     "datePrecision": "day",
@@ -6911,6 +6952,6 @@ export const dataMeta = {
   lastVerifiedISO: "2026-12-04",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 354,
+  total: 356,
   placeholder: false,
 };
