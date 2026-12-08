@@ -6943,15 +6943,119 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Folgt auf Qwen4-Max (16.11.2026, geschlossen). Laut Modellkarte ist die offene Qwen4-Reihe „now on its way“; weitere Größen nennt sie nicht.",
     "verificationNote": "Datum 04.12.2026 aus dem Beitrag des offiziellen Qwen-Kontos auf X (04.12.2026, 02:06 UTC, nach WenTuo), dem Hugging-Face-Blogbeitrag „Welcome Qwen 4“ und dem vLLM-Beitrag zur Unterstützung ab dem ersten Tag (beide 04.12.); Artificial Analysis nennt ebenfalls den 4. Dezember 2026. Architektur, Parameter, Kontext und Lizenz aus der Hugging-Face-Modellkarte; die Diskrepanz zwischen 35 und 57 Mrd. Parametern erklärt die Modellkarte selbst (35 Mrd. Sprachmodell plus 20 Mrd. N-Gramm-Embedding plus 2 Mrd. MTP). Intelligence Index, Tokenverbrauch, Zeit je Aufgabe und Preise stammen von der Modellseite bei Artificial Analysis und sind unabhängige Messungen. Die Benchmarktabelle der Modellkarte wurde nicht ausgewertet; die Aussage aus der Presse, es erreiche Qwen3.8-Flash-Next bei einem Drittel der Größe, wurde nicht an einer Qwen-Quelle geprüft und steht deshalb nicht im Eintrag."
+  },
+  {
+    "id": "text-xing4-1-preview-2026-12-04",
+    "date": "2026-12-04",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Xing4.1-Preview",
+    "org": "China Telecom (Xing)",
+    "house": "China Telecom",
+    "license": "open",
+    "capability": "Offenes Sprachmodell von China Telecom (Xing-Reihe, früher TeleChat) als Mixture-of-Experts mit 285 Mrd. Parametern, davon 17 Mrd. aktiv, und nativ 1 Mio. Token Kontext. Die Architektur kombiniert Multi-head Latent Attention mit DeepSeek Sparse Attention; ausgelegt ist es auf Programmieren und langlaufende Agentenaufgaben. Trainiert wurde es laut Hersteller auf 8.192 Huawei-Ascend-910C-Chips mit dem Framework MindSpore, also ohne ausländische Chips und Frameworks. Gewichte unter Apache 2.0 auf Hugging Face, GitHub und ModelScope.",
+    "whyItMattered": "Ein weiterer Beleg, dass Modelle der Hundert-Milliarden-Klasse in China vollständig auf heimischer Hardware und Software trainiert werden, hier von einem Telekommunikationskonzern statt einem KI-Labor. Es erscheint einen Tag nach MiniMax M4, das ebenfalls auf chinesische Beschleuniger abzielt. Als Vorschau-Version ohne unabhängige Messung: Die Leistung gegenüber Frontier-Modellen ist offen.",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.chinatelecom.com.cn/ct/news/jtxw/169783.html",
+      "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "https://huggingface.co/XingChen-AGI/Xing4.1-Preview"
+    ],
+    "disputed": false,
+    "note": "Preview-Release. Zum Start verschenkt China Telecom bis 15.12.2026 1 Mrd. Token auf der Tianyi-AI-Plattform.",
+    "verificationNote": "Datum 04.12.2026 aus der Pressemitteilung von China Telecom („12月4日，中国电信正式发布“, datiert 2026-12-04) und der Forumsmeldung vom selben Tag. Parameter (285B gesamt, 17B aktiv), Kontext (1M), Trainingsaufbau (8.192 Ascend 910C, MindSpore) und Apache-2.0-Lizenz aus Pressemitteilung und GitHub-README. Das GitHub-Repository existiert seit 23.11.2026, die Veröffentlichung der Gewichte selbst ist aber nicht separat datiert. Benchmarkwerte wurden nicht übernommen, weil keine unabhängige Messung vorliegt."
+  },
+  {
+    "id": "audio-cohere-transcribe-2-2026-12-07",
+    "date": "2026-12-07",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Cohere Transcribe 2",
+    "org": "Cohere",
+    "house": "Cohere",
+    "license": "open",
+    "capability": "Offenes Spracherkennungsmodell mit 2 Mrd. Parametern (Conformer-Encoder-Decoder, von Grund auf trainiert) für 14 Sprachen, unter Apache 2.0. Neu gegenüber dem ersten Cohere Transcribe (März 2026): Zeitstempel pro Wort, automatische Spracherkennung und wählbar wörtliche oder bereinigte Transkripte. Läuft laut Cohere mit über 8.700-facher Echtzeit im Batch-Betrieb und 4.310-facher Echtzeit mit vLLM auf einer H100. Dazu erscheint Transcribe 2 Nano mit 450 Mio. Parametern für Laptops und Edge-Geräte. Gewichte auf Hugging Face, Zugang über die Cohere-API und OpenRouter.",
+    "whyItMattered": "Cohere beansprucht Platz 1 aller offenen Modelle auf dem Open-ASR-Leaderboard von Hugging Face: 4,39 % Wortfehlerrate auf den sieben englischen Datensätzen, 1,87 Prozentpunkte weniger als das Vorgängermodell und 3,45 weniger als Whisper large-v3. Bei sechs europäischen Sprachen liegt es mit 2,55 % vor MAI-Transcribe-2 (2,79 %), hinter ElevenLabs Scribe v3 (2,45 %). Damit rückt ein frei laufbares Modell nahe an die geschlossenen Spitzensysteme, mit Wortzeitstempeln, die bisher einen separaten Aligner brauchten.",
+    "firstOfKind": "",
+    "sources": [
+      "https://cohere.com/blog/transcribe-2",
+      "https://docs.cohere.com/changelog/transcribe-2",
+      "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+    ],
+    "disputed": false,
+    "note": "Transcribe 2 Nano (450 Mio. Parameter, ebenfalls Apache 2.0) erscheint am selben Tag und hat keinen eigenen Eintrag. Der erste Cohere Transcribe (cohere-transcribe-03-2026) ist im Datensatz nicht erfasst.",
+    "verificationNote": "Datum 07.12.2026 aus dem Cohere-Blogbeitrag („Dec 07, 2026“) und dem Changelog der Cohere-Dokumentation; Parameter, Sprachen, Lizenz und Modellnamen stimmen in beiden überein. Alle Fehlerraten und Durchsatzwerte sind Herstellerangaben aus dem Beitrag (Open-ASR-Leaderboard, FLEURS, CHiME-6); die Leaderboard-Plätze wurden nicht selbst auf Hugging Face nachgeprüft."
+  },
+  {
+    "id": "video-happywan-2026-12-07",
+    "date": "2026-12-07",
+    "datePrecision": "day",
+    "modality": "video",
+    "name": "HappyWan",
+    "org": "Alibaba",
+    "house": "Alibaba",
+    "license": "closed",
+    "capability": "Alibabas Videomodell, das Text-zu-Video, Bild-zu-Video, Referenz-zu-Video und Videoverlängerung in einem Modell vereint; laut Model-Studio-Dokumentation in 480p, 720p und 1080p mit bis zu 45 Sekunden Länge. Zusätzliche Angaben aus Drittquellen, nicht von Alibaba bestätigt: bis zu 70 Referenzdateien (50 Bilder, 10 Videos, 10 Audiodateien), synchron erzeugter Ton in über 30 Sprachen und Preise ab 0,30 bis 1,20 Yuan pro Sekunde über Alibaba Cloud (0,05 bis 0,20 US-Dollar pro Sekunde über Drittanbieter-APIs). Nur per API und Webdienst, keine offenen Gewichte.",
+    "whyItMattered": "Mit 45 Sekunden am Stück gegenüber 30 Sekunden bei Wan3.0-Video (August 2026) verlängert Alibaba die Länge einer einzelnen Erzeugung um die Hälfte, sodass sich Werbespots und Szenen ohne Zusammenschneiden mehrerer Clips erzeugen lassen. Berichte ordnen HappyWan dem zuvor anonym auf Higgsfield-Arena-Platz 1 geführten Modell „Black Falcon“ zu; das stützt sich auf Drittquellen.",
+    "firstOfKind": "",
+    "sources": [
+      "https://help.aliyun.com/en/model-studio/newly-released-models",
+      "https://www.nocode.mba/ai-release-tracker/2026/12",
+      "https://aimodelcomparison.net/happywan"
+    ],
+    "disputed": true,
+    "note": "Als Zusammenführung der Teams hinter Wan und HappyHorse beschrieben (Drittquelle). Ein eigener Ankündigungsbeitrag von Alibaba lag zum Prüfzeitpunkt nicht vor.",
+    "verificationNote": "Datum strittig: Der Release-Tracker nocode.mba (verweist auf die Model-Studio-Seite) und LLM Gateway nennen den 07.12.2026, aimodelcomparison.net den 08.12.2026. Die Model-Studio-Seite selbst lieferte im Abruf nur den Stand bis Wan3.0-Video (20.08.2026) und enthielt HappyWan nicht, ein Primärbeleg fehlt also. Länge, Auflösungen und Funktionsumfang stammen aus der von nocode.mba zitierten Model-Studio-Beschreibung, alle übrigen Angaben (Referenzen, Sprachen, Preise, Zuordnung zu Black Falcon) nur aus aimodelcomparison.net. Deshalb disputed: Datum und Details sind nicht an einer Alibaba-Primärquelle geprüft."
+  },
+  {
+    "id": "text-muse-ember-1-1-2026-12-08",
+    "date": "2026-12-08",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Muse Ember 1.1",
+    "org": "Meta (Superintelligence Labs)",
+    "house": "Meta",
+    "license": "closed",
+    "capability": "Effizienz-Modell der Muse-Reihe, vier Wochen nach Muse Ember: laut Meta bessere Leistung bei Agenten, Coding und multimodalen Aufgaben bei etwa halbem Preis pro Aufgabe. Neue Architektur, durch die lange Kontexte kaum noch mehr kosten (bei 256.000 Token etwa so viel pro erzeugtem Token wie vorher bei 48.000), 1 Mio. Token Kontext, bis zu 512.000 Token Ausgabe. API-Preis 0,07 US-Dollar pro Mio. Eingabe- und 0,35 US-Dollar pro Mio. Ausgabe-Token, ohne Aufschlag für lange Prompts, zwischengespeicherte Eingabe 0,002; bis 15.12.2026 kostenlos. Über die Meta Model API und Muse Code, außerdem über Google Cloud, Cloudflare, Oracle, OpenRouter, Vercel und Box.",
+    "whyItMattered": "Auf dem Artificial Analysis Intelligence Index steigt Muse Ember von 36 auf 41 Punkte, bei rund 1,75-mal geringeren Kosten pro Aufgabe: 0,08 US-Dollar, laut Artificial Analysis das günstigste Modell mit 30 oder mehr Punkten. GPT-6.2 Sol (low) erreicht ebenfalls 41, kostet aber mehr als das Doppelte. Schwäche bleibt das Wissen: Die Halluzinationsrate steigt laut Artificial Analysis von 17,4 % auf 24,2 %.",
+    "firstOfKind": "",
+    "sources": [
+      "https://research.meta.ai/blog/muse-ember-1-1",
+      "https://artificialanalysis.ai/articles/muse-ember-1-1"
+    ],
+    "disputed": false,
+    "note": "Ersetzt Muse Ember als Meta-Modell der Effizienzstufe. Gewichte veröffentlicht Meta nicht.",
+    "verificationNote": "Datum 08.12.2026 aus dem Meta-Beitrag („December 8, 2026“, „available today“) und dem Artikel von Artificial Analysis vom selben Tag. Preise, Kontext und Verfügbarkeit aus dem Meta-Beitrag, Index-Werte (41 gegen 36, 0,08 US-Dollar pro Aufgabe, Halluzinationsrate) aus der unabhängigen Messung von Artificial Analysis; die Benchmark-Tabelle im Meta-Beitrag ist Herstellerangabe auf Basis derselben Auswertung."
+  },
+  {
+    "id": "image-nano-banana-3-2026-12-08",
+    "date": "2026-12-08",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "Nano Banana 3",
+    "org": "Google",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Googles Bildmodell (gemini-nano-banana-3) für Erzeugung und Bearbeitung, allgemein verfügbar in der Gemini API, nur im bezahlten Tarif. Neu: native Alpha-Transparenz (RGBA-PNGs), Zerlegung eines Bildes in 3 bis 6 Ebenen, Objektsegmentierung auf transparente PNGs, Tiefen-, Normalen- und Instanzkarten auf Zuruf, direktes Hochskalieren auf 2K, 4K oder 8K, maskenbasiertes Editieren, bei dem unmaskierte Pixel unverändert bleiben, und editierbare, geschichtete SVG-Dateien mit Textelementen. Ausgabe bis 8K, mit Websuche-Grounding und einstellbaren Denkstufen.",
+    "whyItMattered": "Das Modell erzeugt nicht mehr nur flache Bilder, sondern Material, das sich weiterverarbeiten lässt: Ebenen, Transparenz und SVGs fallen direkt aus dem Modell, wofür bisher separate Werkzeuge nötig waren. Mit der Maske nach dem Muster von FLUX 3.1 Image (3. Dezember) und 8K liegt Google bei Bearbeitung und Auflösung gleichauf bzw. darüber; Nano Banana 2.1 bleibt ohne angekündigtes Abschaltdatum verfügbar.",
+    "firstOfKind": "",
+    "sources": [
+      "https://aistudio.google.com/docs/changelog",
+      "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+      "https://aistudio.google.com/docs/image-generation"
+    ],
+    "disputed": false,
+    "note": "Preise nennt der Changelog nicht, er verweist auf die Preisseite der Gemini API.",
+    "verificationNote": "Datum 08.12.2026 aus dem Release-Notes-Eintrag der Gemini API („December 8, 2026“, „generally available“). Der Funktionsumfang stammt vollständig aus diesem Eintrag; ein separater Ankündigungsbeitrag auf blog.google wurde nicht gefunden (die erratene URL lieferte 404). Qualitäts-, Preis- und Rangvergleiche gibt es noch nicht, sie wurden deshalb nicht übernommen. Die Formulierung zu FLUX 3.1 Image ist ein Funktionsvergleich, kein Leistungsvergleich."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "4. Dezember 2026",
+  lastVerified: "8. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-04",
+  lastVerifiedISO: "2026-12-08",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 356,
+  total: 361,
   placeholder: false,
 };

@@ -70,6 +70,8 @@ const PALETTE: Record<string, string> = {
   MiniMax: "#e11d48",
   ByteDance: "#0ea5e9",
   Tencent: "#16a34a",
+  "China Telecom": "#0b6bcb",
+  Cohere: "#39594d",
   Baidu: "#2932e1",
   "Stability AI": "#b91c1c",
   "Black Forest Labs": "#334155",
@@ -129,6 +131,8 @@ const DOMAIN: Record<string, string> = {
   MiniMax: "minimax.io",
   ByteDance: "bytedance.com",
   Tencent: "tencent.com",
+  "China Telecom": "chinatelecom.com.cn",
+  Cohere: "cohere.com",
   Baidu: "baidu.com",
   "Stability AI": "stability.ai",
   "Black Forest Labs": "bfl.ai",
@@ -240,6 +244,8 @@ const COUNTRY: Record<string, string> = {
   Zhipu: "CN",
   MiniMax: "CN",
   Tencent: "CN",
+  // Pressemitteilung vom 04.12.2026 trägt die Absenderzeile China Telecom (Beijing); Staatskonzern.
+  "China Telecom": "CN",
   Baidu: "CN",
   Kuaishou: "CN",
   StepFun: "CN",
@@ -276,6 +282,8 @@ const COUNTRY: Record<string, string> = {
   "Sakana AI": "JP",
   TII: "AE",
   Ideogram: "CA",
+  // Cohere ist in Toronto gegründet und hat dort seinen Hauptsitz.
+  Cohere: "CA",
   // Unmapped on purpose — HQ not confirmed against a primary source:
   // poolside, DeepReinforce, Significant Gravitas, hexgrad, Recursive, Canva,
   // TypeSafe AI
