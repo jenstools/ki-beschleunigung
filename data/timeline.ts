@@ -7047,15 +7047,55 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Preise nennt der Changelog nicht, er verweist auf die Preisseite der Gemini API.",
     "verificationNote": "Datum 08.12.2026 aus dem Release-Notes-Eintrag der Gemini API („December 8, 2026“, „generally available“). Der Funktionsumfang stammt vollständig aus diesem Eintrag; ein separater Ankündigungsbeitrag auf blog.google wurde nicht gefunden (die erratene URL lieferte 404). Qualitäts-, Preis- und Rangvergleiche gibt es noch nicht, sie wurden deshalb nicht übernommen. Die Formulierung zu FLUX 3.1 Image ist ein Funktionsvergleich, kein Leistungsvergleich."
+  },
+  {
+    "id": "audio-gemini-transcribe-1-2026-12-10",
+    "date": "2026-12-10",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Gemini Transcribe 1",
+    "org": "Google",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Googles Spracherkennungsmodell (gemini-transcribe-1) für fertige Aufnahmen über die Interactions API und generateContent, als direkter Ersatz für gemini-3.5-transcribe. Verarbeitet bis zu 8 Stunden Audio in einer Anfrage, mit Zeitstempeln pro Wort (bis 8 Stunden) und Sprechertrennung für bis zu 8 Sprecher (dann höchstens 15 Minuten pro Anfrage), Custom Vocabulary mit bis zu 1.000 Begriffen und automatischer Spracherkennung für bis zu 93 Sprachen samt Sprachwechsel im Satz. Dazu der smart-Modus mit Voice-Editing über den Parameter source_text. Kein Batch-, Flex- oder Priority-Betrieb, kein Function Calling, kein Caching. Preis im bezahlten Tarif 1,25 $ je 1 Mio. Audio-Eingabe-Token und 7,50 $ je 1 Mio. Text-Ausgabe-Token, laut Google rund 0,0032 $ pro Minute (0,19 $ pro Stunde); die kostenlose Stufe bleibt gratis.",
+    "whyItMattered": "Google senkt den Preis gegenüber gemini-3.5-transcribe um 37 % und hebt zugleich die Grenzen an: 8 Stunden am Stück, vorher eine Stunde pro Datei (30 Minuten mit Sprechertrennung oder Zeitstempeln). Damit lassen sich Konferenztage und lange Meetings ohne Zerstückeln transkribieren. Eine unabhängige Messung der Genauigkeit liegt zum Prüfzeitpunkt nicht vor; Google nennt im Changelog keine Fehlerraten.",
+    "firstOfKind": "",
+    "sources": [
+      "https://aistudio.google.com/docs/changelog",
+      "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+    ],
+    "disputed": false,
+    "note": "Nachfolger von gemini-3.5-transcribe (26.08.2026), das ebenfalls im Datensatz steht. Die Wortzeitstempel setzen den Modus verbatim voraus, smart lässt sich laut Modellseite nicht damit kombinieren.",
+    "verificationNote": "Datum 10.12.2026 aus dem Release-Notes-Eintrag der Gemini API („December 10, 2026“, „Released Gemini Transcribe 1“). Länge, Sprecher- und Sprachzahl, Vokabular, Preise und Limits aus Changelog und Modellseite gemini-transcribe-1 (beide am 11.12.2026 abgerufen). Der Vorgängerwert für Preis (37 % niedriger) stammt aus dem Changelog; Limits des Vorgängers aus dessen Eintrag im Datensatz. Ein Ankündigungsbeitrag auf blog.google wurde nicht gesucht. Genauigkeitsvergleiche gibt es nicht und wurden nicht übernommen."
+  },
+  {
+    "id": "audio-gemini-transcribe-live-1-2026-12-10",
+    "date": "2026-12-10",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Gemini Transcribe Live 1",
+    "org": "Google",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Streaming-Spracherkennung (gemini-transcribe-live-1) über die Gemini Live API, direkter Ersatz für gemini-3.5-transcribe-live. Liefert vorläufige und endgültige Transkripte in 88 Sprachen, nimmt PCM-Audio mit 8 kHz und 16 kHz an, kennt Custom Vocabulary mit bis zu 1.000 Begriffen und Smart-Transkription mit Voice-Editing über mehrere Gesprächsrunden, in Sitzungen von bis zu 10 Minuten. Laut Google geringere Latenz beim Sprecherwechsel, bessere Genauigkeit bei Telefonie und lauter Umgebung sowie bei kurzen Antworten und alphanumerischen Codes. Preis im bezahlten Tarif 2,50 $ je 1 Mio. Audio-Eingabe-Token und 15,00 $ je 1 Mio. Text-Ausgabe-Token (rund 0,0038 $ bzw. 0,0026 $ pro Minute).",
+    "whyItMattered": "Für Telefonie- und Sprachagenten ist der 8-kHz-Pfad entscheidend: Telefonleitungen liefern keine 16 kHz, und genau dort verspricht Google Verbesserungen. Der Preis liegt unter dem des Vorgängers (3,50 $ und 21,00 $ je 1 Mio. Token), also etwa 29 % niedriger. Messwerte nennt Google nicht, die Verbesserungen sind reine Herstellerangaben.",
+    "firstOfKind": "",
+    "sources": [
+      "https://aistudio.google.com/docs/changelog",
+      "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
+    ],
+    "disputed": false,
+    "note": "Erscheint am selben Tag wie Gemini Transcribe 1. Die Sitzungsgrenze von 10 Minuten entspricht dem Vorgänger.",
+    "verificationNote": "Datum 10.12.2026 aus dem Release-Notes-Eintrag der Gemini API („December 10, 2026“, „Released Gemini Transcribe Live 1“). Sprachen, Audioformate, Vokabular, Sitzungslänge und Preise aus Changelog und Modellseite (am 11.12.2026 abgerufen); Vorgängerpreise aus dessen Eintrag im Datensatz. Aussagen zu Latenz und Genauigkeit sind Herstellerangaben ohne Zahlen; eine unabhängige Messung wurde nicht gefunden."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "8. Dezember 2026",
+  lastVerified: "11. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-08",
+  lastVerifiedISO: "2026-12-11",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 361,
+  total: 363,
   placeholder: false,
 };
