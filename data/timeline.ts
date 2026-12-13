@@ -7087,15 +7087,37 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Erscheint am selben Tag wie Gemini Transcribe 1. Die Sitzungsgrenze von 10 Minuten entspricht dem Vorgänger.",
     "verificationNote": "Datum 10.12.2026 aus dem Release-Notes-Eintrag der Gemini API („December 10, 2026“, „Released Gemini Transcribe Live 1“). Sprachen, Audioformate, Vokabular, Sitzungslänge und Preise aus Changelog und Modellseite (am 11.12.2026 abgerufen); Vorgängerpreise aus dessen Eintrag im Datensatz. Aussagen zu Latenz und Genauigkeit sind Herstellerangaben ohne Zahlen; eine unabhängige Messung wurde nicht gefunden."
+  },
+  {
+    "id": "text-gpt-6-3-astra-2026-12-11",
+    "date": "2026-12-11",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "GPT-6.3 Astra",
+    "org": "OpenAI",
+    "house": "OpenAI",
+    "license": "closed",
+    "capability": "Neues Flaggschiff von OpenAI (API-Name gpt-6.3-astra) mit 1 Mio. Token Kontext und Eingabe von Text, Bild, Sprache und Video. Neu ist, dass das Modell Ton und Bewegung direkt als Token verarbeitet statt über Transkript oder einzelne Standbilder; Videobilder werden gemeinsam kodiert, was weniger Token braucht, und das Modell kann einzelne Sekunden einer langen Aufnahme mit höherer Bildrate erneut ansehen. Dazu der „Persistent Mode“ in Codex und der Responses API, der dem Modell bei einer Anfrage mehr Zeit gibt als selbst Max-Effort, teils Stunden bis über einen Tag. Laut OpenAI 3-mal höhere Nutzungslimits in ChatGPT Plus, Pro und Business gegenüber GPT-6.2 Astra und 25 % schnellere Auslieferung in der API. Preise unverändert gegenüber GPT-6.2 Astra: 8 $ Eingabe, 0,40 $ zwischengespeicherte Eingabe und 40 $ Ausgabe je 1 Mio. Token. Verfügbar in ChatGPT und Codex für Plus, Pro, Business, Edu und Enterprise, in der API sowie am selben Tag auf Amazon Bedrock und in GitHub Copilot.",
+    "whyItMattered": "Auf dem Artificial Analysis Intelligence Index v5.0.2 erreicht GPT-6.3 Astra (Max) 64 Punkte bei 6,13 $ je Aufgabe. Claude Fable 5.2 liegt laut der Vergleichstabelle in OpenAIs Beitrag bei 64,8 Punkten und 26,54 $, also rund 4,3-mal höheren Kosten für 0,8 Punkte mehr; Claude Opus 5.5 kommt auf 59,1 Punkte bei 10,04 $. Dass ein Modell Ton und Bewegung nativ liest, ersetzt bei Video- und Audioaufgaben die bisherige Kette aus Transkription und Einzelbildern. Die Benchmarkvergleiche im Beitrag sind Herstellerangaben; nur der Index und die Kosten je Aufgabe stammen von Artificial Analysis.",
+    "firstOfKind": "",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock",
+      "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot"
+    ],
+    "disputed": false,
+    "note": "Nachfolger von GPT-6.2 Astra (17.11.2026, im Datensatz). Artificial Analysis führt sechs Effort-Stufen (Persistent 63, Max 64, Xhigh 62, High 61, Medium 57, Low 43); der Wert 64 gilt für Max. Gewichte veröffentlicht OpenAI nicht.",
+    "verificationNote": "Datum 11.12.2026 aus dem OpenAI-Beitrag („rolling out starting today“), bestätigt durch die Veröffentlichung bei Amazon Bedrock („Posted on: Dec 11, 2026“), den GitHub-Copilot-Changelog vom 11.12., CNBC und MacRumors vom selben Tag sowie die Angabe „released on December 11, 2026“ bei Artificial Analysis. Preise, Kontext, Verfügbarkeit, Persistent Mode und Nutzungslimits aus dem OpenAI-Beitrag; Index 64, 6,13 $ je Aufgabe, Effort-Stufen und die Eingabemodalitäten aus der Modellseite von Artificial Analysis. Die Werte für Claude Fable 5.2 und Opus 5.5 stammen aus der Vergleichstabelle im OpenAI-Beitrag, nicht von Artificial Analysis selbst. Die Aussage „Platz 2“ im Index wurde nicht an der Rangliste geprüft und steht deshalb nicht im Eintrag. Benchmarkwerte der Tabelle (Terminal-Bench 4.1, Vals und andere) sind Herstellerangaben und weichen teils von den Werten bei Artificial Analysis ab (Terminal-Bench 4.1: 67,3 % bei OpenAI, 63,6 % im Persistent-Lauf bei Artificial Analysis); sie wurden nicht übernommen."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "11. Dezember 2026",
+  lastVerified: "13. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-11",
+  lastVerifiedISO: "2026-12-13",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 363,
+  total: 364,
   placeholder: false,
 };
