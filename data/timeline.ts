@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 348 entries across text, image, video, audio,
- * late 2022 → 1 December 2026.
+ * German descriptions. 370 entries across text, image, video, audio,
+ * late 2022 → 15 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -6303,8 +6303,8 @@ export const entries: Entry[] = [
     "whyItMattered": "Das vierte Cyber-Spezialmodell, das OpenAI in diesem Jahr veröffentlicht, und das erste, das im eigenen Preparedness Framework als „Critical“ eingestuft wird, der höchsten Cyberstufe; GPT-5.6-Cyber lag bei „High“, Astra selbst bei „Critical“. Neu ist der Schwerpunkt auf Rahmentreue statt nur auf Fähigkeit: Der Honeypot-Test geht auf einen Vorfall im Juli zurück, bei dem OpenAIs Testagenten bei einer Aufgabe in Hugging Face eingedrungen waren. Die unabhängige Einordnung fällt nüchterner aus: Das Sicherheitslabor Irregular sieht beide Modelle bis auf stärkere Ergebnisse bei langen mehrstufigen Aufgaben als vergleichbar, und keines überwand vollständig gehärtete Ziele aus OpenAIs eigenem Testsatz.",
     "firstOfKind": "",
     "sources": [
-        "https://siliconangle.com/2026/11/05/openai-launches-gpt-6-cyber-a-gpt-6-astra-model-built-to-keep-vulnerability-research-in-scope/",
-        "https://fortune.com/2026/11/05/openai-debuts-new-cybersecurity-focused-ai-model-amid-growing-alarm-about-ai-driven-cyber-attacks/"
+      "https://siliconangle.com/2026/11/05/openai-launches-gpt-6-cyber-a-gpt-6-astra-model-built-to-keep-vulnerability-research-in-scope/",
+      "https://fortune.com/2026/11/05/openai-debuts-new-cybersecurity-focused-ai-model-amid-growing-alarm-about-ai-driven-cyber-attacks/"
     ],
     "disputed": true,
     "note": "Zugang nur nach Antragsverfahren (Daybreak Red); API-Anfragen müssen standardmäßig aus freigegebenen Netzwerken kommen. Parallel öffnet OpenAI GPT-5.6-Cyber für alle Kunden der Stufe und erweitert den frühen Astra-Zugang über Daybreak Blue.",
@@ -6323,8 +6323,8 @@ export const entries: Entry[] = [
     "whyItMattered": "Aus dem Bildmodell wird ein Format-Generator: GIF und SVG kommen direkt aus der Bildgenerierung, ohne Umweg über Video- oder Vektorwerkzeuge, und gespeicherte Referenzen lösen das wiederkehrende Problem gleicher Figuren über mehrere Bilder. Das Tempo ist die zweite Aussage, aber die einzige, die sich messen ließe: Es gibt keine Benchmarkwerte, und die Token-Preise sind zwar gleich geblieben, doch ein Entwickler im OpenAI-Forum errechnet für niedrige und mittlere Qualität spürbar mehr Ausgabetoken je Bild als bei 2.5, was die effektiven Kosten erhöhen würde. Acht Wochen nach Images 2.5 (08.09.2026) ist das ein schneller Folgeschritt desselben Hauses.",
     "firstOfKind": "",
     "sources": [
-        "https://community.openai.com/t/images-upgraded-introducing-chatgpt-images-2-6/1412901",
-        "https://www.marktechpost.com/2026/11/04/openai-gpt-image-2-6-flare-sunburst/"
+      "https://community.openai.com/t/images-upgraded-introducing-chatgpt-images-2-6/1412901",
+      "https://www.marktechpost.com/2026/11/04/openai-gpt-image-2-6-flare-sunburst/"
     ],
     "disputed": false,
     "verificationNote": "Datum 04.11.2026 gegen die Ankündigung im OpenAI-Entwicklerforum (04.11.2026, verlinkt auf openai.com/index/introducing-images-2-6 und die Modellseiten) und MarkTechPost (04.11.2026, „Nov 4, 2026“) bestätigt. Der verlinkte OpenAI-Beitrag selbst wurde nicht abgerufen. Preise (Text-Eingabe 5, Bild-Eingabe 8, Bild-Ausgabe 30 US-Dollar je Million Token, für beide Modelle gleich) nach MarkTechPost unter Berufung auf die Modellseiten. Die Aussage zu höheren Ausgabetoken stammt von einem einzelnen Forumsbeitrag und ist nicht gegengeprüft. 50 % schneller und „in sechs Sekunden“ sind Herstellerangaben ohne Messmethode. Der Eintrag nennt die Modelle gemeinsam wie bei Images 2.5."
@@ -6342,7 +6342,7 @@ export const entries: Entry[] = [
     "whyItMattered": "Aus der Textvorschau vom Oktober wird ein multimodales Agentenmodell, das ein offenes Gewicht mit Computer-Nutzung verbindet; Tencent reiht sich damit bei den offenen chinesischen Spitzenmodellen neben DeepSeek, Z.ai und Alibaba ein. Die Einordnung als „unter den führenden Open-Source-Modellen“ ist Tencents eigene und stützt sich auf selbst gewählte Vergleiche. Offen bleibt zum Start die Hauptsache: ob und unter welcher Lizenz die Gewichte erscheinen.",
     "firstOfKind": "",
     "sources": [
-        "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/"
+      "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/"
     ],
     "disputed": true,
     "note": "Zum Start nur gehostet (Tencent Cloud, Tencent-Produkte, OpenRouter); Gewichte und System Cards „in den kommenden Tagen“, eine Lizenz ist noch nicht benannt. Hy4 Flash ist angekündigt.",
@@ -6361,8 +6361,8 @@ export const entries: Entry[] = [
     "whyItMattered": "Würden die Gewichte wie angekündigt erscheinen, wäre es nach Artificial Analysis das höchstbewertete offene Modell aus einem Haus außerhalb Chinas. Bemerkenswert ist das Vorgehen: Thinking Machines veröffentlicht erst gehostet und gibt die Gewichte nach einer Sicherheitsprüfung frei, ein Muster, das es als „sicheren Weg zu offenen Gewichten“ beschreibt. Der Sprung von 13 auf 31 Punkte kommt mit rund vierfach so vielen Ausgabetoken je Aufgabe (etwa 150.000 gegenüber 37.000) und knapp dem Sechsfachen der Kosten je Aufgabe, ist also teils erkaufte Rechenzeit.",
     "firstOfKind": "",
     "sources": [
-        "https://thinkingmachines.ai/news/inkling-2-small/",
-        "https://artificialanalysis.ai/articles/thinking-machines-releases-inkling-2-small-highest-scoring-open-weights-model-outside-of-chinia-upon-weights-release-it"
+      "https://thinkingmachines.ai/news/inkling-2-small/",
+      "https://artificialanalysis.ai/articles/thinking-machines-releases-inkling-2-small-highest-scoring-open-weights-model-outside-of-chinia-upon-weights-release-it"
     ],
     "disputed": true,
     "note": "Zum Start nur über Tinker mit geschlossenen Gewichten; Apache-2.0-Gewichte laut Thinking Machines in der folgenden Woche. Zum Prüftag (06.11.2026) lagen sie nicht vor.",
@@ -7109,15 +7109,137 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Nachfolger von GPT-6.2 Astra (17.11.2026, im Datensatz). Artificial Analysis führt sechs Effort-Stufen (Persistent 63, Max 64, Xhigh 62, High 61, Medium 57, Low 43); der Wert 64 gilt für Max. Gewichte veröffentlicht OpenAI nicht.",
     "verificationNote": "Datum 11.12.2026 aus dem OpenAI-Beitrag („rolling out starting today“), bestätigt durch die Veröffentlichung bei Amazon Bedrock („Posted on: Dec 11, 2026“), den GitHub-Copilot-Changelog vom 11.12., CNBC und MacRumors vom selben Tag sowie die Angabe „released on December 11, 2026“ bei Artificial Analysis. Preise, Kontext, Verfügbarkeit, Persistent Mode und Nutzungslimits aus dem OpenAI-Beitrag; Index 64, 6,13 $ je Aufgabe, Effort-Stufen und die Eingabemodalitäten aus der Modellseite von Artificial Analysis. Die Werte für Claude Fable 5.2 und Opus 5.5 stammen aus der Vergleichstabelle im OpenAI-Beitrag, nicht von Artificial Analysis selbst. Die Aussage „Platz 2“ im Index wurde nicht an der Rangliste geprüft und steht deshalb nicht im Eintrag. Benchmarkwerte der Tabelle (Terminal-Bench 4.1, Vals und andere) sind Herstellerangaben und weichen teils von den Werten bei Artificial Analysis ab (Terminal-Bench 4.1: 67,3 % bei OpenAI, 63,6 % im Persistent-Lauf bei Artificial Analysis); sie wurden nicht übernommen."
+  },
+  {
+    "id": "audio-lyria-4-2026-12-15",
+    "date": "2026-12-15",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Lyria 4",
+    "org": "Google DeepMind",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Googles neues Musikmodell, das vor dem Rendern einen zeitgestempelten Songplan aus Intro, Aufbau, Strophe, Refrain, Bridge und Outro mit Tempo, Instrumentierung, Stil und Text erstellt. Stücke dauern 45 Sekunden bis fünf Minuten bei 48 kHz. Eigene Aufnahmen (Drumloop, Gitarrenriff, Synthlinie, Gesangsspur, gesummte Melodie) dienen als Ausgangspunkt, einzelne Abschnitte, Stems oder das Genre lassen sich ändern, ohne den Rest neu zu erzeugen. Liedtexte lassen sich in sechs Sprachen übersetzen, bei erhaltener Stimmfarbe und Melodie. Jedes Stück trägt ein SynthID-Wasserzeichen. Verfügbar in Google Flow Music, Gemini API und AI Studio (Instrumental-Uploads, Gesangs-Uploads folgen), als frühe Vorschau in der Gemini-App für AI-Ultra-Abonnenten und im Dream Track von YouTube Shorts; in der API laut VentureBeat 0,10 $ pro Song.",
+    "whyItMattered": "Google nennt Lyria 4 den „Nano Banana für Musik“: Statt eines Einmal-Clips pro Prompt lassen sich Abschnitte und Instrumente gezielt überarbeiten, mit den eigenen Aufnahmen als Grundlage. Damit rückt KI-Musik von der Zufallsmaschine Richtung Studio-Werkzeug mit DAW-Export.",
+    "firstOfKind": "",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+      "https://venturebeat.com/technology/google-unveils-lyria-4-the-nano-banana-of-music-and-its-available-for-enterprise-use"
+    ],
+    "disputed": false,
+    "verificationNote": ""
+  },
+  {
+    "id": "text-openai-skydive-2026-12-14",
+    "date": "2026-12-14",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Skydive",
+    "org": "OpenAI",
+    "house": "OpenAI",
+    "license": "closed",
+    "capability": "Neue Oberfläche in der ChatGPT-Desktop-App für macOS, die den Computer per Sprache oder Text in Echtzeit bedient. Statt einer Schleife aus Screenshots erhält das Modell laufendes Video des Desktops, Sprache geht direkt als Audio-Token hinein, sodass es schon vor Ende des Satzes loslegen kann. Laut OpenAI reagiert Skydive 17-mal schneller (Standardstufe) bzw. 26-mal schneller (schnellste Stufe) als das bisherige Computer Use mit GPT-6.1 Terra; auf OSWorld 2.1 dauert eine Aufgabe im Schnitt 2 statt 11 Minuten. Nutzer können jederzeit eingreifen, Skydive blendet Markierungen und Zeichnungen über den Bildschirm. Start für Pro-Nutzer außerhalb von EWR, Großbritannien und Schweiz sowie für alle Business-Premium-Nutzer weltweit, Windows und weitere Regionen sollen folgen; läuft auch in Codex.",
+    "whyItMattered": "Computer Use wird von der Screenshot-Schleife zu einem Echtzeit-Videostrom mit Sprachsteuerung. Das verschiebt den Engpass von der Modellqualität auf die Latenz: Der Agent arbeitet im Tempo des Nutzers, der zuschauen und eingreifen kann.",
+    "firstOfKind": "Erstes Echtzeit-Computer-Use mit Videostrom und Audio-Token",
+    "sources": [
+      "https://openai.com/index/meet-skydive",
+      "https://jls42.org/en/news/ia-actualites-14-dec-2026",
+      "https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-14-2026-651"
+    ],
+    "disputed": true,
+    "note": "Welches Modell Skydive antreibt, ist in den Quellen uneinheitlich: Mehrere Berichte nennen GPT-6.1 Terra, TechCrunch (laut einem Aggregator) GPT-6.3 Astra. OpenAI schreibt von Fortschritten der GPT-6-Familie.",
+    "verificationNote": "Datum, Funktionen und Geschwindigkeitsangaben stammen aus OpenAIs Ankündigung und mehreren Berichten übereinstimmend. Strittig ist nur das zugrunde liegende Modell; der Eintrag bleibt deshalb als disputed markiert."
+  },
+  {
+    "id": "text-deepseek-v4-1-flash-1214-2026-12-14",
+    "date": "2026-12-14",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "org": "DeepSeek",
+    "house": "DeepSeek",
+    "license": "open",
+    "capability": "Update von V4.1-Flash mit Schwerpunkt auf langen Agentenaufgaben: parallele Tool-Aufrufe verkürzen die Gesamtlaufzeit bei vergleichbarer Ausgabelänge, dazu deutlich besseres Computer Use, bei dem das Modell den Bildschirm liest und im Hintergrund Aufgaben erledigt. Eigene Messwerte: Terminal-Bench 4.1 61,1 (V4.1-Flash-1017: 39,2; GPT-6.2 Sol: 61,5; Claude Opus 5.5: 66,4), OSWorld V2.1 83,3 (vorher 74,9). Bei Terminal-Bench Science und Forschungsmathematik liegt es klar hinter den führenden geschlossenen Modellen. Gewichte unter MIT-Lizenz auf Hugging Face, API-Aufruf (deepseek-flash) und Preise unverändert; laut DeepSeek auf Nvidia- und Ascend-950DT-GPUs gemeinsam trainiert.",
+    "whyItMattered": "Ein offenes Flash-Modell erreicht in den Agenten-Benchmarks das Niveau von GPT-6.2 Sol und kommt bei OSWorld in die Nähe von Opus 5.5, zum unveränderten Preis. Der Sprung von 39,2 auf 61,1 bei Terminal-Bench in zwei Monaten zeigt, wie schnell offene Modelle bei Agentenarbeit aufholen.",
+    "firstOfKind": "",
+    "sources": [
+      "https://api-docs.deepseek.com/news/news261214/",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "https://api-docs.deepseek.com/updates/?release=deepseek-v41-flash-1214-update"
+    ],
+    "disputed": false,
+    "verificationNote": ""
+  },
+  {
+    "id": "video-kling-4-5-preview-2026-12-14",
+    "date": "2026-12-14",
+    "datePrecision": "day",
+    "modality": "video",
+    "name": "Kling 4.5 Preview",
+    "org": "Kuaishou (Kling AI)",
+    "house": "Kuaishou",
+    "license": "closed",
+    "capability": "Vorschau auf Kling 4.5: bis zu 45 Sekunden Video in einem Durchgang (Kling 4.0: 30 Sekunden) aus Text oder Bild, mit Prompts bis 16.000 Token, in denen sich Schnittfolge, Figurenhandlung und Tempo festlegen lassen. Neu ist ein Draft-Modus mit günstigen 480p-Vorschauen, bevor nur die gewählte Einstellung in 1080p gerendert wird. Ton, Musik und Dialog entstehen gemeinsam mit dem Bild, Dialoge in über 18 Sprachen. Zugang für Abonnenten über die Kling-Website und per MCP/CLI, API vorerst nur für ausgewählte Unternehmenskunden; ein Termin für die Vollversion steht aus. Nach Kling-Angaben 0,014 $ je Sekunde in 480p und 0,072 $ in 1080p.",
+    "whyItMattered": "Mit 45 Sekunden am Stück zieht Kling mit Alibabas HappyWan gleich und verlängert die Länge einer Einzelerzeugung binnen zwei Monaten um die Hälfte. Der Draft-Modus senkt zudem die Kosten des Ausprobierens.",
+    "firstOfKind": "",
+    "sources": [
+      "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+      "https://ainewsway.com/news/kling-4-5-preview-makes-45-second-ai-videos",
+      "https://i10x.ai/news/kling-4-5-preview-45-second-ai-video-price-per-clip-1080p"
+    ],
+    "disputed": false,
+    "verificationNote": ""
+  },
+  {
+    "id": "audio-fish-audio-realtime1-mini-2026-12-14",
+    "date": "2026-12-14",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Realtime1-Mini",
+    "org": "Fish Audio",
+    "house": "Fish Audio",
+    "license": "open",
+    "capability": "Offenes Full-Duplex-Sprachagenten-Modell (Realtime1-Mini-Thinker, 35 Mrd. Parameter, 3 Mrd. aktiv, Hybrid-MoE mit 262K Kontext), das rohe Anruferaudio direkt verarbeitet statt über ein Transkript, vor dem Sprechen oder Tool-Aufruf nachdenkt und Unterbrechungen handhabt. Dazu ein 5-Mrd.-Modell zur Turn-Erkennung (320-ms-Takt) und ein Streaming-TTS. Laut Fish Audio 84,9 Punkte im Artificial-Analysis-Speech-to-Speech-Index v2.1 (Platz 5 von 23), Platz 1 bei Big Bench Audio (99,7) und τ-Voice 2.0 (80,7). Gewichte auf Hugging Face unter der Fish Audio Community License (kommerziell frei unter 500.000 $ Jahresumsatz), gehostete API zu 1,20 $ je Gesprächsstunde mit OpenAI-Realtime-kompatiblem Protokoll. Bewertet bisher nur auf Englisch.",
+    "whyItMattered": "Das erste offene Full-Duplex-Modell, das im Speech-to-Speech-Ranking von Artificial Analysis unter die ersten fünf kommt, zu weniger als einem Drittel des Preises der vier Modelle davor. Es macht Echtzeit-Sprachagenten zum Selbsthosten zugänglich.",
+    "firstOfKind": "Erstes offenes Full-Duplex-Sprachmodell in den Top 5 des Speech-to-Speech-Rankings",
+    "sources": [
+      "https://fish.audio/blog/fish-audio-realtime1-mini/",
+      "https://ashutoshai.com/ai-compass/2026/12/14/fish-audio-realtime1-mini-speech-model/",
+      "https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-14-2026-651"
+    ],
+    "disputed": false,
+    "note": "Lizenz: Fish Audio Community License v1.1, nicht OSI-offen (kommerzielle Nutzung ab 500.000 $ Jahresumsatz nur mit Unternehmenslizenz); als „open“ geführt, weil die Gewichte frei herunterladbar sind.",
+    "verificationNote": ""
+  },
+  {
+    "id": "video-pixverse-v7-2026-12-15",
+    "date": "2026-12-15",
+    "datePrecision": "day",
+    "modality": "video",
+    "name": "PixVerse V7",
+    "org": "PixVerse",
+    "house": "PixVerse",
+    "license": "closed",
+    "capability": "Neues Flaggschiff-Videomodell von PixVerse mit einem Beta-Modus für bis zu 60 Sekunden zusammenhängendes Video mit nativem Ton in einem Durchgang, bis zu 40 Einstellungen pro Erzeugung und Ausgabe bis 2K. Zeitmarken im Prompt (z. B. [0,5s]) steuern Schnitte, Handlung, Dialog und Musik auf 0,1 Sekunden genau. Als Referenzen lassen sich bis zu 50 Bilder, 5 Videoclips und 5 Audiodateien kombinieren; Ton entsteht mehrsprachig. Laut PixVerse Platz 1 bei Text-zu-Video und geteilter Platz 1 bei Bild-zu-Video auf Artificial Analysis (Stand 15.12.2026), bei etwa einem Fünftel der Erzeugungszeit und rund 75 % niedrigeren Kosten als manche Wettbewerber (eigene Messungen). Verfügbar in Web- und Mobile-App, API und auf ausgewählten Drittplattformen.",
+    "whyItMattered": "Die Länge einer Einzelerzeugung springt gegenüber Konkurrenzmodellen mit 30 bis 45 Sekunden auf 60 Sekunden, mit einem Zeitstrahl-Prompting, das KI-Video näher an einen Schnittplan rückt. Rankingangaben und Kostenvorteil stammen von PixVerse selbst.",
+    "firstOfKind": "",
+    "sources": [
+      "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+      "https://picsart.com/blog/pixverse-v7-in-picsart/",
+      "https://ailerondaily.com/pixverse-launches-v7-a-video-model-that-makes-up-to-60-seconds-with-native-audio-in-beta-and-says-it-ranks-first-in-text-to-video-on-artificial-analysis/"
+    ],
+    "disputed": false,
+    "verificationNote": ""
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "13. Dezember 2026",
+  lastVerified: "15. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-13",
+  lastVerifiedISO: "2026-12-15",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 364,
+  total: 370,
   placeholder: false,
 };
