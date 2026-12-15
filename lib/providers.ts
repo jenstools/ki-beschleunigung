@@ -147,6 +147,7 @@ const DOMAIN: Record<string, string> = {
   Lightricks: "lightricks.com",
   StepFun: "stepfun.com",
   "Fish Audio": "fish.audio",
+  PixVerse: "pixverse.ai",
   Ideogram: "ideogram.ai",
   Adobe: "adobe.com",
   Genmo: "genmo.ai",
