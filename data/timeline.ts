@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 370 entries across text, image, video, audio,
- * late 2022 → 15 December 2026.
+ * German descriptions. 374 entries across text, image, video, audio,
+ * late 2022 → 16 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -7231,15 +7231,91 @@ export const entries: Entry[] = [
     ],
     "disputed": false,
     "verificationNote": ""
+  },
+  {
+    "id": "audio-elevenlabs-eleven-dubbing-v2-5-2026-12-15",
+    "date": "2026-12-15",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Eleven Dubbing v2.5",
+    "org": "ElevenLabs",
+    "house": "ElevenLabs",
+    "license": "closed",
+    "capability": "Synchronisationsmodell für Audio und Video in über 90 Sprachen, das Stimme und Darbietung des Originalsprechers erhält. Neu ist die Vertonung von Musik: Eine vollständige Mischung geht hinein, heraus kommt eine Mischung mit lokalisiertem Gesang, ohne Stem-Trennung oder Isolierung der Stimme. Laut ElevenLabs sinkt die Wortfehlerrate gegenüber Dubbing v2 um 60 %, unvertonte Segmente um 64 %, doppelte Sprecherspuren um 96 % und der Akzent der Ausgangssprache um 51 %. Verfügbar in ElevenCreative, ElevenAPI und ElevenMusic; Transkript-Bearbeitung, Klonstärke und Mehrsprecher-Steuerung nur für Enterprise-API-Kunden. Zum Start im Einsatz bei Vimeo, monday.com und eToro.",
+    "whyItMattered": "Lokalisierung hört bei Musik bisher auf: Gesang ließ sich nur mit getrennten Stems oder neu produziert übersetzen. v2.5 vertont Songs, Werbespots und Dialog in einem Durchgang. Die Fehlerraten sind interne Messwerte von ElevenLabs gegenüber dem eigenen Vorgänger, eine unabhängige Messung liegt nicht vor.",
+    "firstOfKind": "",
+    "sources": [
+      "https://elevenlabs.io/blog/eleven-dubbing-v2-5"
+    ],
+    "disputed": false,
+    "note": "ElevenLabs nennt es „as far as we know“ das erste Dubbing-Modell, das singen kann; die Aussage ist nicht geprüft und steht deshalb nicht als Premiere im Eintrag.",
+    "verificationNote": "Datum 15.12.2026 aus dem ElevenLabs-Beitrag („Published Dec 15, 2026“, „Today, ElevenLabs is launching“). Sprachzahl, Fehlerraten, Verfügbarkeit und Launch-Partner aus demselben Beitrag; die Fehlerraten sind interne Herstellerwerte. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "text-gemini-titanium-2026-12-16",
+    "date": "2026-12-16",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Gemini Titanium",
+    "org": "Google DeepMind",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Googles Frontier-Modell für Cyberabwehr, ausgelegt auf sieben Aufgaben: Schwachstellen finden, Exploits schreiben, Penetrationstests, Patchen, Reverse Engineering von Schadsoftware, Security Operations und KI-Red-Teaming. Laut Google fand es in Chromium 140 bisher unbekannte Schwachstellen, erreicht 63,5 % erfolgreiche Chrome-Codeausführungen auf dem neuen ExploitBench PLUS, 92,2 % pass@1 auf SEC-bench Pro und 99,2 % auf SRE-Bench. Zugang nur für geprüfte Partner über das neue Fairwind-Beacon-Tier des Fairwind-Programms; Preis 6 $ je Million Eingabe- und 30 $ je Million Ausgabetoken. Der Einsatz in CodeMender folgt in den kommenden Wochen.",
+    "whyItMattered": "Google bringt ein eigenes, nur für die Abwehr gebautes Modell mit einer eigenen, strenger kontrollierten Zugangsstufe heraus, statt ein Allzweckmodell mit Schutzmechanismen zu öffnen. Wiz misst auf echten Kundenalarmen 85,2 % Genauigkeit bei mehr als 2,3-facher Geschwindigkeit gegenüber dem bisher besten Modell. Alle Benchmarkwerte stammen aus Googles Beitrag und von Partnern; ein unabhängiger Vergleich mit Modellen anderer Häuser liegt nicht vor.",
+    "firstOfKind": "",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    ],
+    "disputed": false,
+    "note": "Nicht allgemein verfügbar: nur für geprüfte Fairwind-Beacon-Partner. Google vergleicht in seinem Beitrag mit Gemini 4 Neon.",
+    "verificationNote": "Datum 16.12.2026 aus dem Google-Beitrag („Dec 16, 2026“, „Today, we’re introducing Gemini Titanium“). Preise, Zugang und alle genannten Benchmarkwerte aus demselben Beitrag. Die Vergleichswerte zu GPT-6.3 Astra und Claude (ExploitBench PLUS) aus der Meldung, die diesen Eintrag angestoßen hat, standen im abgerufenen Text nicht und wurden nicht übernommen. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "audio-gemini-live-duplex-1-gemini-live-1-2026-12-16",
+    "date": "2026-12-16",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Gemini Live Duplex 1 & Gemini Live 1",
+    "org": "Google DeepMind",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Zwei neue Echtzeit-Dialogmodelle. Gemini Live Duplex 1 ist Googles erstes Vollduplex-Modell, das gleichzeitig sieht, zuhört und spricht: Audio, Live-Video und die eigene Sprache laufen in einem durchgehenden Strom, es kann zuhören, einwerfen und auf Gezeigtes reagieren; vor allem auf Englisch optimiert, mit über 2.000 Stimmen. Gemini Live 1 ist der Nachfolger des Produktionsmodells für Sprachagenten in über 70 Sprachen und mit über 2.000 Stimmen, mit besserer Stimmqualität und flüssigerem Sprechen während Werkzeugaufrufen. Laut Google 88,0 % Aufgabenerfüllung auf Tau-Bench 3.0 Voice (zuvor 79,2 %). Beide in Google AI Studio und über die Live Interactions API, Live 1 zusätzlich in der Gemini-App auf dem Handy; 95 % Rabatt auf zwischengespeicherte Eingabe-Token.",
+    "whyItMattered": "Im Speech-to-Speech-Index von Artificial Analysis debütiert Duplex 1 laut Google auf Platz 1, Live 1 steigt auf Platz 3; Duplex 1 führt zudem Full-Duplex-Bench v1.5 mit 88,4 %. Damit verlagert sich der Wettbewerb bei Sprachmodellen vom Abwechseln zum gleichzeitigen Zuhören und Sprechen, jetzt auch mit Videoeingang. Die Platzierungen nennt Google; der Index selbst wurde nicht abgerufen.",
+    "firstOfKind": "",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    ],
+    "disputed": false,
+    "note": "Fünf Tage nach Realtime1-Mini von Fish Audio (14.12.2026, im Datensatz), das als offenes Vollduplex-Modell auf Platz 5 desselben Rankings lag. Der Eintrag führt beide Modelle gemeinsam, wie bei anderen Doppelveröffentlichungen im Datensatz.",
+    "verificationNote": "Datum 16.12.2026 aus dem Google-Beitrag („Dec 16, 2026“, „Today, we’re introducing“, „Starting today“). Funktionen, Sprachen, Benchmarkwerte, Verfügbarkeit und Caching-Rabatt aus demselben Beitrag. Die Rangangaben bei Artificial Analysis und Hume sind Googles Darstellung und wurden nicht an den Ranglisten geprüft. Die Aussage „erstes Vollduplex-Modell“ gilt laut Google nur für Google selbst und steht nicht als Premiere im Eintrag."
+  },
+  {
+    "id": "video-muse-video-2-muse-image-2-2026-12-16",
+    "date": "2026-12-16",
+    "datePrecision": "day",
+    "modality": "video",
+    "name": "Muse Video 2 & Muse Image 2",
+    "org": "Meta",
+    "house": "Meta",
+    "license": "closed",
+    "capability": "Metas neue Medienmodelle für Muse und Meta AI. Muse Video 2 erzeugt einzelne Clips von bis zu 30 Sekunden mit passend zum Bild synchronisiertem Ton, kann Clips mit übernommener Bewegung, Beleuchtung und Ton verlängern, nutzt Bild- oder Videoreferenzen für gleiche Figuren und Stil und erlaubt, an einem gewählten Zeitpunkt gezielt etwas zu ändern. Muse Image 2 verbessert Realismus bei Porträts, Produkten, Plakaten und Illustrationen. Beide laufen in Muse, Meta AI, Instagram, Edits und WhatsApp, treiben Advantage+ Creative und Ads Creative Studio an und stehen über die Meta Model API bereit. Erzeugte Medien tragen das unsichtbare Wasserzeichen Content Seal.",
+    "whyItMattered": "Meta zieht mit Video samt Ton gleich und verteilt es direkt in die eigenen Apps und Werbewerkzeuge, wo es keine zusätzliche Anmeldung braucht. Die Fortsetzung eines Clips mit Bewegung, Licht und Ton und die zeitpunktgenaue Bearbeitung zielen auf Geschichten über mehrere Szenen statt auf Einzelclips. Platzierung in Ranglisten und Preise stehen im Meta-Beitrag nicht; sie wurden nicht übernommen.",
+    "firstOfKind": "",
+    "sources": [
+      "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+    ],
+    "disputed": false,
+    "note": "Nachfolger von Muse Image (07.07.2026, im Datensatz). In der Meldung, die diesen Eintrag angestoßen hat, werden Platz 1 im Video-Ranking von Arena, 720p und ein API-Preis genannt; im Meta-Beitrag stehen diese Angaben nicht.",
+    "verificationNote": "Datum 16.12.2026 aus dem Meta-Beitrag („December 16, 2026“, „Today, we’re introducing“). Clip-Länge, Funktionen, Verfügbarkeit und Content Seal aus demselben Beitrag. Arena-Platz 1, 720p-Auflösung und die Preise (0,08 $ je Sekunde, 0,01 $ je Bild) stammen aus der Ausgangsmeldung und wurden nicht an einer Primärquelle bestätigt, daher nicht übernommen. Der verlinkte Beitrag im Meta-AI-Blog wurde nicht abgerufen."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "15. Dezember 2026",
+  lastVerified: "17. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-15",
+  lastVerifiedISO: "2026-12-17",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 370,
+  total: 374,
   placeholder: false,
 };
