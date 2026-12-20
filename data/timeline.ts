@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 374 entries across text, image, video, audio,
- * late 2022 → 16 December 2026.
+ * German descriptions. 380 entries across text, image, video, audio,
+ * late 2022 → 18 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -7307,15 +7307,129 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Nachfolger von Muse Image (07.07.2026, im Datensatz). In der Meldung, die diesen Eintrag angestoßen hat, werden Platz 1 im Video-Ranking von Arena, 720p und ein API-Preis genannt; im Meta-Beitrag stehen diese Angaben nicht.",
     "verificationNote": "Datum 16.12.2026 aus dem Meta-Beitrag („December 16, 2026“, „Today, we’re introducing“). Clip-Länge, Funktionen, Verfügbarkeit und Content Seal aus demselben Beitrag. Arena-Platz 1, 720p-Auflösung und die Preise (0,08 $ je Sekunde, 0,01 $ je Bild) stammen aus der Ausgangsmeldung und wurden nicht an einer Primärquelle bestätigt, daher nicht übernommen. Der verlinkte Beitrag im Meta-AI-Blog wurde nicht abgerufen."
+  },
+  {
+    "id": "text-mistral-5-flash-mistral-5-nano-2026-12-17",
+    "date": "2026-12-17",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Mistral 5 Flash & Mistral 5 Nano",
+    "org": "Mistral AI (mit NVIDIA)",
+    "house": "Mistral",
+    "license": "open",
+    "capability": "Zwei neue Open-Weight-Modelle mit Mixture-of-Experts, entstanden gemeinsam mit NVIDIA und der Nemotron Coalition auf der DSX AI Factory Platform. Mistral 5 Flash hat 422 Mrd. Parameter, davon 24 Mrd. aktiv, und ist für verteilten Betrieb gedacht; Mistral 5 Nano hat 95 Mrd. Parameter, davon rund 7 Mrd. aktiv, und läuft laut Mistral auf einer einzelnen NVIDIA-Hopper-GPU. Flash erreicht 40,4 Punkte im Intelligence Index von Artificial Analysis und liegt dort laut Mistral im Cyber Index vorn unter den offenen Modellen; Nano soll Mistral Large 4 übertreffen und dabei über 15-mal schneller laufen. Lizenz ist die „Mistral Ecosystem Open-Weight 5“, eine modifizierte MIT-Lizenz, die Modellanbieter und große Unternehmen ausnimmt. Vorschaupreise je Million Token: Flash 0,21 $ Eingabe und 0,60 $ Ausgabe, Nano 0,105 $ und 0,30 $.",
+    "whyItMattered": "Mistral schließt mit offenen Gewichten wieder zur Spitze offener Modelle auf, nachdem Mistral Large 4 im Oktober geschlossen blieb. Entscheidend ist die Größenklasse von Nano: ein Modell, das auf einer einzigen Rechenkarte läuft und trotzdem das frühere Flaggschiff schlagen soll. Alle Benchmarkangaben stammen von Mistral selbst; eine unabhängige Prüfung liegt nicht vor.",
+    "firstOfKind": "",
+    "sources": [
+      "https://mistral.ai/news/mistral-5/"
+    ],
+    "disputed": false,
+    "note": "Die Preise gelten laut Mistral in der Vorschau. Die Lizenz ist keine Open-Source-Lizenz im strengen Sinn, weil sie große Unternehmen und Hoster ausnimmt; der Datensatz führt sie wie andere Open-Weight-Lizenzen mit Auflagen als „open“.",
+    "verificationNote": "Datum 17.12.2026 aus dem Mistral-Beitrag. Modellgrößen, Lizenz, Preise, Hardware und Benchmarkwerte aus demselben Beitrag. Die Aussage der Ausgangsmeldung, Flash liege auf Augenhöhe mit DeepSeek V4.1 Flash, und die Formulierung „stärkste europäische Open-Weight-Modelle“ stehen im abgerufenen Text nicht und wurden nicht übernommen; die H100 der Meldung heißt im Beitrag „NVIDIA Hopper GPU“. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "video-eleven-lipsync-2026-12-17",
+    "date": "2026-12-17",
+    "datePrecision": "day",
+    "modality": "video",
+    "name": "Eleven Lipsync",
+    "org": "ElevenLabs",
+    "house": "ElevenLabs",
+    "license": "closed",
+    "capability": "Erstes Lipsync-Modell von ElevenLabs, ein Video-und-Audio-zu-Video-Modell: Es nimmt ein Quellvideo und eine neue Tonspur und passt die Münder der Sprechenden an das neue Audio an. Synchronisiert werden nur aktive Sprecher; Mimik und Reaktionen von Zuhörenden und Personen im Hintergrund bleiben unverändert. Verfügbar in ElevenAPI, ElevenCreative und im gehosteten ElevenLabs-MCP.",
+    "whyItMattered": "Zusammen mit Eleven Dubbing v2.5 vom 15. Dezember schließt ElevenLabs die Lokalisierungskette: Stimme und Ton werden übersetzt, jetzt folgt auch das Bild. Gerade bei Szenen mit mehreren Personen ist die Beschränkung auf aktive Sprecher der praktische Unterschied zu einfachem Mundersatz. Zahlen zu Qualität oder Preis nennt der Beitrag nicht.",
+    "firstOfKind": "",
+    "sources": [
+      "https://elevenlabs.io/blog/eleven-lipsync"
+    ],
+    "disputed": false,
+    "note": "Der Beitrag nennt weder Preise noch Benchmarkwerte. „Erstes Lipsync-Modell“ bezieht sich nur auf ElevenLabs selbst, nicht auf den Markt.",
+    "verificationNote": "Datum 17.12.2026 aus dem ElevenLabs-Beitrag („launched today“). Funktionsweise und Verfügbarkeit aus demselben Beitrag. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "audio-muse-realtime-voice-2026-12-17",
+    "date": "2026-12-17",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Muse Realtime Voice (Entwicklerzugang)",
+    "org": "Meta",
+    "house": "Meta",
+    "license": "closed",
+    "capability": "Das Sprache-zu-Sprache-Modell hinter dem Muse-Assistenten ist ab sofort für Entwickler über die Meta Model API verfügbar, dazu über die Partner LiveKit und Pipecat. Es bietet über 200 vorgefertigte Stimmen und wurde in über 70 Sprachen trainiert, davon 11 gründlich geprüft: Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Mandarin, Japanisch, Koreanisch, Hindi und Malaiisch. Preis: 1,41 $ je Stunde Eingabeaudio (1,20 $ für Stimme plus 0,21 $ für Ember-1.0-Token).",
+    "whyItMattered": "Das Modell läuft nach Angaben von Meta bereits in Muse und bewältigt dort Millionen Gespräche; neu ist der Zugang von außen. Mit festem Stundenpreis und fertigen Anbindungen an die beiden verbreiteten Echtzeit-Frameworks steigt Meta in den Markt der Sprachagenten-Bausteine ein, den zuletzt OpenAI und Google mit ihren Live-Modellen besetzt haben.",
+    "firstOfKind": "",
+    "sources": [
+      "https://research.meta.ai/blog/muse-realtime-voice"
+    ],
+    "disputed": false,
+    "note": "Kein neues Modell, sondern die Öffnung eines bestehenden für Entwickler. Die Ausgangsmeldung nannte zusätzlich die asynchrone Weitergabe an Sprachmodelle während des Gesprächs; im abgerufenen Beitragstext stand das nicht.",
+    "verificationNote": "Datum 17.12.2026 aus dem Meta-Beitrag. Verfügbarkeit, Stimmenzahl, Sprachen und Preis aus demselben Beitrag. Die asynchrone Delegation an LLMs wurde nicht übernommen, da im abgerufenen Text nicht bestätigt. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "text-gemini-helium-2026-12-18",
+    "date": "2026-12-18",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Gemini Helium",
+    "org": "Google DeepMind",
+    "house": "Google",
+    "license": "closed",
+    "capability": "Nachfolger von Gemini 4 Hydrogen, ausgelegt auf Tempo und Effizienz bei hohem Durchsatz, komplexen Arbeitsabläufen und Alltagsaufgaben. Der Preis bleibt gleich: 1,50 $ je Million Eingabe- und 7,50 $ je Million Ausgabetoken, Kontext 1 Mio. Token. Bei Standard-Denkstufe nutzt Helium laut Google über 40 % weniger Ausgabetoken als Hydrogen. Im Intelligence Index v5.1 von Artificial Analysis erreicht es 55 Punkte auf der Stufe xhigh (Hydrogen: 50), auf Agents' Last Exam 74,3 % (Hydrogen: 67,3 %) und 52,0 % auf Zapiers AutomationBench v1.5. Ab dem Starttag in Gemini API und AI Studio, Google Antigravity, Gemini for business, der Gemini-App (automatische Auswahl für alle Nutzer), im AI Mode der Google-Suche (Pro und Ultra) und in ausgewählten Workspace-Funktionen.",
+    "whyItMattered": "Fünf Wochen nach Hydrogen steigt die Leistung um fünf Indexpunkte bei gleichem Preis und deutlich weniger Ausgabetoken, die effektiven Kosten je Aufgabe sinken also doppelt. Das ist die Schlankmodell-Stufe, die Google gleichzeitig in der Gemini-App als Standard ausspielt. Die Werte stammen aus Googles Beitrag; die Indexplatzierung wurde nicht an der Rangliste geprüft.",
+    "firstOfKind": "",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    ],
+    "disputed": false,
+    "note": "Die Ausgangsmeldung nannte GitHub Copilot und Perplexity als Starthäuser; im Google-Beitrag stehen sie nicht und wurden nicht übernommen.",
+    "verificationNote": "Datum 18.12.2026 aus dem Google-Beitrag („Rolling out today“). Preise, Kontext, Benchmarkwerte, Token-Ersparnis und Verfügbarkeit aus demselben Beitrag. GitHub Copilot und Perplexity ließen sich im abgerufenen Text nicht bestätigen. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "audio-gpt-live-1-2-2026-12-18",
+    "date": "2026-12-18",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "GPT-Live-1.2",
+    "org": "OpenAI",
+    "house": "OpenAI",
+    "license": "closed",
+    "capability": "OpenAIs Sprachmodell mit nativer Vollduplex-Videoverarbeitung: ChatGPT hört, spricht und sieht gleichzeitig. Nutzer können im Gespräch die Kamera zuschalten oder den Handybildschirm teilen, etwa für Hilfe beim Möbelaufbau oder in einer App. Standard-Stimme für ChatGPT Plus, Pro, Business und Enterprise, GPT-Live-1.2 Quip für Free und Go; Video und Bildschirmfreigabe auf iOS und Android. Auch in Codex und in Anrufen mit Dots, dazu über die API mit neuem Parameter speech_eagerness für das Antworttempo. Laut OpenAI liegt das Modell auf 4 von 5 Video- und 4 von 5 Sprach-Benchmarks vorn oder gleichauf.",
+    "whyItMattered": "Googles Gemini Live Duplex 1 (16.12.) hatte Vollduplex mit Video zwei Tage zuvor als Entwicklerangebot gebracht; OpenAI zieht mit dem Massenprodukt nach und macht es zum Standard für zahlende ChatGPT-Nutzer. Die Benchmark-Aussagen sind Herstellerangaben ohne genannte Einzelwerte.",
+    "firstOfKind": "",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-live-1-2"
+    ],
+    "disputed": false,
+    "note": "Die Ausgangsmeldung nannte 0,07 $ je Minute mit Video; im abgerufenen Beitrag steht kein Preis. „Erstes kommerzielles Vollduplex-Modell mit Live-Video“ ist nicht belegt: Google brachte Gemini Live Duplex 1 am 16.12.2026.",
+    "verificationNote": "Datum 18.12.2026 aus dem OpenAI-Beitrag. Funktionen, Verfügbarkeit und Benchmark-Aussage aus demselben Beitrag. Preis und Premierenanspruch der Ausgangsmeldung nicht übernommen: Preis im Beitragstext nicht gefunden, Premiere durch Googles Veröffentlichung zwei Tage zuvor widerlegt. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "text-muse-glimmer-1-5-2026-12-18",
+    "date": "2026-12-18",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Muse Glimmer 1.5",
+    "org": "Meta",
+    "house": "Meta",
+    "license": "open",
+    "capability": "Nachfolger von Muse Glimmer 30B: dichtes multimodales Sprachmodell mit 30 Mrd. Parametern unter Apache 2.0, ausgelegt auf agentisches Arbeiten und Programmieren auf einem Mac oder PC mit einer einzelnen Verbraucher-GPU. Mit 4-Bit-Quantisierung des KV-Caches genügen laut Meta 32 GB RAM für 1 Mio. Token Kontext. Erreicht 74,1 Punkte auf DeepSWE; erzeugt kürzere Denkspuren mit weniger Werkzeugaufrufen als größere Modelle. Gewichte in voller Genauigkeit sowie als INT4 und NVFP4 auf Hugging Face, dazu dev.meta.ai und das Open-Source-Paket muse-inference auf GitHub.",
+    "whyItMattered": "Vier Monate nach dem ersten Glimmer verschiebt Meta die Grenze dessen, was lokal läuft, deutlich: Ein 30-Milliarden-Modell mit Millionen-Kontext auf Heimhardware, frei lizenziert. Die DeepSWE-Zahl stammt von Meta; der in der Ausgangsmeldung genannte Vorgängerwert und die Einordnung als bestes offenes Modell unter 40 Mrd. nach Artificial Analysis stehen nicht im Beitrag.",
+    "firstOfKind": "",
+    "sources": [
+      "https://research.meta.ai/blog/muse-glimmer-1-5"
+    ],
+    "disputed": false,
+    "note": "Die Ausgangsmeldung nannte eine 24-GB-GPU; im Beitrag steht stattdessen „Verbraucher-GPU“ und der RAM-Bedarf von 32 GB bei quantisiertem Cache.",
+    "verificationNote": "Datum 18.12.2026 aus dem Meta-Beitrag. Parameter, Lizenz, Hardwareangabe, DeepSWE-Wert und Verfügbarkeit aus demselben Beitrag. 24-GB-Angabe, Vorgängerwert 4,4 und Artificial-Analysis-Einordnung der Ausgangsmeldung im abgerufenen Text nicht bestätigt, daher nicht übernommen. Eine zweite unabhängige Quelle wurde nicht gesucht."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "17. Dezember 2026",
+  lastVerified: "20. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-17",
+  lastVerifiedISO: "2026-12-20",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 374,
+  total: 380,
   placeholder: false,
 };
