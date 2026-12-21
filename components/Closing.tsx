@@ -127,6 +127,15 @@ export function Closing({
           · frei nutzbar · CC-BY
         </p>
         <p className="mt-4 font-mono text-[11px] uppercase tracking-widest text-ink-faint">
+          <Link
+            href="/mcp-docs"
+            className="text-brand-deep underline decoration-from-font underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            MCP-Server für Claude →
+          </Link>{" "}
+          · Zeitstrahl direkt im Chat befragen
+        </p>
+        <p className="mt-4 font-mono text-[11px] uppercase tracking-widest text-ink-faint">
           <a
             href="https://snipki.de/impressum/"
             target="_blank"
