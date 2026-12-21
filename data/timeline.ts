@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 380 entries across text, image, video, audio,
- * late 2022 → 18 December 2026.
+ * German descriptions. 382 entries across text, image, video, audio,
+ * late 2022 → 21 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -7421,15 +7421,54 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Die Ausgangsmeldung nannte eine 24-GB-GPU; im Beitrag steht stattdessen „Verbraucher-GPU“ und der RAM-Bedarf von 32 GB bei quantisiertem Cache.",
     "verificationNote": "Datum 18.12.2026 aus dem Meta-Beitrag. Parameter, Lizenz, Hardwareangabe, DeepSWE-Wert und Verfügbarkeit aus demselben Beitrag. 24-GB-Angabe, Vorgängerwert 4,4 und Artificial-Analysis-Einordnung der Ausgangsmeldung im abgerufenen Text nicht bestätigt, daher nicht übernommen. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "text-claude-opus-5-6-sonnet-5-6-2026-12-21",
+    "date": "2026-12-21",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Claude Opus 5.6 & Sonnet 5.6",
+    "org": "Anthropic",
+    "house": "Anthropic",
+    "license": "closed",
+    "capability": "Zwei Aktualisierungen der Claude-5.5-Modelle, gleichzeitig veröffentlicht. Opus 5.6 soll komplexes Programmieren, Wissensarbeit und interaktive Artefakte verbessern, mit besonderen Fortschritten bei Bildverständnis und räumlichem Denken; Sonnet 5.6 hebt die Qualität bei alltäglichen Berichten, Reviews und Fehlerbehebungen. Herstellerwerte: FrontierCode 2.0 (agentisches Programmieren) 57,6 % für Opus und 52,1 % für Sonnet, visuelles Schlussfolgern 91,4 % und 82,0 %. Preise je Million Token unverändert: Opus 4 $ Eingabe und 20 $ Ausgabe, Sonnet 2 $ und 10 $; Fast Mode für Opus 5.6 auf Google Cloud 8 $ und 40 $. Modell-IDs claude-opus-5-6 und claude-sonnet-5-6. Verfügbar auf der Claude Platform (AWS, Google Cloud, Microsoft) und in Claude.ai für alle bezahlten Tarife; Sonnet 5.6 ist dort neuer Standard im kostenlosen Tarif. Dazu starten Claude Duet als proaktive Agentenfunktion und Claude 3D Builds als neuer Artefakttyp für 3D-Modelle. Neue Schutzmaßnahmen decken Biologie, Cybersicherheit, Kryptografie und Forschung zum Vortraining von Sprachmodellen ab.",
+    "whyItMattered": "Anthropic hält die Preise der 5.5-Generation und liefert beide Größen am selben Tag, statt wie bei 5.5 sechs Tage zu staffeln. Neu ist weniger ein Fähigkeitssprung als die Verbreitung: das Mittelklassemodell wird zum Standard für alle Gratisnutzer. Die Benchmarkwerte sind Herstellerangaben auf der neuen Version FrontierCode 2.0 und lassen sich nicht direkt mit den v1.1-Werten der 5.5-Modelle vergleichen.",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6"
+    ],
+    "disputed": false,
+    "note": "Der Beitrag nennt kein Kontextfenster; es wurde nicht ergänzt. Ein Vergleich mit Modellen anderer Häuser steht im abgerufenen Text nicht.",
+    "verificationNote": "Datum 21.12.2026 aus dem Anthropic-Beitrag und der Newsroom-Übersicht. Preise, Modell-IDs, Benchmarkwerte, Verfügbarkeit und Begleitfunktionen aus demselben Beitrag. Der Beitrag wurde über einen Abrufdienst gelesen, der den Text zusammenfasst; eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "text-gpt-ada-2026-12-21",
+    "date": "2026-12-21",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "GPT-Ada",
+    "org": "OpenAI",
+    "house": "OpenAI",
+    "license": "closed",
+    "capability": "Fortgeschrittenes Sprachmodell von OpenAI, das Text, Bilder und Audio verarbeitet, Text ausgibt und seine Fähigkeit zum Schlussfolgern durch Verstärkungslernen erhält. Es ist das erste Modell im neuen OpenAI-Voyager-Programm und wird ausschließlich in einer begrenzten Vorschau nur auf Einladung angeboten, über OpenAI und Cloud-Partner an geprüfte Unternehmen, die Eignungsprüfungen und geografische Auflagen erfüllen und Bedingungen über die üblichen Nutzungsregeln hinaus akzeptieren. Laut Systemkarten-Ergänzung zu GPT-6.3 Astra erreicht es im Preparedness Framework die Stufe „High“ bei Biologie/Chemie und KI-Selbstverbesserung und die Stufe „Critical“ bei Cybersicherheit. OpenAI zeigt es mit zwei Physik-Anwendungen: ein vereinfachtes M-Theorie-Modell der kosmischen Beschleunigung und ein Gitter-Simulationsrahmen für das Standardmodell, dazu mathematische Beweise.",
+    "whyItMattered": "Erstmals stuft OpenAI ein Modell bei Cybersicherheit auf „Critical“ ein und gibt es deshalb nicht allgemein frei, sondern nur über ein eingeladenes Programm; die Absicherung liegt im Zugang, nicht im Modell. Benchmarkwerte nennt OpenAI in der Ankündigung nicht, die Systemkarte listet nur die verwendeten Prüfungen (unter anderem SEC-Bench Pro, ExploitBench V8, GPQA Diamond). Die Physik-Ergebnisse sind Berichte beteiligter Forschender und unabhängig nicht geprüft.",
+    "firstOfKind": "",
+    "sources": [
+      "https://openai.com/index/gpt-ada-physics/",
+      "https://deploymentsafety.openai.com/gpt-ada"
+    ],
+    "disputed": false,
+    "note": "Nicht allgemein verfügbar: Zugang nur auf Einladung für geprüfte Unternehmen. Kein Preis, keine Modell-ID und kein Kontextfenster genannt. Die Systemkarte wurde nur zu den ersten 100.000 von rund 215.000 Zeichen gelesen.",
+    "verificationNote": "Datum 21.12.2026 aus der Übersichtsseite, der Physik-Ankündigung und der Systemkarten-Ergänzung. Zugangsbedingungen, Eingabe- und Ausgabearten und Schwellen aus der Systemkarte; Voyager-Programm und Physik-Anwendungen aus der Ankündigung. Die Behauptung, es sei das erste Modell mit „Critical“ bei Cybersicherheit, wurde nicht gegen frühere Systemkarten geprüft und steht im Eintrag nur als Beobachtung zu diesem Modell. Eine zweite unabhängige Quelle wurde nicht gesucht."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "20. Dezember 2026",
+  lastVerified: "22. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-20",
+  lastVerifiedISO: "2026-12-22",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 380,
+  total: 382,
   placeholder: false,
 };
