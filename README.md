@@ -92,6 +92,20 @@ curl https://timeline.snipki.de/api/v1/timeline
 Human-readable docs live at **[/api-docs](https://timeline.snipki.de/api-docs)**.
 CORS is open (`*`); cached `s-maxage=86400`, `stale-while-revalidate` a week.
 
+## MCP server
+
+A public, read-only [MCP](https://modelcontextprotocol.io) server over the same
+dataset: `https://timeline.snipki.de/mcp` (Streamable HTTP, no auth). Tools:
+`search_releases`, `get_release`, `get_release_stats`.
+
+```bash
+claude mcp add --transport http ai-release-timeline https://timeline.snipki.de/mcp
+```
+
+Docs: [/mcp-docs](https://timeline.snipki.de/mcp-docs) ·
+[privacy policy](https://timeline.snipki.de/mcp-docs/privacy). Code:
+`lib/mcp.ts`, `app/mcp/route.ts`.
+
 ## Tech stack
 
 | Layer | Choice |
