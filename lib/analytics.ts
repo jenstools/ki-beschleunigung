@@ -3,6 +3,8 @@
  * daily unique visitors. No cookies, no stored IPs, no fingerprint that survives
  * the day — a visitor is a hash of IP + user agent + a salt that includes the
  * date, kept only inside a HyperLogLog counter, so it cannot be read back.
+ * Flood protection additionally keeps a salted hash of the address and the
+ * current hour as a counter key, which expires after an hour.
  *
  * Storage is Upstash Redis over its REST API (plain fetch, no dependency):
  * Vercel functions have no writable disk. Set in the Vercel project:
