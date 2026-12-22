@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 382 entries across text, image, video, audio,
- * late 2022 → 21 December 2026.
+ * German descriptions. 385 entries across text, image, video, audio,
+ * late 2022 → 22 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -7431,14 +7431,14 @@ export const entries: Entry[] = [
     "org": "Anthropic",
     "house": "Anthropic",
     "license": "closed",
-    "capability": "Zwei Aktualisierungen der Claude-5.5-Modelle, gleichzeitig veröffentlicht. Opus 5.6 soll komplexes Programmieren, Wissensarbeit und interaktive Artefakte verbessern, mit besonderen Fortschritten bei Bildverständnis und räumlichem Denken; Sonnet 5.6 hebt die Qualität bei alltäglichen Berichten, Reviews und Fehlerbehebungen. Herstellerwerte: FrontierCode 2.0 (agentisches Programmieren) 57,6 % für Opus und 52,1 % für Sonnet, visuelles Schlussfolgern 91,4 % und 82,0 %. Preise je Million Token unverändert: Opus 4 $ Eingabe und 20 $ Ausgabe, Sonnet 2 $ und 10 $; Fast Mode für Opus 5.6 auf Google Cloud 8 $ und 40 $. Modell-IDs claude-opus-5-6 und claude-sonnet-5-6. Verfügbar auf der Claude Platform (AWS, Google Cloud, Microsoft) und in Claude.ai für alle bezahlten Tarife; Sonnet 5.6 ist dort neuer Standard im kostenlosen Tarif. Dazu starten Claude Duet als proaktive Agentenfunktion und Claude 3D Builds als neuer Artefakttyp für 3D-Modelle. Neue Schutzmaßnahmen decken Biologie, Cybersicherheit, Kryptografie und Forschung zum Vortraining von Sprachmodellen ab.",
-    "whyItMattered": "Anthropic hält die Preise der 5.5-Generation und liefert beide Größen am selben Tag, statt wie bei 5.5 sechs Tage zu staffeln. Neu ist weniger ein Fähigkeitssprung als die Verbreitung: das Mittelklassemodell wird zum Standard für alle Gratisnutzer. Die Benchmarkwerte sind Herstellerangaben auf der neuen Version FrontierCode 2.0 und lassen sich nicht direkt mit den v1.1-Werten der 5.5-Modelle vergleichen.",
+    "capability": "Zwei Aktualisierungen der Claude-5.5-Modelle, gleichzeitig veröffentlicht. Opus 5.6 soll komplexes Programmieren, Wissensarbeit und interaktive Artefakte verbessern, mit besonderen Fortschritten bei Bildverständnis und räumlichem Denken; Sonnet 5.6 hebt die Qualität bei alltäglichen Berichten, Reviews und Fehlerbehebungen. Herstellerwerte: FrontierCode 2.0 (agentisches Programmieren) 57,6 % für Opus und 52,1 % für Sonnet, visuelles Schlussfolgern 91,4 % und 82,0 %. Im Intelligence Index v5.1 von Artificial Analysis führt Anthropic Opus 5.6 mit 65 Punkten (höchste Aufwandsstufe) und Sonnet 5.6 mit 59, GPT-6.3 Astra mit 61. Preise je Million Token unverändert: Opus 4 $ Eingabe und 20 $ Ausgabe, Sonnet 2 $ und 10 $; Fast Mode für Opus 5.6 auf Google Cloud 8 $ und 40 $. Modell-IDs claude-opus-5-6 und claude-sonnet-5-6. Verfügbar auf der Claude Platform (AWS, Google Cloud, Microsoft) und in Claude.ai für alle bezahlten Tarife; Sonnet 5.6 ist dort neuer Standard im kostenlosen Tarif. Dazu starten Claude Duet als proaktive Agentenfunktion und Claude 3D Builds als neuer Artefakttyp für 3D-Modelle. Neue Schutzmaßnahmen decken Biologie, Cybersicherheit, Kryptografie und Forschung zum Vortraining von Sprachmodellen ab.",
+    "whyItMattered": "Anthropic hält die Preise der 5.5-Generation und liefert beide Größen am selben Tag, statt wie bei 5.5 sechs Tage zu staffeln. Laut den im Beitrag genannten Werten setzt sich Opus 5.6 im Index von Artificial Analysis vor GPT-6.3 Astra, und das Mittelklassemodell wird zum Standard für alle Gratisnutzer. Die Benchmarkwerte sind Herstellerangaben auf der neuen Version FrontierCode 2.0 und lassen sich nicht direkt mit den v1.1-Werten der 5.5-Modelle vergleichen.",
     "firstOfKind": "",
     "sources": [
       "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6"
     ],
     "disputed": false,
-    "note": "Der Beitrag nennt kein Kontextfenster; es wurde nicht ergänzt. Ein Vergleich mit Modellen anderer Häuser steht im abgerufenen Text nicht.",
+    "note": "Der Beitrag nennt kein Kontextfenster; es wurde nicht ergänzt. Die Indexwerte stammen aus der Vergleichstabelle des Anthropic-Beitrags.",
     "verificationNote": "Datum 21.12.2026 aus dem Anthropic-Beitrag und der Newsroom-Übersicht. Preise, Modell-IDs, Benchmarkwerte, Verfügbarkeit und Begleitfunktionen aus demselben Beitrag. Der Beitrag wurde über einen Abrufdienst gelesen, der den Text zusammenfasst; eine zweite unabhängige Quelle wurde nicht gesucht."
   },
   {
@@ -7450,16 +7450,76 @@ export const entries: Entry[] = [
     "org": "OpenAI",
     "house": "OpenAI",
     "license": "closed",
-    "capability": "Fortgeschrittenes Sprachmodell von OpenAI, das Text, Bilder und Audio verarbeitet, Text ausgibt und seine Fähigkeit zum Schlussfolgern durch Verstärkungslernen erhält. Es ist das erste Modell im neuen OpenAI-Voyager-Programm und wird ausschließlich in einer begrenzten Vorschau nur auf Einladung angeboten, über OpenAI und Cloud-Partner an geprüfte Unternehmen, die Eignungsprüfungen und geografische Auflagen erfüllen und Bedingungen über die üblichen Nutzungsregeln hinaus akzeptieren. Laut Systemkarten-Ergänzung zu GPT-6.3 Astra erreicht es im Preparedness Framework die Stufe „High“ bei Biologie/Chemie und KI-Selbstverbesserung und die Stufe „Critical“ bei Cybersicherheit. OpenAI zeigt es mit zwei Physik-Anwendungen: ein vereinfachtes M-Theorie-Modell der kosmischen Beschleunigung und ein Gitter-Simulationsrahmen für das Standardmodell, dazu mathematische Beweise.",
-    "whyItMattered": "Erstmals stuft OpenAI ein Modell bei Cybersicherheit auf „Critical“ ein und gibt es deshalb nicht allgemein frei, sondern nur über ein eingeladenes Programm; die Absicherung liegt im Zugang, nicht im Modell. Benchmarkwerte nennt OpenAI in der Ankündigung nicht, die Systemkarte listet nur die verwendeten Prüfungen (unter anderem SEC-Bench Pro, ExploitBench V8, GPQA Diamond). Die Physik-Ergebnisse sind Berichte beteiligter Forschender und unabhängig nicht geprüft.",
+    "capability": "Fortgeschrittenes Sprachmodell von OpenAI, das Text, Bilder und Audio verarbeitet, Text ausgibt und seine Fähigkeit zum Schlussfolgern durch Verstärkungslernen erhält. Es ist das erste Modell im neuen OpenAI-Voyager-Programm und wird ausschließlich in einer begrenzten Vorschau nur auf Einladung angeboten, über OpenAI und Cloud-Partner an geprüfte Unternehmen, die Eignungsprüfungen und geografische Auflagen erfüllen und Bedingungen über die üblichen Nutzungsregeln hinaus akzeptieren. Laut Systemkarten-Ergänzung zu GPT-6.3 Astra erreicht es im Preparedness Framework die Stufe „High“ bei Biologie/Chemie und KI-Selbstverbesserung und die Stufe „Critical“ bei Cybersicherheit. OpenAI zeigt es mit zwei Physik-Anwendungen: ein vereinfachtes M-Theorie-Modell der kosmischen Beschleunigung und ein Gitter-Simulationsrahmen für das Standardmodell, dazu mathematische Beweise. Die Voyager-Ankündigung nennt außerdem Chipdesign, GPU-Kernel-Optimierung, Spiele und Animation, Robotik, Konstruktion, Prognosen und Softwareentwicklung; im Chipdesign-Teil des GDPx-Benchmarks von SemiAnalysis gibt OpenAI 37,1 Punkte an (Claude Fable 5.2: 15,6). Kunden des Programms sollen das Modell in Codex, über die API und über Partnerplattformen nutzen.",
+    "whyItMattered": "OpenAI stuft das Modell wie schon GPT-6.3 Astra bei Cybersicherheit als „Critical“ ein und gibt es nicht allgemein frei, sondern nur ausgewählten Partnern in einem eingeladenen Programm. Die Leistungswerte sind Angaben von OpenAI und Partnern; die Physik-Ergebnisse sind Berichte beteiligter Forschender und unabhängig nicht geprüft.",
     "firstOfKind": "",
     "sources": [
+      "https://openai.com/index/voyager/",
       "https://openai.com/index/gpt-ada-physics/",
       "https://deploymentsafety.openai.com/gpt-ada"
     ],
     "disputed": false,
     "note": "Nicht allgemein verfügbar: Zugang nur auf Einladung für geprüfte Unternehmen. Kein Preis, keine Modell-ID und kein Kontextfenster genannt. Die Systemkarte wurde nur zu den ersten 100.000 von rund 215.000 Zeichen gelesen.",
-    "verificationNote": "Datum 21.12.2026 aus der Übersichtsseite, der Physik-Ankündigung und der Systemkarten-Ergänzung. Zugangsbedingungen, Eingabe- und Ausgabearten und Schwellen aus der Systemkarte; Voyager-Programm und Physik-Anwendungen aus der Ankündigung. Die Behauptung, es sei das erste Modell mit „Critical“ bei Cybersicherheit, wurde nicht gegen frühere Systemkarten geprüft und steht im Eintrag nur als Beobachtung zu diesem Modell. Eine zweite unabhängige Quelle wurde nicht gesucht."
+    "verificationNote": "Datum 21.12.2026 aus der Übersichtsseite, der Physik-Ankündigung und der Systemkarten-Ergänzung. Zugangsbedingungen, Eingabe- und Ausgabearten und Schwellen aus der Systemkarte; Voyager-Programm und Physik-Anwendungen aus der Ankündigung. Am 22.12.2026 um die Voyager-Ankündigung ergänzt; diese hält fest, dass GPT-Ada „Critical“ wie GPT-6.3 Astra erreicht, deshalb wurde die frühere Formulierung „erstmals“ gestrichen. Eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "text-gpt-6-2-cyber-2026-12-21",
+    "date": "2026-12-21",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "GPT-6.2 Cyber",
+    "org": "OpenAI",
+    "house": "OpenAI",
+    "license": "closed",
+    "capability": "Cybersicherheitsmodell zum Finden von Schwachstellen, Entwickeln von Exploits, Patchen und Prüfen der eigenen Patches, auch an kompilierten Programmen und Firmware ohne Quellcode. Auf ExploitBench Plus erreicht es laut OpenAI in 82,7 % der Fälle beliebige Codeausführung (Gemini Titanium 63,5 %, Mythos 5.2 36,5 %); im ExploitGym-Test sind es 78,3 %, mit zusätzlichen Schutzmechanismen 75,4 %. Verfügbar für ausgewählte Kunden der Stufe Daybreak Red, auch über Amazon Bedrock. Zugleich öffnet OpenAI GPT-6.3 Astra mit weniger Ablehnungen für alle Daybreak-Red-Kunden.",
+    "whyItMattered": "Sechs Wochen nach GPT-6 Cyber (05.11.2026) verlagert sich der Schwerpunkt auf Arbeit ohne Quellcode: Nach OpenAIs Darstellung genügen oft ein Bedrohungsmodell und ein grobes Ziel. Die Werte sind Herstellerangaben, und der Zugang bleibt auf geprüfte Kunden beschränkt.",
+    "firstOfKind": "",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    ],
+    "disputed": false,
+    "note": "Nicht allgemein verfügbar: nur ausgewählte Daybreak-Red-Kunden. Der Beitrag nennt keinen Preis.",
+    "verificationNote": "Datum 21.12.2026, Zugang, Benchmarkwerte und Funktionsumfang aus dem OpenAI-Beitrag. Die Systemkarte wurde nicht gelesen; eine zweite unabhängige Quelle wurde nicht gesucht."
+  },
+  {
+    "id": "audio-voxtral-3-1-2026-12-21",
+    "date": "2026-12-21",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Voxtral 3.1",
+    "org": "Mistral AI",
+    "house": "Mistral",
+    "license": "closed",
+    "capability": "Vier Audiomodelle in der Public Preview auf der Mistral-API und in AI Studio: zwei Modelle für die Transkription von Aufnahmen mit Sprechertrennung (54 Sprachen, neu auch Kantonesisch), eines für Echtzeit-Transkription (46 Sprachen und Dialekte) und eines für Sprachausgabe mit Stimmklonen (39 Sprachen, 43 Stimmen). Laut Mistral macht Voxtral Small Transcribe 3.1 auf dem Benchmark von David AI 37 % weniger Fehler als ElevenLabs Scribe v3, und das Echtzeitmodell liefert die letzten Wörter eines Redebeitrags schon 200 ms nach erkanntem Sprechende. Preise: ab 0,0035 $ je Minute Transkription, 13 $ je Million Zeichen Sprachausgabe.",
+    "whyItMattered": "Zwei Monate nach Voxtral 3 bessert Mistral bei unveränderten Preisen nach und zielt mit Hosting in der EU, den USA oder auf eigenen Servern auf Unternehmen. Alle Vergleiche mit ElevenLabs sind Herstellerangaben.",
+    "firstOfKind": "",
+    "sources": [
+      "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "https://x.com/MistralAI/status/2135110060615356871"
+    ],
+    "disputed": true,
+    "note": "Nur gehostet bzw. nach Vereinbarung; für 3.1 werden keine Gewichte genannt. Die Release Notes nennen für das Echtzeitmodell eine Latenz unter 500 ms; die 200 ms beziehen sich auf die letzten Wörter nach erkanntem Sprechende.",
+    "verificationNote": "Datum 21.12.2026, Modelle, Sprachen und Preise aus den Release Notes von Mistral. Fehlerquote und 200 ms aus dem Thread von Mistral auf X. Disputed, weil die Leistungswerte Herstellerangaben sind und nicht unabhängig nachvollzogen wurden."
+  },
+  {
+    "id": "text-kimi-k3-2-flash-2026-12-22",
+    "date": "2026-12-22",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Kimi K3.2 Flash",
+    "org": "Moonshot AI (Kimi)",
+    "house": "Moonshot",
+    "license": "open",
+    "capability": "Moonshots erstes Flash-Modell, ein kleineres und schnelleres Modell mit 1 Mio. Token Kontext und nativer Bild- und Videoeingabe für Programmieren, Schlussfolgern und agentische Aufgaben. Artificial Analysis misst 43 Punkte im Intelligence Index v5.1, so viel wie Kimi K3.1 Pro. Angekündigte API-Preise: 0,30 $ Eingabe und 1,20 $ Ausgabe je Million Token (K3.1 Pro: 2 $ und 10 $). Zum Start in Kimi.com, den Apps, Kimi Work und Kimi Code; API und offene Gewichte sollen in den kommenden Wochen folgen.",
+    "whyItMattered": "Ein kleines Modell erreicht im Index den Wert des eigenen Pro-Modells zu einem Bruchteil des Token-Preises. Der Vorteil pro Aufgabe fällt geringer aus: Laut Artificial Analysis erzeugt Flash im Schnitt 277.000 Ausgabe-Token je Aufgabe, 3,4-mal so viele wie K3.1 Pro, und Moonshot empfiehlt für anspruchsvolle Arbeit weiter das Pro-Modell.",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/"
+    ],
+    "disputed": true,
+    "note": "API und Gewichte lagen am Prüftag noch nicht vor, eine Lizenz ist nicht benannt.",
+    "verificationNote": "Datum 22.12.2026, Funktionen, Preise und Verfügbarkeit aus dem Moonshot-Beitrag. Indexwert und Token-Verbrauch nach Artificial Analysis, wiedergegeben von The Decoder. Die Lizenz ist offen (license: open) nach der Zusage im Beitrag; der Eintrag steht in OPEN_WEIGHTS_PENDING. Disputed, weil die Gewichte noch ausstehen und die Benchmarkvergleiche Herstellerangaben sind."
   }
 ];
 
@@ -7469,6 +7529,6 @@ export const dataMeta = {
   lastVerifiedISO: "2026-12-22",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 382,
+  total: 385,
   placeholder: false,
 };
