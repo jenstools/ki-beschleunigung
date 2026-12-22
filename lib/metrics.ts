@@ -9,57 +9,57 @@ export function parseMonth(date: string): number {
   return Number(date.slice(5, 7)) || 1;
 }
 
-export function quarterKey(date: string): string {
-  const y = parseYear(date);
-  const q = Math.floor((parseMonth(date) - 1) / 3) + 1;
-  return `${y}-Q${q}`;
-}
-
-export function quarterIndex(date: string): number {
-  // Quarters since 2022-Q1, used as a monotonic x-axis.
-  const y = parseYear(date);
-  const q = Math.floor((parseMonth(date) - 1) / 3);
-  return (y - 2022) * 4 + q;
-}
-
-export type QuarterBucket = {
+export type CadenceBucket = {
   key: string;
   year: number;
-  quarter: number;
-  index: number;
+  /** Position within the year: 1-4 for quarters, 1-12 for months. */
+  period: number;
+  /** German period name: "Q1 2023" / "März 2023". */
+  label: string;
   total: number;
   byModality: Record<Modality, number>;
 };
 
-/** Releases per quarter across the full window, gap-filled so empty quarters show. */
-export function cadenceByQuarter(entries: Entry[]): QuarterBucket[] {
+/** Releases per quarter or month across the full window, gap-filled so empty periods show. */
+export function cadence(
+  entries: Entry[],
+  granularity: Granularity,
+): CadenceBucket[] {
   if (entries.length === 0) return [];
-  const indices = entries.map((e) => quarterIndex(e.date));
+  const perYear = granularity === "month" ? 12 : 4;
+  // Periods since year 0, used as a monotonic x-axis.
+  const indexOf = (date: string) =>
+    parseYear(date) * perYear +
+    Math.floor(((parseMonth(date) - 1) * perYear) / 12);
+  const indices = entries.map((e) => indexOf(e.date));
   const min = Math.min(...indices);
   const max = Math.max(...indices);
 
-  const buckets = new Map<number, QuarterBucket>();
+  const buckets: CadenceBucket[] = [];
   for (let i = min; i <= max; i++) {
-    const year = 2022 + Math.floor(i / 4);
-    const quarter = (i % 4) + 1;
-    buckets.set(i, {
-      key: `${year}-Q${quarter}`,
+    const year = Math.floor(i / perYear);
+    const period = (i % perYear) + 1;
+    const month = String(period).padStart(2, "0");
+    buckets.push({
+      key: granularity === "month" ? `${year}-${month}` : `${year}-Q${period}`,
       year,
-      quarter,
-      index: i,
+      period,
+      label:
+        granularity === "month"
+          ? `${MONTHS_DE_FULL[period - 1]} ${year}`
+          : `Q${period} ${year}`,
       total: 0,
       byModality: { text: 0, image: 0, video: 0, audio: 0 },
     });
   }
 
   for (const e of entries) {
-    const b = buckets.get(quarterIndex(e.date));
-    if (!b) continue;
+    const b = buckets[indexOf(e.date) - min];
     b.total += 1;
     b.byModality[e.modality] += 1;
   }
 
-  return [...buckets.values()].sort((a, b) => a.index - b.index);
+  return buckets;
 }
 
 export function countsByModality(entries: Entry[]): Record<Modality, number> {
