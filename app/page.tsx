@@ -1,5 +1,5 @@
 import { entries, dataMeta } from "@/data/timeline";
-import { cadenceByQuarter } from "@/lib/metrics";
+import { cadence } from "@/lib/metrics";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { FirstScreen } from "@/components/FirstScreen";
 import { DamalsHeute } from "@/components/DamalsHeute";
@@ -17,7 +17,8 @@ import { StructuredData } from "@/components/StructuredData";
 import { homeGraph } from "@/lib/schema";
 
 export default function Page() {
-  const buckets = cadenceByQuarter(entries);
+  const quarters = cadence(entries, "quarter");
+  const months = cadence(entries, "month");
   const windowLabel = "Ende 2022 — 2026";
   const today = "2026-06-30";
 
@@ -28,7 +29,7 @@ export default function Page() {
       <FirstScreen />
       <DamalsHeute />
       <KeyStats entries={entries} today={today} />
-      <CadenceChart buckets={buckets} />
+      <CadenceChart quarters={quarters} months={months} />
       <HumanProgress />
       <MidCTA />
       <Intro />
