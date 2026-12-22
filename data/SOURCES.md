@@ -1,6 +1,6 @@
 # Quellen & Methode
 
-380 Meilenstein-Releases generativer KI, 27. Januar 2022 → 21. Dezember 2026, über Text, Bild, Video und Audio.
+383 Meilenstein-Releases generativer KI, 27. Januar 2022 → 22. Dezember 2026, über Text, Bild, Video und Audio.
 
 <!-- Erzeugt von scripts/sources.ts — nicht von Hand bearbeiten. Zu aktualisieren mit `npm run sources`. -->
 
@@ -10,25 +10,25 @@ Jeder Eintrag wurde von einem Recherche-Agenten pro Modalität entworfen (Websuc
 
 Die Entdeckung — überhaupt zu erfahren, dass ein Release stattgefunden hat — beginnt beim [Changelog von Artificial Analysis](https://artificialanalysis.ai/changelog). `npm run candidates` lädt ihn und meldet die dort gelisteten Modelle, zu denen hier noch kein Eintrag existiert. Dieser Feed ist eine Spur, nie eine Quelle: er datiert den Tag, an dem Artificial Analysis ein Modell *ausgewertet* hat, nicht den Tag, an dem es erschienen ist — und er führt Sprachmodelle deutlich vollständiger als die anderen drei Modalitäten. Jeder Kandidat durchläuft davor die Datumsprüfung oben, bevor er ein Eintrag wird.
 
-- Releases gesamt: **380**
-- Nach Modalität: Text 185, Bild 60, Video 58, Audio 77
-- Offene Gewichte: 115 · Geschlossen: 265
-- Als `disputed` markiert: 53
+- Releases gesamt: **383**
+- Nach Modalität: Text 187, Bild 60, Video 58, Audio 78
+- Offene Gewichte: 116 · Geschlossen: 267
+- Als `disputed` markiert: 55
 - First-of-Kind-Aussagen: 119
 - Häuser: 66 (US 27 · China 20 · EU 6 · sonstige 5 · Sitz nicht bestätigt 8), 9 Länder erfasst
-- Primärquellen-Links: 809
-- Tagesgenaue Daten: 379 von 380 (1 nur monatsgenau bekannt)
+- Primärquellen-Links: 815
+- Tagesgenaue Daten: 382 von 383 (1 nur monatsgenau bekannt)
 - Letzter Prüflauf: 22. Dezember 2026
 
 Das ist ein **kuratierter** Satz fähigkeitsverschiebender Releases, kein vollständiges Protokoll jedes Punkt-Updates. Größenvarianten, Quantisierungen und Anbieter-Endpunkte fehlen absichtlich.
 
-Gezählt werden hier Releases. Der Datensatz führt 382 Einträge: 380 Releases plus 2 Marker mit `kind: "personal"`, die keine Lizenz tragen und aus jeder Zahl herausfallen.
+Gezählt werden hier Releases. Der Datensatz führt 385 Einträge: 383 Releases plus 2 Marker mit `kind: "personal"`, die keine Lizenz tragen und aus jeder Zahl herausfallen.
 
 Organisationszahlen verwenden `house`, den pro Eintrag handentschiedenen kanonischen Firmenschlüssel — nie `org`, das als Anzeige-Credit wörtlich aus der Quelle übernommen wird und ein Unternehmen über mehrere Schreibweisen verteilen würde. 4 Releases sind gemeinsam kreditiert; `house` nennt dort nur das führende Haus, die mitkreditierten stehen in `JOINT_CREDITS` in lib/providers.ts.
 
 ## Als `disputed` markierte Einträge
 
-53 von 380 Releases tragen `disputed: true` — entweder ließ sich das Datum nicht auf eine einzelne Primärquelle festnageln, oder eine Aussage im Eintrag war zu weit gefasst und musste abgeschwächt werden.
+55 von 383 Releases tragen `disputed: true` — entweder ließ sich das Datum nicht auf eine einzelne Primärquelle festnageln, oder eine Aussage im Eintrag war zu weit gefasst und musste abgeschwächt werden.
 
 | Datum | Release | Notiz |
 |---|---|---|
@@ -85,3 +85,5 @@ Organisationszahlen verwenden `house`, den pro Eintrag handentschiedenen kanonis
 | 2026-12-03 | MiniMax M4 (MiniMax) | Datum 03.12.2026 aus dem Beitrag des offiziellen MiniMax-Kontos auf X (03.12.2026) und den Berichten von BetaNews (veröffentlicht 04.12., „released its M4 model on Dec. 3“) und Geopolitechs (03.12.). Parameter, Kontext, Preise und Chipwerte stimmen in beiden Berichten mit dem Technical Report überein. Weder minimax.io/blog/m4 noch der Report wurden hier direkt abgerufen; die Zahlen stammen aus den Berichten, die sie daraus zitieren. Alle Benchmarkwerte sind Herstellerangaben aus dem Report. Deshalb disputed: Die Primärquellen selbst sind nicht gegengelesen. Lizenz closed, weil zum Stand 04.12.2026 keine Gewichte veröffentlicht sind. |
 | 2026-12-07 | HappyWan (Alibaba) | Datum strittig: Der Release-Tracker nocode.mba (verweist auf die Model-Studio-Seite) und LLM Gateway nennen den 07.12.2026, aimodelcomparison.net den 08.12.2026. Die Model-Studio-Seite selbst lieferte im Abruf nur den Stand bis Wan3.0-Video (20.08.2026) und enthielt HappyWan nicht, ein Primärbeleg fehlt also. Länge, Auflösungen und Funktionsumfang stammen aus der von nocode.mba zitierten Model-Studio-Beschreibung, alle übrigen Angaben (Referenzen, Sprachen, Preise, Zuordnung zu Black Falcon) nur aus aimodelcomparison.net. Deshalb disputed: Datum und Details sind nicht an einer Alibaba-Primärquelle geprüft. |
 | 2026-12-14 | Skydive (OpenAI) | Datum, Funktionen und Geschwindigkeitsangaben stammen aus OpenAIs Ankündigung und mehreren Berichten übereinstimmend. Strittig ist nur das zugrunde liegende Modell; der Eintrag bleibt deshalb als disputed markiert. |
+| 2026-12-21 | Voxtral 3.1 (Mistral AI) | Datum 21.12.2026, Modelle, Sprachen und Preise aus den Release Notes von Mistral. Fehlerquote und 200 ms aus dem Thread von Mistral auf X. Disputed, weil die Leistungswerte Herstellerangaben sind und nicht unabhängig nachvollzogen wurden. |
+| 2026-12-22 | Kimi K3.2 Flash (Moonshot AI (Kimi)) | Datum 22.12.2026, Funktionen, Preise und Verfügbarkeit aus dem Moonshot-Beitrag. Indexwert und Token-Verbrauch nach Artificial Analysis, wiedergegeben von The Decoder. Die Lizenz ist offen (license: open) nach der Zusage im Beitrag; der Eintrag steht in OPEN_WEIGHTS_PENDING. Disputed, weil die Gewichte noch ausstehen und die Benchmarkvergleiche Herstellerangaben sind. |

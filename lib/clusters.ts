@@ -56,9 +56,9 @@ export const CLUSTERS: Cluster[] = [
     title: "Das Tempo: aus 24 Tagen Abstand wurden 1,7",
     short: "Tempo",
     claim:
-      "2022 lagen zwischen zwei fähigkeitsverändernden KI-Releases im Schnitt 24,2 Tage. 2026 sind es 1,7. Im laufenden Halbjahr sind es 1,01 — gut ein Tag; 15 der 32 Releases im Juli 2026 fielen auf einen Tag, an dem es noch ein weiteres gab.",
+      "2022 lagen zwischen zwei fähigkeitsverändernden KI-Releases im Schnitt 24,2 Tage. 2026 sind es 1,7. Im laufenden Halbjahr sind es 1,00 — rund ein Tag; 15 der 32 Releases im Juli 2026 fielen auf einen Tag, an dem es noch ein weiteres gab.",
     description:
-      "Wie stark der Abstand zwischen zwei fähigkeitsverändernden KI-Releases geschrumpft ist: 24,2 Tage im Jahr 2022, 1,7 im Jahr 2026. Halbjahresweise gemessen an 380 primärgeprüften Releases, mit den längsten Pausen und den dichtesten Wochen.",
+      "Wie stark der Abstand zwischen zwei fähigkeitsverändernden KI-Releases geschrumpft ist: 24,2 Tage im Jahr 2022, 1,7 im Jahr 2026. Halbjahresweise gemessen an 383 primärgeprüften Releases, mit den längsten Pausen und den dichtesten Wochen.",
     api: "/api/v1/tempo",
     verify: (rel) => {
       const years = cadenceByYear(rel);
@@ -69,7 +69,7 @@ export const CLUSTERS: Cluster[] = [
       expect(
         "Abstand laufendes Halbjahr",
         round(halves[halves.length - 1].meanGap, 2),
-        1.01,
+        1,
       );
       // Bounded on both sides: the claim names July, not "everything since July".
       const july = chronological(rel).filter(
@@ -81,7 +81,7 @@ export const CLUSTERS: Cluster[] = [
         july.filter((e, i) => i > 0 && e.date === july[i - 1].date).length,
         15,
       );
-      expect("Releases gesamt", rel.length, 380);
+      expect("Releases gesamt", rel.length, 383);
     },
   },
   {
@@ -89,7 +89,7 @@ export const CLUSTERS: Cluster[] = [
     title: "Erstmalig: 119 belegte Premieren",
     short: "Erstmalig",
     claim:
-      "119 von 380 Releases tragen einen belegten „Erster, der …“-Anspruch: 42 in Text, 29 in Audio, 27 in Video, 21 in Bild. 42 davon kamen mit offenen Gewichten. Bei 9 ist der Anspruch oder das Datum strittig — mit Begründung, warum.",
+      "119 von 383 Releases tragen einen belegten „Erster, der …“-Anspruch: 42 in Text, 29 in Audio, 27 in Video, 21 in Bild. 42 davon kamen mit offenen Gewichten. Bei 9 ist der Anspruch oder das Datum strittig — mit Begründung, warum.",
     description:
       "Wer konnte zuerst was? 119 dokumentierte Premieren generativer KI in Text, Bild, Video und Audio — jede mit Releasedatum, Labor und Link auf die Primärquelle, strittige Fälle offen als strittig markiert.",
     api: "/api/v1/erstmalig",
@@ -99,7 +99,7 @@ export const CLUSTERS: Cluster[] = [
         firstsByModality(rel).map((g) => [g.modality, g.entries.length]),
       );
       expect("Premieren gesamt", firsts.length, 119);
-      expect("Releases gesamt", rel.length, 380);
+      expect("Releases gesamt", rel.length, 383);
       expect("Premieren Text", byModality.get("text") ?? 0, 42);
       expect("Premieren Audio", byModality.get("audio") ?? 0, 29);
       expect("Premieren Video", byModality.get("video") ?? 0, 27);
@@ -115,7 +115,7 @@ export const CLUSTERS: Cluster[] = [
     claim:
       "Der Anteil offener Gewichte erreichte 2023 mit 38 % seinen Höchststand und fiel 2025 auf 17 %. Zwischen dem 26. Juni 2025 und dem 6. Januar 2026 liegen 194 Tage, in denen dieser Datensatz keinen einzigen Release mit offenen Gewichten verzeichnet — bei 16 geschlossenen, davon 12 mit Premierenanspruch. Trotzdem stammen 42 der 119 belegten Premieren von offenen Modellen.",
     description:
-      "Offene gegen geschlossene Gewichte über vier Jahre: Höchststand 38 % im Jahr 2023, Tiefpunkt 17 % im Jahr 2025, dazwischen eine Lücke von 194 Tagen ohne einen einzigen offenen Release. Mit allen 115 offenen Releases, Primärquellen und der Aufschlüsselung nach Modalität und Haus.",
+      "Offene gegen geschlossene Gewichte über vier Jahre: Höchststand 38 % im Jahr 2023, Tiefpunkt 17 % im Jahr 2025, dazwischen eine Lücke von 194 Tagen ohne einen einzigen offenen Release. Mit allen 116 offenen Releases, Primärquellen und der Aufschlüsselung nach Modalität und Haus.",
     api: "/api/v1/offenheit",
     verify: (rel) => {
       // This page counts houses, so an unregistered one would silently become
@@ -137,8 +137,8 @@ export const CLUSTERS: Cluster[] = [
       const byYear = new Map(licenseByYear(rel).map((y) => [y.year, y.openShare]));
       expect("Anteil offen 2023", byYear.get(2023) ?? 0, 38);
       expect("Anteil offen 2025", byYear.get(2025) ?? 0, 17);
-      expect("Offene Releases gesamt", open.length, 115);
-      expect("Releases gesamt", rel.length, 380);
+      expect("Offene Releases gesamt", open.length, 116);
+      expect("Releases gesamt", rel.length, 383);
 
       // The gap is the headline, so both its length and what filled it are guarded.
       const gap = longestPauses(open, 1)[0];
@@ -418,6 +418,10 @@ export function jointCredits(
  * attached instead of quietly counting releases nobody could download yet.
  */
 export const OPEN_WEIGHTS_PENDING: { id: string; why: string }[] = [
+  {
+    id: "text-kimi-k3-2-flash-2026-12-22",
+    why: "Zum Launch nur in den Kimi-Produkten; API und Gewichte sollen laut Moonshot in den kommenden Wochen folgen.",
+  },
   {
     // The weights landed on 2026-07-27, which is its own entry in the dataset —
     // counting both makes one open release count twice.
