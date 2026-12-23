@@ -165,6 +165,13 @@ export function daysBetween(a: string, b: string): number {
   return Math.round((db - da) / 86_400_000);
 }
 
+/** The same calendar day one year earlier; 29 February falls back to the 28th. */
+export function oneYearBefore(iso: string): string {
+  const year = parseYear(iso) - 1;
+  const rest = iso.slice(5, 10);
+  return `${year}-${rest === "02-29" ? "02-28" : rest}`;
+}
+
 export function domainOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");

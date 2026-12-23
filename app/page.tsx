@@ -3,6 +3,7 @@ import { cadence } from "@/lib/metrics";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { FirstScreen } from "@/components/FirstScreen";
 import { DamalsHeute } from "@/components/DamalsHeute";
+import { VorEinemJahr } from "@/components/VorEinemJahr";
 import { KeyStats } from "@/components/KeyStats";
 import { Intro } from "@/components/Intro";
 import { Timeline } from "@/components/Timeline";
@@ -28,6 +29,7 @@ export default function Page() {
       <ScrollProgress />
       <FirstScreen />
       <DamalsHeute />
+      <VorEinemJahr entries={entries} fallbackToday={dataMeta.lastVerifiedISO} />
       <KeyStats entries={entries} today={today} />
       <CadenceChart quarters={quarters} months={months} />
       <HumanProgress />
