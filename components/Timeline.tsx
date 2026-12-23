@@ -107,6 +107,18 @@ export function Timeline({ entries }: { entries: Entry[] }) {
 
   const refs = useRef<Map<string, HTMLDivElement>>(new Map());
 
+  // Below lg the control bar wraps to a width-dependent height, so the sticky
+  // period headers and jump targets have to follow its measured size.
+  const barRef = useRef<HTMLDivElement>(null);
+  const [barHeight, setBarHeight] = useState<number | null>(null);
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBarHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   // Per-year rollup for the nav rail (chronological, with release counts).
   const years = useMemo(() => {
     const out: { year: number; count: number; firstKey: string }[] = [];
@@ -127,7 +139,9 @@ export function Timeline({ entries }: { entries: Entry[] }) {
       let cur = groups[0]?.key ?? null;
       for (const g of groups) {
         const el = refs.current.get(g.key);
-        if (el && el.getBoundingClientRect().top <= 140) cur = g.key;
+        // Same line the jump targets land on (their scroll-margin, plus slack).
+        const line = el ? Math.max(140, parseFloat(getComputedStyle(el).scrollMarginTop)) : 0;
+        if (el && el.getBoundingClientRect().top <= line) cur = g.key;
       }
       setActiveKey(cur);
     };
@@ -242,7 +256,11 @@ export function Timeline({ entries }: { entries: Entry[] }) {
   );
 
   return (
-    <section id="timeline" className="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <section
+      id="timeline"
+      className="relative mx-auto max-w-6xl px-4 sm:px-6"
+      style={barHeight ? ({ "--bar-h": `${barHeight}px` } as React.CSSProperties) : undefined}
+    >
       {/* Section heading — marks where the timeline begins */}
       <div className="mb-8 border-t border-ink pt-6">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-ink-faint">
@@ -278,7 +296,7 @@ export function Timeline({ entries }: { entries: Entry[] }) {
       </div>
 
       {/* Sticky control bar */}
-      <div className="sticky top-0 z-40 -mx-4 mb-2 border-b-2 border-brand bg-paper/95 px-4 py-2.5 shadow-[0_6px_18px_-10px_rgba(47,155,115,0.45)] backdrop-blur sm:-mx-6 sm:px-6">
+      <div ref={barRef} className="sticky top-0 z-40 -mx-4 mb-2 border-b-2 border-brand bg-paper/95 px-4 py-2.5 shadow-[0_6px_18px_-10px_rgba(47,155,115,0.45)] backdrop-blur sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
           {/* Filters — mobile only (desktop has them in the left rail) */}
           <div className="flex w-full items-center gap-2 lg:hidden">
@@ -316,7 +334,7 @@ export function Timeline({ entries }: { entries: Entry[] }) {
             </span>
           ) : null}
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
             {/* Jump straight to the most recent period, whichever end it's on */}
             {newestKey ? (
               <button
@@ -504,14 +522,14 @@ export function Timeline({ entries }: { entries: Entry[] }) {
                   if (el) refs.current.set(g.key, el);
                   else refs.current.delete(g.key);
                 }}
-                className="relative scroll-mt-[140px] lg:scroll-mt-[60px]"
+                className="relative scroll-mt-[calc(var(--bar-h,128px)+12px)] lg:scroll-mt-[60px]"
               >
                 {/* Year anchor — enables #2026 deep links regardless of granularity */}
                 {groups[gi - 1]?.year !== g.year ? (
                   <span
                     id={String(g.year)}
                     aria-hidden
-                    className="block h-0 scroll-mt-[140px] lg:scroll-mt-[60px]"
+                    className="block h-0 scroll-mt-[calc(var(--bar-h,128px)+12px)] lg:scroll-mt-[60px]"
                   />
                 ) : null}
                 {/* Ascending: the threshold opens the period. Descending: it
@@ -521,7 +539,7 @@ export function Timeline({ entries }: { entries: Entry[] }) {
                   ? bandsByGroup[gi]?.map((t) => <ThresholdBand key={t.date} t={t} />)
                   : null}
                 {/* Sticky period header */}
-                <div className="sticky top-[128px] z-30 bg-paper/92 py-5 backdrop-blur lg:top-[52px]">
+                <div className="sticky top-[var(--bar-h,128px)] z-30 bg-paper/92 py-5 backdrop-blur lg:top-[52px]">
                   <div className="group flex items-end gap-3 pl-10 pr-5 sm:pr-7">
                     <motion.span
                       aria-hidden

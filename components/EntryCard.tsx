@@ -50,7 +50,7 @@ export function EntryCard({ entry }: { entry: Entry }) {
     entry.sources.length > 0;
 
   const shell =
-    "rounded-r-sm border-y border-r border-rule-soft bg-paper/60 transition-colors hover:bg-paper/90";
+    "break-words rounded-r-sm border-y border-r border-rule-soft bg-paper/60 transition-colors hover:bg-paper/90";
   const shellStyle = { borderLeft: `4px solid ${color}` };
 
   const head = (
@@ -114,7 +114,7 @@ export function EntryCard({ entry }: { entry: Entry }) {
             decoding="async"
           />
         ) : null}
-        <h4 className="font-display text-lg font-semibold leading-tight text-ink sm:text-xl">
+        <h4 className="min-w-0 font-display text-lg font-semibold leading-tight text-ink sm:text-xl">
           {entry.name}
         </h4>
       </div>
@@ -128,7 +128,7 @@ export function EntryCard({ entry }: { entry: Entry }) {
   );
 
   return (
-    <article className="grid grid-cols-[56px_1fr] gap-3 sm:grid-cols-[72px_1fr] sm:gap-5">
+    <article className="grid grid-cols-[56px_minmax(0,1fr)] gap-3 sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-5">
       {/* Date rail */}
       <div className="pt-1 text-right">
         {day ? (
