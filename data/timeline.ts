@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 385 entries across text, image, video, audio,
- * late 2022 → 22 December 2026.
+ * German descriptions. 388 entries across text, image, video, audio,
+ * late 2022 → 28 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -6732,7 +6732,7 @@ export const entries: Entry[] = [
       "https://thenextweb.com/news/zai-glm-5-4-loop-transformer-coding-model"
     ],
     "disputed": false,
-    "note": "Am Prüftag weder API noch Gewichte verfügbar, beides angekündigt ohne Termin; ein Folge-Eintrag ist nötig, sobald die Gewichte erscheinen. Der Zugang läuft zunächst nur über Z.ai-Abos und Z.ai Chat.",
+    "note": "Zum Start weder API noch Gewichte; der Zugang lief zunächst nur über Z.ai-Abos und Z.ai Chat. Die Gewichte folgten am 23.12.2026 als eigener Eintrag.",
     "verificationNote": "Datum 23.11.2026 aus dem Z.ai-Blogbeitrag (Datum „2026-11-23“) und dem TNW-Bericht vom selben Tag mit eingebettetem Beitrag von Z.ai; der Beitrag von Zixuan Li (Z.ai) zum Coding Plan stammt ebenfalls vom 23.11. Alle Angaben sind Herstellerangaben; Z.ai hat keine Benchmark-Werte für GLM-5.4 veröffentlicht, und die Einordnung „2T–3T“ ist Z.ais Behauptung. Der Beitrag wurde gelesen, die Modellseite (z.ai/model-api) und eine Preisliste nicht. Angaben aus Trackern (z. B. Ausgabelänge bis 128K) stehen nicht im Eintrag, weil sie im Blog fehlen. Ein Tracker (BeevR) führte das Modell am 24.11. noch als unbestätigt."
   },
   {
@@ -7520,15 +7520,77 @@ export const entries: Entry[] = [
     "disputed": true,
     "note": "API und Gewichte lagen am Prüftag noch nicht vor, eine Lizenz ist nicht benannt.",
     "verificationNote": "Datum 22.12.2026, Funktionen, Preise und Verfügbarkeit aus dem Moonshot-Beitrag. Indexwert und Token-Verbrauch nach Artificial Analysis, wiedergegeben von The Decoder. Die Lizenz ist offen (license: open) nach der Zusage im Beitrag; der Eintrag steht in OPEN_WEIGHTS_PENDING. Disputed, weil die Gewichte noch ausstehen und die Benchmarkvergleiche Herstellerangaben sind."
+  },
+  {
+    "id": "text-ling-3-3-flash-2026-12-25",
+    "date": "2026-12-25",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Ling-3.3-flash",
+    "org": "Ant Group",
+    "house": "Ant Group",
+    "license": "open",
+    "capability": "Nativ multimodales Mixture-of-Experts-Modell von Ant Groups Lab inclusionAI: 560 Mrd. Parameter gesamt, davon 25 Mrd. aktiv pro Token, 1 Mio. Token Kontext, Text-, Bild- und Video-Eingabe. Die Gewichte stehen unter MIT-Lizenz auf Hugging Face und ModelScope. Laut Ant liegt der Durchsatz bei Programmieraufgaben mit 128K bis 256K Eingabe-Token beim bis zu 2,75-Fachen von Ling-3.2-flash (gleiche Hardware, mit spekulativem Dekodieren). API-Preis 2,2 Yuan je Million Eingabe- und 8,8 je Million Ausgabe-Token.",
+    "whyItMattered": "Auf dem Intelligence Index v5.1.1 von Artificial Analysis erreicht das Modell laut Ant 41 Punkte nach 30 beim Vorgänger gleicher Größe, als stärkstes offenes Flash-Modell und zweitbestes offenes Modell überhaupt. Die MIT-Lizenz kennt keine Umsatzgrenze und hebt sich damit von den eigenen Lizenzen von GLM-5.4 und Hy4.1 Flash ab.",
+    "firstOfKind": "",
+    "sources": [
+      "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "https://www.businesswire.com/news/home/20261225944009/en/Ant-Group-Open-Sources-Ling-3.3-flash-with-Major-Agentic-Gains-and-Up-to-2.75x-Throughput-at-the-Same-Model-Scale"
+    ],
+    "disputed": false,
+    "verificationNote": "Datum 25.12.2026 aus der Pressemitteilung von Ant Group (Business Wire, Kennung 20261225), Parameter, Kontext und Lizenz zusätzlich aus der Hugging-Face-Modellkarte. Indexwert, Rang unter den offenen Modellen und Durchsatz sind Angaben von Ant; der Index selbst wurde bei Artificial Analysis nicht gegengeprüft."
+  },
+  {
+    "id": "text-glm-5-4-open-weights-2026-12-23",
+    "date": "2026-12-23",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "GLM-5.4 (Open Weights)",
+    "org": "Zhipu AI (Z.ai)",
+    "house": "Zhipu",
+    "license": "open",
+    "capability": "Z.ai veröffentlicht die Gewichte von GLM-5.4, seinem ersten Flaggschiff auf einem Loop-Transformer, auf Hugging Face: rund 754 Mrd. Parameter in den Dateien (einschließlich Vision-Encoder), 1 Mio. Token Kontext, etwa 780 GB in MXFP8, dazu Anleitungen für SGLang, vLLM, TokenSpeed und Transformers. Die eigene GLM-5.4-Lizenz erlaubt Nutzung, Veränderung und Weitergabe kostenlos. Wer Modellzugang als Dienst verkauft und samt verbundener Unternehmen mehr als 1 Mrd. US-Dollar Umsatz in zwölf Monaten erzielt, muss vor der kommerziellen Nutzung eine Sicherheitsprüfung durch Z.ai bestehen.",
+    "whyItMattered": "Einen Monat nach dem Start lässt sich das Schleifenmodell selbst betreiben, wenn auch nur auf Rechenzentrumshardware. Die Lizenz ist offen mit Bedingung: Die Schwelle für die Sicherheitsprüfung wurde noch am Veröffentlichungstag von 10 auf 1 Mrd. US-Dollar gesenkt.",
+    "firstOfKind": "",
+    "sources": [
+      "https://huggingface.co/zai-org/GLM-5.4",
+      "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+      "https://z.ai/blog/glm-5.4"
+    ],
+    "disputed": false,
+    "note": "Folge-Eintrag zu GLM-5.4 vom 23.11.2026, das dort als „closed“ geführt wird; beide Einträge beschreiben dasselbe Modell. Die Lizenz ist eine eigene von Z.ai, nicht OSI-konform.",
+    "verificationNote": "Datum 23.12.2026 aus Presseberichten vom selben Tag (Deep Tech Post, GPUJournal, Radixical), die den ersten öffentlichen Commit auf 11:21 UTC legen; die Hugging-Face-API zeigt die letzte Änderung am 23.12.2026, 15:32 UTC. Lizenzbedingung aus der LICENSE-Datei gelesen, die Senkung der Schwelle aus den Berichten von Radixical und GPUJournal. Zur Zahl der aktiven Parameter widersprechen sich die Angaben (40 Mrd. im GitHub-README, rund 32 Mrd. im vLLM-Rezept), sie steht deshalb nicht im Eintrag."
+  },
+  {
+    "id": "text-hy4-1-flash-2026-12-24",
+    "date": "2026-12-24",
+    "datePrecision": "day",
+    "modality": "text",
+    "name": "Hy4.1 Flash",
+    "org": "Tencent (Hy)",
+    "house": "Tencent",
+    "license": "open",
+    "capability": "Nachfolger von Hy4 Flash, zum Start mit offenen Gewichten: 220 Mrd. Parameter gesamt (darunter rund 64 Mrd. Engram-Parameter), etwa 12 Mrd. aktiv pro Token, 1 Mio. Token Kontext, Text- und Bild-Eingabe. Tencent nennt 74,9 % auf dem Computer-Use-Benchmark OSWorld 2.1, 6,8 Punkte mehr als Hy4 Flash, und deutliche Fortschritte bei Folien, Dokumenten, Tabellen und Frontend-Code. Der Preis bleibt bei rund 0,070 US-Dollar je Million Eingabe- und 0,281 je Million Ausgabe-Token. Die Tencent Hy License verlangt von Anbietern von Modellzugang ab 50 Mio. US-Dollar Jahresumsatz eine gesonderte Lizenz, ebenso für Produkte mit mehr als 100 Mio. monatlich aktiven Nutzern.",
+    "whyItMattered": "Gut einen Monat nach Hy4 Flash, das nur gehostet startete, liefert Tencent den Nachfolger samt Gewichten zum unveränderten Preis. Computer-Nutzung kommt damit in die günstige Modellklasse, die sich selbst betreiben lässt.",
+    "firstOfKind": "",
+    "sources": [
+      "https://huggingface.co/tencent/Hy4.1-flash",
+      "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE",
+      "https://hy.tencent.ai/model/hy-model/update-log",
+      "https://cloud.tencent.com/tokenhub/hy4-flash-en"
+    ],
+    "disputed": false,
+    "note": "Lizenz ist die Tencent Hy License, von Apache 2.0 abgeleitet mit Zusatzbedingungen und nicht OSI-konform.",
+    "verificationNote": "Datum 24.12.2026 aus den Release Notes von Tencent Hy und der Meldung auf dem offiziellen Tencent-Kanal bei QQ; das Hugging-Face-Repository wurde bereits am 22.12. angelegt. Parameter und Lizenz aus Modellkarte und LICENSE, Preis von der TokenHub-Seite. Benchmarkwerte sind Herstellerangaben ohne unabhängigen Lauf."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "22. Dezember 2026",
+  lastVerified: "28. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-22",
+  lastVerifiedISO: "2026-12-28",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 385,
+  total: 388,
   placeholder: false,
 };
