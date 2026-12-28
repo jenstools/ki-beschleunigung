@@ -2,7 +2,7 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 388 entries across text, image, video, audio,
+ * German descriptions. 393 entries across text, image, video, audio,
  * late 2022 → 28 December 2026.
  */
 export const entries: Entry[] = [
@@ -7582,6 +7582,108 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Lizenz ist die Tencent Hy License, von Apache 2.0 abgeleitet mit Zusatzbedingungen und nicht OSI-konform.",
     "verificationNote": "Datum 24.12.2026 aus den Release Notes von Tencent Hy und der Meldung auf dem offiziellen Tencent-Kanal bei QQ; das Hugging-Face-Repository wurde bereits am 22.12. angelegt. Parameter und Lizenz aus Modellkarte und LICENSE, Preis von der TokenHub-Seite. Benchmarkwerte sind Herstellerangaben ohne unabhängigen Lauf."
+  },
+  {
+    "id": "audio-openai-sound-2026-12-23",
+    "date": "2026-12-23",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "OpenAI Sound",
+    "org": "OpenAI",
+    "house": "OpenAI",
+    "license": "closed",
+    "capability": "Neues, eigens trainiertes Text-zu-Audio-Modell in ChatGPT (im Modus Work mit höherer Reasoning-Stufe) und Codex: Geräusche, Atmosphären, Instrumentalmusik und gesprochene Dialoge in Stereo, geschichtet und zeitlich steuerbar, etwa passend zu Szenen in Videos, Animationen und Spielen. Lieder, Liedtexte, Gesang, Stimmklonen und Audio-Eingaben werden nicht unterstützt. Verfügbar in allen zahlenden ChatGPT-Tarifen ab Go, im Web und in der Desktop-App; eine API gibt es nicht.",
+    "whyItMattered": "OpenAI bringt Klang in seine Arbeits- und Coding-Oberfläche: Wer in Codex ein Spiel oder in ChatGPT ein Video baut, kann es ohne zweites Werkzeug vertonen. Jeder Clip trägt ein SynthID-Wasserzeichen von Google DeepMind.",
+    "firstOfKind": "",
+    "sources": [
+      "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "https://deploymentsafety.openai.com/sound",
+      "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+    ],
+    "disputed": false,
+    "note": "OpenAI nennt keinen Modellnamen; die System Card heißt „Sound“.",
+    "verificationNote": "Datum 23.12.2026 aus den ChatGPT Release Notes und der Sound System Card; der Beitrag im Entwicklerforum trägt wegen UTC den 24.12. Funktionsumfang und Grenzen aus dem Hilfeartikel."
+  },
+  {
+    "id": "audio-happyshrimp-2-0-2026-12-25",
+    "date": "2026-12-25",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "HappyShrimp 2.0",
+    "org": "Alibaba",
+    "house": "Alibaba",
+    "license": "closed",
+    "capability": "Musikmodell von Alibaba auf der Qwen-Plattform: Songs aus Text, auf Wunsch mit eigenen Liedtexten, neue Fassungen aus bis zu drei Referenzclips (Melodie behalten, Stil wechseln, Gesangsfarbe vorgeben) und das Ändern einzelner Stellen eines Stücks. 10 Sekunden bis 10 Minuten in 44,1 kHz Stereo als MP3 und WAV. Läuft nur über die Region Peking und kostet 0,2 Yuan je Stück ohne, 0,4 Yuan mit Referenzaudio. Am Ende hängt standardmäßig ein hörbarer KI-Hinweis, der sich abschalten lässt.",
+    "whyItMattered": "Erzeugen, Covern und Nachbearbeiten stecken in einem Modell, für Stücke bis zehn Minuten und abgerechnet pro Stück statt pro Sekunde.",
+    "firstOfKind": "",
+    "sources": [
+      "https://platform.qianwenai.com/docs/changelog/models",
+      "https://platform.qianwenai.com/docs/models/happyshrimp-2-0",
+      "https://platform.qianwenai.com/docs/developer-guides/speech/happyshrimp-guide"
+    ],
+    "disputed": false,
+    "verificationNote": "Datum 25.12.2026 aus dem Modell-Changelog der Qwen-Plattform; Funktionen, Grenzen und Preise aus Modellseite und Anleitung. Unabhängige Qualitätsvergleiche lagen nicht vor."
+  },
+  {
+    "id": "audio-zonos3-small-2026-12-22",
+    "date": "2026-12-22",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "ZONOS3-Small",
+    "org": "Zyphra",
+    "house": "Zyphra",
+    "license": "open",
+    "capability": "Offenes Audio-Sprachmodell als Mixture of Experts mit 61 Mrd. Parametern, davon 3,9 Mrd. aktiv. Es spricht, hört und versteht in einem Modell: Sprachausgabe mit Stimmklonen aus bis zu 240 Sekunden Referenz oder mit Stimmen nach Textbeschreibung, Transkription in über 100 Sprachen, Übersetzung gesprochener Sprache, Fragen zu Audioclips und Geräuscherzeugung. Die Gewichte stehen unter Apache 2.0; mit 8-Bit-Experten belegen sie 58 GB und laufen auf einer einzelnen H100.",
+    "whyItMattered": "Sprachausgabe, Transkription und Audioverständnis, für die ein Sprachagent sonst getrennte Modelle braucht, liegen hier in einem Modell mit freier Lizenz. Laut Zyphra führt es im mehrsprachigen Open-ASR-Leaderboard die offenen Modelle an.",
+    "firstOfKind": "",
+    "sources": [
+      "https://zyphra.com/our-work/zonos3-small",
+      "https://huggingface.co/Zyphra/ZONOS3-Small"
+    ],
+    "disputed": true,
+    "note": "Veröffentlicht ist ein Basis-Checkpoint; eine nachtrainierte Fassung ist angekündigt.",
+    "verificationNote": "Datum 22.12.2026 aus dem Blogbeitrag von Zyphra, Parameter und Lizenz zusätzlich aus der Hugging-Face-Modellkarte. Disputed, weil die Leistungswerte Angaben von Zyphra sind und nicht unabhängig nachvollzogen wurden."
+  },
+  {
+    "id": "video-seedance-2-6-2026-12-16",
+    "date": "2026-12-16",
+    "datePrecision": "day",
+    "modality": "video",
+    "name": "Seedance 2.6",
+    "org": "ByteDance",
+    "house": "ByteDance",
+    "license": "closed",
+    "capability": "ByteDance stellt auf der Volcano-Engine-FORCE-Konferenz die nächste Fassung seines Videomodells vor, als Standard- und als Flash-Variante. 4 bis 30 Sekunden in einem Durchgang mit synchronem Ton, bis zu 50 Referenzen (30 Bilder, 10 Videos, 10 Audioclips), dazu Bearbeiten und Verlängern bestehender Clips. Die Standardfassung gibt 720p, 1080p oder 4K aus, Flash 480p bis 1080p. ByteDance nennt stabilere Bewegung bei hoher Dynamik, bessere Bildästhetik und genaueres Befolgen der Anweisungen.",
+    "whyItMattered": "Länge und Referenzzahl bleiben auf dem Stand von Seedance 2.5, verbessert werden Bewegung und Steuerbarkeit. Die API folgte wenige Tage nach der Vorstellung, in China über Volcano Engine Ark, international über BytePlus. Seedance 3.0 ist bereits für die Zeit um das Frühlingsfest 2027 angekündigt.",
+    "firstOfKind": "",
+    "sources": [
+      "https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/",
+      "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh",
+      "https://technode.com/2026/12/21/bytedance-opens-seedance-2-6-api-to-developers-drops-low-resolution-draft-mode"
+    ],
+    "disputed": false,
+    "note": "Die API der Standardfassung wurde laut TechNode am 21.12.2026 zugänglich; für Flash nannte die Dokumentation sie zunächst als demnächst verfügbar. Einen 480p-Entwurfsmodus hat die Standardfassung nicht mehr.",
+    "verificationNote": "Datum 16.12.2026 aus TechNode und dem Entwicklerportal von Volcano Engine zur FORCE-Konferenz; Spezifikationen und Modell-ID doubao-seedance-2-6-261215 aus der Volcano-Engine-Dokumentation. Die Qualitätsaussagen sind Herstellerangaben."
+  },
+  {
+    "id": "image-midjourney-v9-2026-12-09",
+    "date": "2026-12-09",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "Midjourney V9",
+    "org": "Midjourney",
+    "house": "Midjourney",
+    "license": "closed",
+    "capability": "Neue Generation der Bildmodelle von Midjourney, zum Start Standard für alle: Prompts dürfen laut Dokumentation bis zu viermal so lang sein wie bei V8.2, Text im Bild gelingt zuverlässiger, bis hin zu Absätzen und einfachen Diagrammen. Dazu ein Thinking-Modus für schwierige Aufgaben und ein 4K-Upscaler, der die bisherigen Subtle- und Creative-Upscaler ersetzt. Bearbeitungen laufen über das zum Start aktualisierte V8.2-Edit-Modell, das Gesichter und Figuren besser beibehält. Neu sind außerdem --tile x und --tile y sowie eine Live-Vorschau beim Tippen auf der überarbeiteten Website.",
+    "whyItMattered": "Der Sprung zielt auf Prompt-Treue und Text im Bild. Wer beim alten Ergebnis bleiben will, kann auf V8.2 zurückschalten; Messwerte veröffentlicht Midjourney nicht.",
+    "firstOfKind": "",
+    "sources": [
+      "https://www.midjourney.com/updates/version-9",
+      "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+    ],
+    "disputed": false,
+    "note": "Die Zwischenstände V8.1 und V8.2 stehen nicht als eigene Einträge im Datensatz.",
+    "verificationNote": "Datum 09.12.2026 aus Midjourneys Ankündigung „Version 9“ auf der Updates-Seite und aus der Versionsdokumentation, die V9 seit diesem Tag als Standard führt."
   }
 ];
 
@@ -7591,6 +7693,6 @@ export const dataMeta = {
   lastVerifiedISO: "2026-12-28",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 388,
+  total: 393,
   placeholder: false,
 };

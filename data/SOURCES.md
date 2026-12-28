@@ -1,6 +1,6 @@
 # Quellen & Methode
 
-386 Meilenstein-Releases generativer KI, 27. Januar 2022 → 25. Dezember 2026, über Text, Bild, Video und Audio.
+391 Meilenstein-Releases generativer KI, 27. Januar 2022 → 25. Dezember 2026, über Text, Bild, Video und Audio.
 
 <!-- Erzeugt von scripts/sources.ts — nicht von Hand bearbeiten. Zu aktualisieren mit `npm run sources`. -->
 
@@ -10,25 +10,25 @@ Jeder Eintrag wurde von einem Recherche-Agenten pro Modalität entworfen (Websuc
 
 Die Entdeckung — überhaupt zu erfahren, dass ein Release stattgefunden hat — beginnt beim [Changelog von Artificial Analysis](https://artificialanalysis.ai/changelog). `npm run candidates` lädt ihn und meldet die dort gelisteten Modelle, zu denen hier noch kein Eintrag existiert. Dieser Feed ist eine Spur, nie eine Quelle: er datiert den Tag, an dem Artificial Analysis ein Modell *ausgewertet* hat, nicht den Tag, an dem es erschienen ist — und er führt Sprachmodelle deutlich vollständiger als die anderen drei Modalitäten. Jeder Kandidat durchläuft davor die Datumsprüfung oben, bevor er ein Eintrag wird.
 
-- Releases gesamt: **386**
-- Nach Modalität: Text 190, Bild 60, Video 58, Audio 78
-- Offene Gewichte: 119 · Geschlossen: 267
-- Als `disputed` markiert: 55
+- Releases gesamt: **391**
+- Nach Modalität: Text 190, Bild 61, Video 59, Audio 81
+- Offene Gewichte: 120 · Geschlossen: 271
+- Als `disputed` markiert: 56
 - First-of-Kind-Aussagen: 119
-- Häuser: 66 (US 27 · China 20 · EU 6 · sonstige 5 · Sitz nicht bestätigt 8), 9 Länder erfasst
-- Primärquellen-Links: 824
-- Tagesgenaue Daten: 385 von 386 (1 nur monatsgenau bekannt)
+- Häuser: 67 (US 28 · China 20 · EU 6 · sonstige 5 · Sitz nicht bestätigt 8), 9 Länder erfasst
+- Primärquellen-Links: 837
+- Tagesgenaue Daten: 390 von 391 (1 nur monatsgenau bekannt)
 - Letzter Prüflauf: 28. Dezember 2026
 
 Das ist ein **kuratierter** Satz fähigkeitsverschiebender Releases, kein vollständiges Protokoll jedes Punkt-Updates. Größenvarianten, Quantisierungen und Anbieter-Endpunkte fehlen absichtlich.
 
-Gezählt werden hier Releases. Der Datensatz führt 388 Einträge: 386 Releases plus 2 Marker mit `kind: "personal"`, die keine Lizenz tragen und aus jeder Zahl herausfallen.
+Gezählt werden hier Releases. Der Datensatz führt 393 Einträge: 391 Releases plus 2 Marker mit `kind: "personal"`, die keine Lizenz tragen und aus jeder Zahl herausfallen.
 
 Organisationszahlen verwenden `house`, den pro Eintrag handentschiedenen kanonischen Firmenschlüssel — nie `org`, das als Anzeige-Credit wörtlich aus der Quelle übernommen wird und ein Unternehmen über mehrere Schreibweisen verteilen würde. 4 Releases sind gemeinsam kreditiert; `house` nennt dort nur das führende Haus, die mitkreditierten stehen in `JOINT_CREDITS` in lib/providers.ts.
 
 ## Als `disputed` markierte Einträge
 
-55 von 386 Releases tragen `disputed: true` — entweder ließ sich das Datum nicht auf eine einzelne Primärquelle festnageln, oder eine Aussage im Eintrag war zu weit gefasst und musste abgeschwächt werden.
+56 von 391 Releases tragen `disputed: true` — entweder ließ sich das Datum nicht auf eine einzelne Primärquelle festnageln, oder eine Aussage im Eintrag war zu weit gefasst und musste abgeschwächt werden.
 
 | Datum | Release | Notiz |
 |---|---|---|
@@ -87,3 +87,4 @@ Organisationszahlen verwenden `house`, den pro Eintrag handentschiedenen kanonis
 | 2026-12-14 | Skydive (OpenAI) | Datum, Funktionen und Geschwindigkeitsangaben stammen aus OpenAIs Ankündigung und mehreren Berichten übereinstimmend. Strittig ist nur das zugrunde liegende Modell; der Eintrag bleibt deshalb als disputed markiert. |
 | 2026-12-21 | Voxtral 3.1 (Mistral AI) | Datum 21.12.2026, Modelle, Sprachen und Preise aus den Release Notes von Mistral. Fehlerquote und 200 ms aus dem Thread von Mistral auf X. Disputed, weil die Leistungswerte Herstellerangaben sind und nicht unabhängig nachvollzogen wurden. |
 | 2026-12-22 | Kimi K3.2 Flash (Moonshot AI (Kimi)) | Datum 22.12.2026, Funktionen, Preise und Verfügbarkeit aus dem Moonshot-Beitrag. Indexwert und Token-Verbrauch nach Artificial Analysis, wiedergegeben von The Decoder. Die Lizenz ist offen (license: open) nach der Zusage im Beitrag; der Eintrag steht in OPEN_WEIGHTS_PENDING. Disputed, weil die Gewichte noch ausstehen und die Benchmarkvergleiche Herstellerangaben sind. |
+| 2026-12-22 | ZONOS3-Small (Zyphra) | Datum 22.12.2026 aus dem Blogbeitrag von Zyphra, Parameter und Lizenz zusätzlich aus der Hugging-Face-Modellkarte. Disputed, weil die Leistungswerte Angaben von Zyphra sind und nicht unabhängig nachvollzogen wurden. |
