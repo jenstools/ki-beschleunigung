@@ -177,6 +177,7 @@ const DOMAIN: Record<string, string> = {
   Amazon: "amazon.com",
   // OpenBMB's own site; its models ship on Hugging Face and GitHub under OpenBMB.
   OpenBMB: "openbmb.cn",
+  Zyphra: "zyphra.com",
 };
 
 /** Domain for a house (for favicon logos); empty string when none is recorded. */
@@ -237,6 +238,8 @@ const COUNTRY: Record<string, string> = {
   // Incorporated January 2024 in Palo Alto, HQ since reported as San Francisco
   // (LinkedIn company profile; Preqin asset profile: "San Francisco, CA, US").
   "World Labs": "US",
+  // zyphra.com footer: 415 Mission St, Floor 44, San Francisco, CA 94105.
+  Zyphra: "US",
   // China
   Alibaba: "CN",
   ByteDance: "CN",
