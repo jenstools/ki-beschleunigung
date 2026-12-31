@@ -2,8 +2,8 @@ import type { Entry } from "./types";
 
 /**
  * Verified dataset — multi-agent research + adversarial date-verification,
- * German descriptions. 393 entries across text, image, video, audio,
- * late 2022 → 28 December 2026.
+ * German descriptions. 395 entries across text, image, video, audio,
+ * late 2022 → 30 December 2026.
  */
 export const entries: Entry[] = [
   {
@@ -7684,15 +7684,59 @@ export const entries: Entry[] = [
     "disputed": false,
     "note": "Die Zwischenstände V8.1 und V8.2 stehen nicht als eigene Einträge im Datensatz.",
     "verificationNote": "Datum 09.12.2026 aus Midjourneys Ankündigung „Version 9“ auf der Updates-Seite und aus der Versionsdokumentation, die V9 seit diesem Tag als Standard führt."
+  },
+  {
+    "id": "image-qwen-image-3-5-2026-12-30",
+    "date": "2026-12-30",
+    "datePrecision": "day",
+    "modality": "image",
+    "name": "Qwen-Image-3.5",
+    "org": "Alibaba",
+    "house": "Alibaba",
+    "license": "closed",
+    "capability": "Ein Modell für Text-zu-Bild und iteratives Bildbearbeiten. Laut Alibaba bleiben unveränderte Bildbereiche über mehr als 100 Bearbeitungsrunden pixelgenau erhalten. Es nimmt bis zu 10 Referenzbilder gleichzeitig an, erzeugt native RGBA-Bilder mit Transparenz und setzt Text in Dutzenden Sprachen. Verfügbar nur per API über QwenCloud und Model Studio, international 0,012 $ je Ausgabebild in 1K, 0,024 $ in 2K und 0,008 $ je Eingabebild.",
+    "whyItMattered": "Lange Bearbeitungsketten waren die Schwachstelle von Bildmodellen: Gesichter und Schrift verschwimmen oft nach wenigen Runden. Bei Arena startete das Modell in der Bildbearbeitung geteilt auf Platz 3. Anders als frühere Teile der Reihe kommt es ohne offene Gewichte.",
+    "firstOfKind": "",
+    "sources": [
+      "https://qwen.ai/blog?id=qwen-image-3.5",
+      "https://docs.qwencloud.com/changelog/models",
+      "https://mlq.ai/news/alibabas-qwen-image-35-says-it-keeps-image-details-through-100-edits/",
+      "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo"
+    ],
+    "disputed": false,
+    "verificationNote": "Datum 30.12.2026 aus dem Modell-Changelog der Qwen Cloud; Funktionen aus dem Blogbeitrag von Qwen. Preise laut MLQ.ai nach der Model-Studio-Seite. Die Konsistenz über 100 Runden ist eine Herstellerangabe, belegt mit Beispielketten statt mit Messwerten. Arena-Platzierung (1.481 Elo im Image Edit) nach Latent Space, nicht direkt auf der Rangliste geprüft."
+  },
+  {
+    "id": "audio-qwen-audio-4-2026-12-30",
+    "date": "2026-12-30",
+    "datePrecision": "day",
+    "modality": "audio",
+    "name": "Qwen-Audio-4 (Live / TTS / ASR)",
+    "org": "Alibaba Cloud (Qwen)",
+    "house": "Alibaba",
+    "license": "closed",
+    "capability": "Sprachmodell-Familie mit vier API-Modellen. qwen-audio-4-live führt nativ vollduplexe Gespräche mit Unterbrechungen in beide Richtungen, ruft Werkzeuge auf und gibt komplexe Aufgaben an ein Hintergrundmodell ab. qwen-audio-4-tts spricht laut Alibaba 138 Sprachen und 24 Dialekte. qwen-audio-4-asr erkennt 153 Sprachen mit Sprechertrennung und Zeitstempeln, qwen-audio-4-asr-streaming transkribiert in Echtzeit mit eigenen Hotwords. Live kostet ab 0,18 Yuan (rund 0,027 $) je Minute.",
+    "whyItMattered": "Gespräch, Sprachausgabe und Transkription wechseln gemeinsam auf eine neue Generation. Die Sprachausgabe führt zum Start die englische Text-to-Speech-Arena von Artificial Analysis an (1.370 Elo), allerdings nur 5 Punkte vor Alibabas eigenem Vorgänger Qwen-Audio-3.1-TTS-Plus.",
+    "firstOfKind": "",
+    "sources": [
+      "https://docs.qwencloud.com/changelog/models",
+      "https://www.qwencloud.com/models/qwen-audio-4-live",
+      "https://www.qwencloud.com/models/qwen-audio-4-tts",
+      "https://mlq.ai/news/alibabas-qwen-audio-4-tops-speech-leaderboard-trained-partly-on-own-chips/",
+      "https://artificialanalysis.ai/text-to-speech/leaderboard"
+    ],
+    "disputed": false,
+    "note": "Nur per API, ohne offene Gewichte. Laut Alibaba lief ein Teil des Nachtrainings auf hauseigenen Zhenwu-Chips.",
+    "verificationNote": "Datum 30.12.2026 aus dem Modell-Changelog der Qwen Cloud. Sprachzahlen und Live-Preis aus dem Bericht von MLQ.ai, der IT Home und TechNode zitiert; den Qwen-Blogbeitrag zu Audio 4 gab das Abrufwerkzeug nicht her. Die Arena-Werte stammen ebenfalls aus MLQ.ai; die Konfidenzintervalle der Spitzenplätze überlappen."
   }
 ];
 
 export const dataMeta = {
-  lastVerified: "28. Dezember 2026",
+  lastVerified: "31. Dezember 2026",
   /** Machine-readable twin of `lastVerified` — drives the relative "vor X Tagen". */
-  lastVerifiedISO: "2026-12-28",
+  lastVerifiedISO: "2026-12-31",
   windowStart: "2022-08",
   windowEnd: "2026-12",
-  total: 393,
+  total: 395,
   placeholder: false,
 };
