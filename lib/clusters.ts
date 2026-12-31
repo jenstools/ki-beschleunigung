@@ -56,9 +56,9 @@ export const CLUSTERS: Cluster[] = [
     title: "Das Tempo: aus 24 Tagen Abstand wurden 1,6",
     short: "Tempo",
     claim:
-      "2022 lagen zwischen zwei fähigkeitsverändernden KI-Releases im Schnitt 24,2 Tage. 2026 sind es 1,6. Im laufenden Halbjahr sind es 0,97 — knapp ein Tag; 15 der 32 Releases im Juli 2026 fielen auf einen Tag, an dem es noch ein weiteres gab.",
+      "2022 lagen zwischen zwei fähigkeitsverändernden KI-Releases im Schnitt 24,2 Tage. 2026 sind es 1,6. Im laufenden Halbjahr sind es 0,99 — knapp ein Tag; 15 der 32 Releases im Juli 2026 fielen auf einen Tag, an dem es noch ein weiteres gab.",
     description:
-      "Wie stark der Abstand zwischen zwei fähigkeitsverändernden KI-Releases geschrumpft ist: 24,2 Tage im Jahr 2022, 1,6 im Jahr 2026. Halbjahresweise gemessen an 391 primärgeprüften Releases, mit den längsten Pausen und den dichtesten Wochen.",
+      "Wie stark der Abstand zwischen zwei fähigkeitsverändernden KI-Releases geschrumpft ist: 24,2 Tage im Jahr 2022, 1,6 im Jahr 2026. Halbjahresweise gemessen an 393 primärgeprüften Releases, mit den längsten Pausen und den dichtesten Wochen.",
     api: "/api/v1/tempo",
     verify: (rel) => {
       const years = cadenceByYear(rel);
@@ -69,7 +69,7 @@ export const CLUSTERS: Cluster[] = [
       expect(
         "Abstand laufendes Halbjahr",
         round(halves[halves.length - 1].meanGap, 2),
-        0.97,
+        0.99,
       );
       // Bounded on both sides: the claim names July, not "everything since July".
       const july = chronological(rel).filter(
@@ -81,7 +81,7 @@ export const CLUSTERS: Cluster[] = [
         july.filter((e, i) => i > 0 && e.date === july[i - 1].date).length,
         15,
       );
-      expect("Releases gesamt", rel.length, 391);
+      expect("Releases gesamt", rel.length, 393);
     },
   },
   {
@@ -89,7 +89,7 @@ export const CLUSTERS: Cluster[] = [
     title: "Erstmalig: 119 belegte Premieren",
     short: "Erstmalig",
     claim:
-      "119 von 391 Releases tragen einen belegten „Erster, der …“-Anspruch: 42 in Text, 29 in Audio, 27 in Video, 21 in Bild. 42 davon kamen mit offenen Gewichten. Bei 9 ist der Anspruch oder das Datum strittig — mit Begründung, warum.",
+      "119 von 393 Releases tragen einen belegten „Erster, der …“-Anspruch: 42 in Text, 29 in Audio, 27 in Video, 21 in Bild. 42 davon kamen mit offenen Gewichten. Bei 9 ist der Anspruch oder das Datum strittig — mit Begründung, warum.",
     description:
       "Wer konnte zuerst was? 119 dokumentierte Premieren generativer KI in Text, Bild, Video und Audio — jede mit Releasedatum, Labor und Link auf die Primärquelle, strittige Fälle offen als strittig markiert.",
     api: "/api/v1/erstmalig",
@@ -99,7 +99,7 @@ export const CLUSTERS: Cluster[] = [
         firstsByModality(rel).map((g) => [g.modality, g.entries.length]),
       );
       expect("Premieren gesamt", firsts.length, 119);
-      expect("Releases gesamt", rel.length, 391);
+      expect("Releases gesamt", rel.length, 393);
       expect("Premieren Text", byModality.get("text") ?? 0, 42);
       expect("Premieren Audio", byModality.get("audio") ?? 0, 29);
       expect("Premieren Video", byModality.get("video") ?? 0, 27);
@@ -138,7 +138,7 @@ export const CLUSTERS: Cluster[] = [
       expect("Anteil offen 2023", byYear.get(2023) ?? 0, 38);
       expect("Anteil offen 2025", byYear.get(2025) ?? 0, 17);
       expect("Offene Releases gesamt", open.length, 120);
-      expect("Releases gesamt", rel.length, 391);
+      expect("Releases gesamt", rel.length, 393);
 
       // The gap is the headline, so both its length and what filled it are guarded.
       const gap = longestPauses(open, 1)[0];
